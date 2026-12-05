@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanzir71.github.io/android-apk-lab/schema/jsonfeed-1.1.json",
+  "title": "JSON Feed 1.1 (https://www.jsonfeed.org/version/1.1/)",
+  "type": "object",
+  "required": ["version", "title", "items"],
+  "properties": {
+    "version": {"const": "https://jsonfeed.org/version/1.1"},
+    "title": {"type": "string", "minLength": 1},
+    "home_page_url": {"type": "string", "format": "uri"},
+    "feed_url": {"type": "string", "format": "uri"},
+    "description": {"type": "string"},
+    "user_comment": {"type": "string"},
+    "next_url": {"type": "string", "format": "uri"},
+    "icon": {"type": "string"},
+    "favicon": {"type": "string"},
+    "authors": {"type": "array", "items": {"$ref": "#/$defs/author"}},
+    "language": {"type": "string"},
+    "expired": {"type": "boolean"},
+    "hubs": {"type": "array", "items": {"type": "object", "required": ["type", "url"]}},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}}
+  },
+  "patternProperties": {"^_": {}},
+  "additionalProperties": false,
+  "$defs": {
+    "author": {
+      "type": "object",
+      "properties": {"name": {"type": "string"}, "url": {"type": "string"}, "avatar": {"type": "string"}},
+      "anyOf": [{"required": ["name"]}, {"required": ["url"]}, {"required": ["avatar"]}]
+    },
+    "item": {
+      "type": "object",
+      "required": ["id"],
+      "anyOf": [{"required": ["content_html"]}, {"required": ["content_text"]}],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "format": "uri"},
+        "external_url": {"type": "string", "format": "uri"},
+        "title": {"type": "string"},
+        "content_html": {"type": "string"},
+        "content_text": {"type": "string"},
+        "summary": {"type": "string"},
+        "image": {"type": "string"},
+        "banner_image": {"type": "string"},
+        "date_published": {"type": "string", "format": "date-time"},
+        "date_modified": {"type": "string", "format": "date-time"},
+        "authors": {"type": "array", "items": {"$ref": "#/$defs/author"}},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "language": {"type": "string"},
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url", "mime_type"],
+            "properties": {
+              "url": {"type": "string", "format": "uri"},
+              "mime_type": {"type": "string"},
+              "title": {"type": "string"},
+              "size_in_bytes": {"type": "number", "minimum": 0},
+              "duration_in_seconds": {"type": "number", "minimum": 0}
+            },
+            "patternProperties": {"^_": {}},
+            "additionalProperties": false
+          }
+        }
+      },
+      "patternProperties": {"^_": {}},
+      "additionalProperties": false
+    }
+  }
+}
