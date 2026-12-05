@@ -1,0 +1,90 @@
+# Daily: look for new releases on the app repos, read each APK, and open one pull request
+# with a readable summary when data/ changed. Never merges on its own.
+#
+# Secrets: APK_LAB_READ_TOKEN, a fine-grained token with read access to the app repos
+# (contents + metadata), needed for private repos. Without it the run only sees public repos.
+# Pull requests opened with GITHUB_TOKEN don't trigger other workflows; re-run Pages from the
+# PR, or give the token pull-request write access and use it for `gh pr create` instead.
+name: Ingest releases
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+env:
+  PR_BRANCH: ingest/auto
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Discover repos
+        env:
+          GH_TOKEN: ${{ secrets.APK_LAB_READ_TOKEN || github.token }}
+        run: python tools/discover.py --owner "${{ github.repository_owner }}" > "$RUNNER_TEMP/inventory.json"
+
+      - name: Ingest new releases
+        id: ingest
+        continue-on-error: true   # a gate failure still lets other apps' updates through, then fails the run
+        env:
+          GH_TOKEN: ${{ secrets.APK_LAB_READ_TOKEN || github.token }}
+        run: python tools/ingest.py --all --summary "$RUNNER_TEMP/summary.md"
+
+      - name: Build and check
+        run: |
+          python tools/build.py
+          python tools/check.py
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/releases data/permissions.yaml site/static/screens site/static/icons \
+             && [ -z "$(git ls-files --others --exclude-standard -- data site/static)" ]; then
+            echo "No upstream changes. No pull request." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/inventory.json" data/inventory.json
+          title="$(head -n 1 "$RUNNER_TEMP/summary.md")"
+          tail -n +3 "$RUNNER_TEMP/summary.md" > "$RUNNER_TEMP/body.md"
+          printf '\n---\nOpened by the ingest workflow, run %s. Review the permission and signer lines before merging.\n' \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$RUNNER_TEMP/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$PR_BRANCH"
+          git add data site/static/screens site/static/icons
+          git commit -m "$title"
+          git push --force origin "$PR_BRANCH"   # bot-owned branch, rebuilt from main each run
+          if [ "$(gh pr view "$PR_BRANCH" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$PR_BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "${{ github.event.repository.default_branch }}" --head "$PR_BRANCH" \
+              --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail when a gate failed
+        if: steps.ingest.outcome == 'failure'
+        run: |
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY" || true
+          echo "::error::An app failed an ingest gate (signer, package, versionCode or an unlabelled permission). See the log."
+          exit 1

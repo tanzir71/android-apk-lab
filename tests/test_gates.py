@@ -1,6 +1,7 @@
 """Ingest gates, exercised with a fake APK and a fake signer."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -135,3 +136,31 @@ def test_split_files_must_share_a_signer(signed, tmp_path):
     b = facts_for(signed(fake_cert(cn="Someone Else"), "b.apk"))
     with pytest.raises(ingest.GateError, match="different key"):
         ingest.version_record([(a, "u1", "a.apk"), (b, "u2", "b.apk")], {"source": "github-release"})
+
+
+# --------------------------------------------------------------------- ingest PR summary (T2.3)
+
+
+def test_summary_without_changes_says_so():
+    from ingest_summary import summarize
+
+    rel = json.loads((ROOT / "data/releases/dayline.json").read_text(encoding="utf-8"))
+    text = summarize({"dayline": rel}, {"dayline": rel}, [])
+    assert text.splitlines()[0] == "Ingest: no new versions"
+
+
+def test_summary_for_a_bumped_release_names_the_app_and_changes():
+    import copy
+
+    from ingest_summary import summarize
+
+    old = json.loads((ROOT / "data/releases/dayline.json").read_text(encoding="utf-8"))
+    new = copy.deepcopy(old)
+    bumped = copy.deepcopy(new["versions"][0])
+    bumped.update(version="1.1.0", versionCode=bumped["versionCode"] + 1, tag="v1.1.0")
+    bumped["permissions"] = bumped["permissions"] + ["android.permission.CAMERA"]
+    bumped["artifacts"] = [dict(a, sha256="0" * 64) for a in bumped["artifacts"]]
+    new["versions"].insert(0, bumped)
+    text = summarize({"dayline": old}, {"dayline": new}, [])
+    assert text.splitlines()[0] == "Ingest: dayline 1.1.0"
+    assert "New permissions:** `CAMERA`" in text
