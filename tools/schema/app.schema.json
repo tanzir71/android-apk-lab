@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanzir71.github.io/android-apk-lab/schema/app.schema.json",
+  "title": "APK Lab app.yaml",
+  "description": "The one hand-written file per app: words, choices and pins. Facts read from the APK live in data/releases/<slug>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "name",
+    "job",
+    "status",
+    "summary",
+    "description",
+    "features",
+    "source",
+    "release",
+    "signer",
+    "google_registration",
+    "permission_notes"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "job": {
+      "type": "string",
+      "enum": [
+        "money",
+        "people",
+        "safety",
+        "home-lab",
+        "devices",
+        "memory",
+        "documents",
+        "voice",
+        "server",
+        "community",
+        "care",
+        "health"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "stable",
+        "beta",
+        "experimental",
+        "legacy"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 110,
+      "description": "One line for the catalog row."
+    },
+    "short": {
+      "type": "string",
+      "maxLength": 52,
+      "description": "Optional shorter line for the mobile catalog."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 400
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "body"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "use_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "body"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "caveat": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "public"
+      ],
+      "properties": {
+        "repo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "public": {
+          "type": "boolean"
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo"
+      ],
+      "properties": {
+        "repo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+          "description": "Public repo whose GitHub Releases hold the APKs. null = legacy committed APK only."
+        },
+        "tag_prefix": {
+          "type": "string"
+        },
+        "asset_patterns": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(arm64-v8a|armeabi-v7a|x86_64|x86|universal)$": {
+              "type": "string"
+            }
+          }
+        },
+        "legacy_apk": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9-]+/assets/[A-Za-z0-9_.-]+\\.apk$"
+        }
+      }
+    },
+    "signer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "debug_ok": {
+          "type": "boolean",
+          "default": false
+        },
+        "previous": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sha256",
+              "until_version"
+            ],
+            "properties": {
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "until_version": {
+                "type": "string",
+                "description": "Last version signed with this key."
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "google_registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_registered",
+            "registered",
+            "not_planned"
+          ]
+        },
+        "account": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "full",
+            "limited",
+            null
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "permission_notes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_.]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "screens": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "repo",
+          "caption"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "repo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "ref": {
+            "type": "string",
+            "description": "Git ref; defaults to the release tag when repo is the source or release repo."
+          },
+          "caption": {
+            "type": "string"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "none",
+              "phone"
+            ],
+            "default": "none"
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "landing": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "issues": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "en",
+          "bn"
+        ]
+      }
+    },
+    "featured": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

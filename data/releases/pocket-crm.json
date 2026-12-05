@@ -1,0 +1,207 @@
+{
+  "slug": "pocket-crm",
+  "package": "com.pocketcrm.pocket_crm",
+  "label": "PocketCRM",
+  "icon": "icons/pocket-crm.webp",
+  "screens": [
+    {
+      "path": "docs/assets/screen-today.webp",
+      "repo": "tanzir71/git-pocket-crm",
+      "ref": "v2.0.0",
+      "files": {
+        "626": "screens/pocket-crm/01-screen-today-626.webp",
+        "360": "screens/pocket-crm/01-screen-today-360.webp"
+      },
+      "width": 626,
+      "height": 1393
+    },
+    {
+      "path": "docs/assets/screen-after-call.webp",
+      "repo": "tanzir71/git-pocket-crm",
+      "ref": "v2.0.0",
+      "files": {
+        "626": "screens/pocket-crm/02-screen-after-call-626.webp",
+        "360": "screens/pocket-crm/02-screen-after-call-360.webp"
+      },
+      "width": 626,
+      "height": 1393
+    },
+    {
+      "path": "docs/assets/screen-new-message.webp",
+      "repo": "tanzir71/git-pocket-crm",
+      "ref": "v2.0.0",
+      "files": {
+        "626": "screens/pocket-crm/03-screen-new-message-626.webp",
+        "360": "screens/pocket-crm/03-screen-new-message-360.webp"
+      },
+      "width": 626,
+      "height": 1393
+    }
+  ],
+  "versions": [
+    {
+      "version": "2.0.0",
+      "versionCode": 200,
+      "tag": "v2.0.0",
+      "published_at": "2026-11-27T13:27:33Z",
+      "release_url": "https://github.com/tanzir71/git-pocket-crm/releases/tag/v2.0.0",
+      "notes_md": "## What's new in PocketCRM 2.0.0\r\n\r\n- **Automatic history, completely private:** Calls and SMS messages sync automatically per person on your phone, with international phone number matching, zero spam-filter deletion of messages from saved contacts, and zero internet permission in the release build.\r\n- **Today and reminders:** A single Today screen surfaces recent calls to note, due and overdue follow-ups, people due to reconnect with, scheduled messages going out today, and upcoming birthdays, backed by reliable reminder notifications with Done and Tomorrow actions.\r\n- **Fast People directory and Person view:** Search thousands of contacts instantly by name, company, number, or note; filter by Starred, Due to reconnect, Owes me, or custom lists; merge duplicate contacts; and track per-currency payment balances.\r\n- **Quick capture after calls and visits:** Log notes, calls, visits (with photos and optional coarse location), tasks, payments, and files from one unified Add sheet with 5-second Undo, plus an after-call prompt when a call ends.\r\n- **Reliable scheduled and bulk SMS from your own SIM:** Native Android SMS outbox using exact alarms and WorkManager so scheduled and bulk personalised messages send on time even when the app is closed, idle, or after a restart, with reusable templates, live preview, pacing controls, send window, Pause/Resume/Stop, CSV results export, and automatic opt-out detection.\r\n- **Encrypted backup and open exports:** Save plain or passphrase-encrypted `.pcrm` backups anywhere via Android's file picker, restore safely with an automatic pre-restore backup, import v1 JSON backups without duplicates, keep weekly automatic local backups, and export People as CSV/vCard or a person's history as CSV.\r\n- **Built for everyone:** English and Bengali (`বাংলা`), light and dark themes, right-to-left layout support, text scaling up to 200%, TalkBack screen-reader labels, predictive back, and edge-to-edge display.\r\n\r\n## Verify download (SHA-256)\r\n\r\n```\r\n4351d91f91f5549ea8150d2139b83002d05780e6c10133b46b08dc1050778170  PocketCRM.apk\r\n```\r\n\r\n## How to install on Android\r\n\r\n1. Download `PocketCRM.apk` and open it. Allow your browser or file manager to install apps if Android asks.\r\n2. Open PocketCRM and follow the five-step setup screen.\r\n3. On Android 13 and later, if Calls and messages is refused immediately, tap **Open app info**, tap the three dots at the top right, tap **Allow restricted settings**, confirm with your screen lock, and return to PocketCRM to tap **Allow** again.",
+      "label": "PocketCRM",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "artifacts": [
+        {
+          "abi": "universal",
+          "name": "PocketCRM.apk",
+          "url": "https://github.com/tanzir71/git-pocket-crm/releases/download/v2.0.0/PocketCRM.apk",
+          "bytes": 72303401,
+          "sha256": "4351d91f91f5549ea8150d2139b83002d05780e6c10133b46b08dc1050778170",
+          "versionCode": 200,
+          "native_abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ]
+        }
+      ],
+      "native_abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "abis_in_universal": {
+        "arm64-v8a": 23.6,
+        "armeabi-v7a": 21.9,
+        "x86_64": 24.9
+      },
+      "signers": [
+        {
+          "sha256": "a95afb89926aabf96904be21dd77f7fefec3e1c5df89fe8d4482cd35e04b5a14",
+          "subject": "CN=PocketCRM, OU=Mobile, O=PocketCRM, L=Local, ST=Local, C=US",
+          "subject_fields": {
+            "CN": "PocketCRM",
+            "OU": "Mobile",
+            "O": "PocketCRM",
+            "L": "Local",
+            "ST": "Local",
+            "C": "US"
+          },
+          "not_before": "2026-11-27T03:01:38Z",
+          "not_after": "2054-04-14T03:01:38Z",
+          "debug": false,
+          "schemes": [
+            "v2"
+          ]
+        }
+      ],
+      "schemes": [
+        "v2"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_CALL_LOG",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.READ_SMS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.SEND_SMS",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK"
+      ],
+      "app_private_permissions": [
+        "com.pocketcrm.pocket_crm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "internet": false,
+      "attestation": null,
+      "source": "github-release",
+      "extracted_with": "aapt2+apksigner"
+    },
+    {
+      "version": "1.0.0",
+      "versionCode": 1,
+      "tag": null,
+      "published_at": "2026-06-19T20:29:02Z",
+      "release_url": null,
+      "notes_md": "First public build, kept in the APK Lab repository.",
+      "label": "pocket_crm",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "artifacts": [
+        {
+          "abi": "universal",
+          "name": "pocket-crm.apk",
+          "url": "https://tanzir71.github.io/android-apk-lab/pocket-crm/assets/pocket-crm.apk",
+          "bytes": 55811797,
+          "sha256": "3b1acbed3cb13e163840eddad03a15721ac871b7fb57acaa85c862f7093c15b3",
+          "versionCode": 1,
+          "native_abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ]
+        }
+      ],
+      "native_abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "abis_in_universal": {
+        "arm64-v8a": 18.7,
+        "armeabi-v7a": 16.1,
+        "x86_64": 20.1
+      },
+      "signers": [
+        {
+          "sha256": "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd",
+          "subject": "CN=Android Debug, O=Android, C=US",
+          "subject_fields": {
+            "CN": "Android Debug",
+            "O": "Android",
+            "C": "US"
+          },
+          "not_before": "2025-10-13T10:02:23Z",
+          "not_after": "2055-10-06T10:02:23Z",
+          "debug": true,
+          "schemes": [
+            "v2"
+          ]
+        }
+      ],
+      "schemes": [
+        "v2"
+      ],
+      "permissions": [
+        "android.permission.READ_CALL_LOG",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_PHONE_NUMBERS",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.READ_SMS",
+        "android.permission.SEND_SMS",
+        "android.permission.WRITE_CALL_LOG",
+        "android.permission.WRITE_CONTACTS"
+      ],
+      "app_private_permissions": [
+        "com.pocketcrm.pocket_crm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "internet": false,
+      "attestation": null,
+      "source": "legacy-copy",
+      "extracted_with": "aapt2+apksigner"
+    }
+  ]
+}

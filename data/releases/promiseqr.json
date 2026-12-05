@@ -1,0 +1,104 @@
+{
+  "slug": "promiseqr",
+  "package": "com.promiseqr.promise_qr",
+  "label": "PromiseQR",
+  "icon": "icons/promiseqr.webp",
+  "screens": [
+    {
+      "path": "promiseqr/assets/promiseqr-screenshot.jpg",
+      "repo": "tanzir71/android-apk-lab",
+      "ref": null,
+      "files": {
+        "720": "screens/promiseqr/01-promiseqr-screenshot-720.webp",
+        "360": "screens/promiseqr/01-promiseqr-screenshot-360.webp"
+      },
+      "width": 720,
+      "height": 1560
+    }
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "versionCode": 1,
+      "tag": null,
+      "published_at": "2026-06-19T20:29:02Z",
+      "release_url": null,
+      "notes_md": "First public build, kept in the APK Lab repository.",
+      "label": "PromiseQR",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "artifacts": [
+        {
+          "abi": "universal",
+          "name": "promiseqr.apk",
+          "url": "https://tanzir71.github.io/android-apk-lab/promiseqr/assets/promiseqr.apk",
+          "bytes": 67147638,
+          "sha256": "5f50a5977c51b38a10b6e3dad32af4ae90038bc7988c63edcb0f252b6d6887ff",
+          "versionCode": 1,
+          "native_abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ]
+        }
+      ],
+      "native_abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "abis_in_universal": {
+        "arm64-v8a": 22.1,
+        "armeabi-v7a": 18.0,
+        "x86_64": 24.7
+      },
+      "signers": [
+        {
+          "sha256": "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd",
+          "subject": "CN=Android Debug, O=Android, C=US",
+          "subject_fields": {
+            "CN": "Android Debug",
+            "O": "Android",
+            "C": "US"
+          },
+          "not_before": "2025-10-13T10:02:23Z",
+          "not_after": "2055-10-06T10:02:23Z",
+          "debug": true,
+          "schemes": [
+            "v2"
+          ]
+        }
+      ],
+      "schemes": [
+        "v2"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.CAMERA",
+        "android.permission.CHANGE_WIFI_STATE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.INTERNET",
+        "android.permission.NEARBY_WIFI_DEVICES",
+        "android.permission.READ_CONTACTS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SEND_SMS",
+        "android.permission.WAKE_LOCK"
+      ],
+      "app_private_permissions": [
+        "com.promiseqr.promise_qr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "internet": true,
+      "attestation": null,
+      "source": "legacy-copy",
+      "extracted_with": "aapt2+apksigner"
+    }
+  ]
+}

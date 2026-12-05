@@ -1,0 +1,42 @@
+slug: sms-wake-lan
+name: SMS Wake-on-LAN
+job: home-lab
+status: experimental
+summary: Wakes a home PC when a keyword SMS arrives, without opening router ports.
+short: Wake a home PC with a keyword SMS
+description: >-
+  Listens for an SMS that contains your secret keyword, then sends a
+  Wake-on-LAN magic packet to a computer on the same network. The trigger
+  arrives by text, so nothing on your router has to face the internet.
+features:
+  - title: Wakes on a keyword
+    body: Checks incoming texts for the keyword you set and ignores everything else.
+  - title: Sends the magic packet
+    body: Broadcasts the standard Wake-on-LAN packet over UDP to the MAC address, broadcast IP and port you configure.
+  - title: Tests and logs
+    body: Send a test packet from the dashboard, and see each trigger, its source and whether it worked in the activity log.
+caveat: The phone has to stay on the same local network as the computer you want to wake.
+source:
+  repo: tanzir71/sms-wake-lan
+  public: false
+release:
+  repo: null
+  legacy_apk: sms-wake-lan/assets/sms-wake-lan.apk
+signer:
+  sha256: [14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd]
+  debug_ok: true
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.RECEIVE_SMS: Checks each incoming text for your wake keyword. Other texts are ignored and not stored.
+screens:
+  - path: sms-wake-lan/assets/sms-wake-lan-screenshot.png
+    repo: tanzir71/android-apk-lab
+    caption: Trigger, target and test packet
+links:
+  landing: null
+  issues: null
+locales: [en]

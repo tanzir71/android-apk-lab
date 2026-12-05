@@ -1,0 +1,45 @@
+slug: bengal-ledger
+name: Bengal Ledger
+job: money
+status: experimental
+summary: Turns bank and mobile-wallet SMS into a private ledger with CSV export.
+short: Bank and wallet SMS into a private ledger
+description: >-
+  Turns bank, mobile-wallet and cash-on-delivery SMS into a private ledger on
+  your phone, with CSV export. Built for Bangladesh, works anywhere the texts
+  look similar.
+features:
+  - title: Reads transaction texts
+    body: Finds bank, mobile-wallet and cash-on-delivery messages in your inbox and turns each one into a ledger entry with amount, sender, date and source.
+  - title: Keeps everything on the phone
+    body: No account, no cloud and no network permission. The ledger lives in the app's own storage.
+  - title: Adds what SMS misses
+    body: Record cash-on-delivery or manual income and expenses next to the parsed entries, so wallet income and delivery cash reconcile in one place.
+  - title: Exports CSV
+    body: Move the ledger into any spreadsheet whenever you need it.
+caveat: The parser is pattern-based and can miss, duplicate or misread unusual bank or wallet formats. Check the exported rows before you rely on them.
+source:
+  repo: tanzir71/bengal-ledger
+  public: false
+release:
+  repo: null
+  legacy_apk: bengal-ledger/assets/bengal-ledger.apk
+signer:
+  sha256: [46f3a33898fe91ef1b86972bb961ce0cab671e6e1d9c93e2ae377a867e69e9ad]
+  debug_ok: false
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.READ_SMS: Finds transaction messages in your inbox. With no network permission, the app can't send them anywhere.
+screens:
+  - path: bengal-ledger/assets/bengal-ledger-screenshot.png
+    repo: tanzir71/android-apk-lab
+    caption: Balance and recent transactions
+links:
+  landing: null
+  issues: null
+locales: [en]
+featured: true

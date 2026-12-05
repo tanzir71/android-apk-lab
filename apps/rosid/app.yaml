@@ -1,0 +1,55 @@
+slug: rosid
+name: Rosid
+job: documents
+status: beta
+summary: Scans Bangla and English paper offline, reads it and drafts an English copy.
+short: Offline Bangla and English paper scanner
+description: >-
+  Scans any Bangla or English paper, reads it, lets you fix uncertain words,
+  makes an English draft and packs papers into one file for an application.
+  It has no internet permission, no analytics and no account, and every model
+  and font is inside the APK.
+features:
+  - title: Scans any paper
+    body: Live edge detection, auto-capture when steady, corner adjustment and both sides of a National ID on one page.
+  - title: Reads Bangla and English
+    body: On-device text reading with key details pulled out, and word-by-word checking against the photo.
+  - title: Offline English draft
+    body: Translates Bangla to an English draft on the phone, with no network.
+  - title: Packs an application
+    body: Bundles several papers into one file you can submit.
+caveat: The arm64 download is large because the reading and translation models are inside the APK.
+source:
+  repo: tanzir71/rosid
+  public: true
+release:
+  repo: tanzir71/rosid
+  tag_prefix: v
+  asset_patterns:
+    arm64-v8a: '*arm64-v8a*.apk'
+    armeabi-v7a: '*armeabi-v7a*.apk'
+  legacy_apk: null
+signer:
+  sha256: [1b83a52955864ba1c98d1b5236c2967257b363413f4074bac7356895fb9dfe47]
+  debug_ok: false
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.CAMERA: Takes the photo of the paper you scan. Photos stay on the phone.
+screens:
+  - path: design/screens/home.png
+    repo: tanzir71/rosid
+    caption: Home
+  - path: design/screens/scan-camera.png
+    repo: tanzir71/rosid
+    caption: Scanning a page
+  - path: design/screens/read-text.png
+    repo: tanzir71/rosid
+    caption: Checking the text
+links:
+  landing: https://tanzir71.github.io/rosid/
+  issues: https://github.com/tanzir71/rosid/issues
+locales: [en, bn]

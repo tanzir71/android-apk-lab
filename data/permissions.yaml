@@ -1,0 +1,59 @@
+# Human labels for every permission seen in the current APKs (Dec 2026).
+# level: runtime (user grants in a dialog), special (user flips a switch in
+# Settings), install (granted silently at install), app_private (added by
+# build tools). Unknown permissions found by ingest must fail the build until
+# they are added here.
+# App-specific reasons ("why this app needs it") live in each app.yaml under
+# permission_notes, not here.
+
+android.permission.READ_SMS:              {label: Read your SMS, group: sms, level: runtime}
+android.permission.RECEIVE_SMS:           {label: See incoming SMS, group: sms, level: runtime}
+android.permission.SEND_SMS:              {label: Send SMS, group: sms, level: runtime, note: "May cost money on your plan"}
+android.permission.READ_CALL_LOG:         {label: Read your call history, group: calls, level: runtime}
+android.permission.WRITE_CALL_LOG:        {label: Change your call history, group: calls, level: runtime}
+android.permission.READ_PHONE_STATE:      {label: See phone status, group: phone, level: runtime}
+android.permission.READ_PHONE_NUMBERS:    {label: Read your phone number, group: phone, level: runtime}
+android.permission.READ_CONTACTS:         {label: Read your contacts, group: contacts, level: runtime}
+android.permission.WRITE_CONTACTS:        {label: Change your contacts, group: contacts, level: runtime}
+android.permission.READ_CALENDAR:         {label: Read your calendar, group: calendar, level: runtime}
+android.permission.WRITE_CALENDAR:        {label: Change your calendar, group: calendar, level: runtime}
+android.permission.ACCESS_FINE_LOCATION:  {label: Precise location, group: location, level: runtime}
+android.permission.ACCESS_COARSE_LOCATION: {label: Approximate location, group: location, level: runtime}
+android.permission.ACCESS_BACKGROUND_LOCATION: {label: Location while closed, group: location, level: runtime, note: "Needs 'Allow all the time' in Settings"}
+android.permission.RECORD_AUDIO:          {label: Microphone, group: microphone, level: runtime}
+android.permission.CAMERA:                {label: Camera, group: camera, level: runtime}
+android.permission.READ_MEDIA_IMAGES:     {label: Photos, group: media, level: runtime}
+android.permission.READ_MEDIA_VIDEO:      {label: Videos, group: media, level: runtime}
+android.permission.READ_MEDIA_AUDIO:      {label: Audio files, group: media, level: runtime}
+android.permission.READ_EXTERNAL_STORAGE: {label: Files (older Android), group: media, level: runtime}
+android.permission.WRITE_EXTERNAL_STORAGE: {label: Write files (older Android), group: media, level: runtime}
+android.permission.BLUETOOTH_CONNECT:     {label: Connect to Bluetooth devices, group: nearby, level: runtime}
+android.permission.BLUETOOTH_SCAN:        {label: Find Bluetooth devices, group: nearby, level: runtime}
+android.permission.BLUETOOTH_ADVERTISE:   {label: Be visible to Bluetooth devices, group: nearby, level: runtime}
+android.permission.NEARBY_WIFI_DEVICES:   {label: Find nearby Wi-Fi devices, group: nearby, level: runtime}
+android.permission.POST_NOTIFICATIONS:    {label: Show notifications, group: notifications, level: runtime}
+android.permission.BIND_NOTIFICATION_LISTENER_SERVICE: {label: Read your notifications, group: notifications, level: special}
+android.permission.SCHEDULE_EXACT_ALARM:  {label: Exact alarms, group: alarms, level: special}
+android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: {label: Ask to skip battery limits, group: battery, level: special}
+android.permission.USE_BIOMETRIC:         {label: Fingerprint or face unlock, group: security, level: install}
+android.permission.USE_FINGERPRINT:       {label: Fingerprint (older Android), group: security, level: install}
+android.permission.INTERNET:              {label: Internet, group: network, level: install, note: "Absence is shown as 'No internet'"}
+android.permission.ACCESS_NETWORK_STATE:  {label: See network status, group: network, level: install}
+android.permission.ACCESS_WIFI_STATE:     {label: See Wi-Fi status, group: network, level: install}
+android.permission.CHANGE_WIFI_STATE:     {label: Change Wi-Fi state, group: network, level: install}
+android.permission.CHANGE_NETWORK_STATE:  {label: Change network state, group: network, level: install}
+android.permission.CHANGE_WIFI_MULTICAST_STATE: {label: Find devices on the same Wi-Fi, group: network, level: install}
+android.permission.ACCESS_LOCAL_NETWORK:  {label: Local network devices, group: network, level: runtime}
+android.permission.BLUETOOTH:             {label: Bluetooth (older Android), group: nearby, level: install}
+android.permission.BLUETOOTH_ADMIN:       {label: Bluetooth settings (older Android), group: nearby, level: install}
+android.permission.FOREGROUND_SERVICE:    {label: Run while in use, group: background, level: install}
+android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE: {label: Keep a device connection running, group: background, level: install}
+android.permission.FOREGROUND_SERVICE_DATA_SYNC: {label: Keep a sync running, group: background, level: install}
+android.permission.FOREGROUND_SERVICE_LOCATION: {label: Keep location running, group: background, level: install}
+android.permission.FOREGROUND_SERVICE_SHORT_SERVICE: {label: Finish a short task, group: background, level: install}
+android.permission.FOREGROUND_SERVICE_SPECIAL_USE: {label: Keep a special task running, group: background, level: install}
+android.permission.RECEIVE_BOOT_COMPLETED: {label: Start after restart, group: background, level: install}
+android.permission.WAKE_LOCK:             {label: Keep the phone awake, group: background, level: install}
+android.permission.VIBRATE:               {label: Vibrate, group: other, level: install}
+# Permissions ending in .DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION are added by
+# the Android build tools; show them once as "App-private signal (automatic)".

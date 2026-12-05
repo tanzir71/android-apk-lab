@@ -1,0 +1,68 @@
+slug: pocket-crm
+name: PocketCRM
+job: people
+status: beta
+summary: Contacts, calls and texts become relationship timelines, with scheduled SMS.
+short: Calls and texts into relationship timelines
+description: >-
+  A private relationship manager for Android. It logs calls and SMS per person
+  automatically, lets you add a note seconds after a call or visit, reminds you
+  to follow up, and sends scheduled and bulk personalised SMS from your own
+  SIM. It has no internet permission, so nothing leaves the phone.
+features:
+  - title: History per person
+    body: Calls and texts sync automatically into one timeline per contact, with international number matching.
+  - title: Today and reminders
+    body: Recent calls to note, due follow-ups, people to reconnect with and messages going out today, on one screen.
+  - title: Scheduled and bulk SMS
+    body: Queue personalised texts that send from your own SIM, so replies come back to you.
+  - title: Backups you keep
+    body: Back up to a file you choose, protected with a passphrase if you want one.
+source:
+  repo: tanzir71/git-pocket-crm
+  public: true
+release:
+  repo: tanzir71/git-pocket-crm
+  tag_prefix: v
+  asset_patterns:
+    universal: 'PocketCRM.apk'
+  legacy_apk: pocket-crm/assets/pocket-crm.apk
+signer:
+  sha256: [a95afb89926aabf96904be21dd77f7fefec3e1c5df89fe8d4482cd35e04b5a14]
+  debug_ok: false
+  previous:
+    - sha256: 14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd
+      until_version: 1.0.0
+      note: The 1.0.0 build on this site was signed with an Android debug key.
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.READ_SMS: Adds your texts to each person's timeline. With no internet permission, they can't leave the phone.
+  android.permission.SEND_SMS: Sends the scheduled and bulk messages you write, from your own SIM. Each text may cost money on your plan.
+  android.permission.READ_CALL_LOG: Adds incoming, outgoing and missed calls to each person's timeline.
+  android.permission.READ_CONTACTS: Builds the people list from your contacts.
+  android.permission.READ_PHONE_STATE: Notices when a call ends, so it can offer to add a note.
+  android.permission.ACCESS_COARSE_LOCATION: Adds an approximate place to a visit note when you ask for it.
+  android.permission.READ_MEDIA_IMAGES: Attaches photos and screenshots you pick to a person's timeline.
+  android.permission.READ_MEDIA_VIDEO: Attaches videos you pick to a person's timeline.
+  android.permission.READ_MEDIA_AUDIO: Attaches audio files you pick to a person's timeline.
+  android.permission.READ_EXTERNAL_STORAGE: Attaches files you pick on Android 12 and older.
+  android.permission.POST_NOTIFICATIONS: Reminds you about follow-ups, with Done and Tomorrow actions.
+  android.permission.SCHEDULE_EXACT_ALARM: Sends scheduled messages and reminders at the minute you set.
+  android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: Asks Android not to delay scheduled messages in battery saver.
+screens:
+  - path: docs/assets/screen-today.webp
+    repo: tanzir71/git-pocket-crm
+    caption: Today
+  - path: docs/assets/screen-after-call.webp
+    repo: tanzir71/git-pocket-crm
+    caption: A note after a call
+  - path: docs/assets/screen-new-message.webp
+    repo: tanzir71/git-pocket-crm
+    caption: Scheduling a message
+links:
+  landing: https://tanzir71.github.io/git-pocket-crm/
+  issues: https://github.com/tanzir71/git-pocket-crm/issues
+locales: [en]

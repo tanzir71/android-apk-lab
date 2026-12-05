@@ -1,0 +1,51 @@
+slug: dayline
+name: Dayline
+job: care
+status: beta
+summary: A day record for families of autistic children, spoken in Bangla or English.
+short: A spoken day record for caregivers
+description: >-
+  A day record for families of autistic children, kept on the parent's phone:
+  what happened, what changed and what helps. Tap Speak and say what happened
+  in Bangla or English. It goes on the day line, and your words stay on the
+  phone.
+features:
+  - title: Speak to log
+    body: Say what happened in Bangla or English and it lands on the day line, recognised on the phone.
+  - title: Briefs for the next caregiver
+    body: Show a simple brief, or send a doctor a PDF of the visit report.
+  - title: No account, no server
+    body: The record stays on the phone and leaves only as a PDF, a print or a backup file you choose to send.
+source:
+  repo: tanzir71/dayline-android
+  public: true
+release:
+  repo: tanzir71/dayline-android
+  tag_prefix: v
+  asset_patterns:
+    universal: 'dayline-*.apk'
+  legacy_apk: null
+signer:
+  sha256: [8c5e8c390cd9527a73899f4396564b43723231007c4fb1013565178072654364]
+  debug_ok: false
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.RECORD_AUDIO: Hears what you say when you tap Speak. Speech is recognised on the phone and the audio isn't kept.
+  android.permission.POST_NOTIFICATIONS: Reminds you about medicines and routines you set.
+screens:
+  - path: public/landing/android-speak.png
+    repo: tanzir71/dayline
+    ref: main
+    caption: Speak
+  - path: public/landing/see-brief.png
+    repo: tanzir71/dayline
+    ref: main
+    caption: The brief
+links:
+  landing: https://tanzir71.github.io/dayline/
+  issues: https://github.com/tanzir71/dayline/issues
+locales: [en, bn]

@@ -1,0 +1,49 @@
+slug: sms-geolocate
+name: SMS Geolocate
+job: safety
+status: experimental
+summary: Texts your location to trusted contacts on a schedule or when signal drops.
+short: Texts your location to trusted contacts
+description: >-
+  Sends your location by SMS to the contacts you trust, on a schedule or when
+  Wi-Fi or mobile data drops. No account and no server, so it keeps working
+  where only texts get through.
+features:
+  - title: Trusted contacts
+    body: Add the people who should hear from you and switch each one on or off.
+  - title: Emergency ping
+    body: Sends a location text to every active contact at once and reports how many sends Android accepted.
+  - title: Schedules and triggers
+    body: Pick active days and hours, and send automatically when Wi-Fi or mobile data is lost.
+caveat: It can help with travel, field work and family check-ins. It doesn't replace emergency services or dedicated safety hardware.
+source:
+  repo: tanzir71/sms-geolocate
+  public: false
+release:
+  repo: null
+  legacy_apk: sms-geolocate/assets/sms-geolocate.apk
+signer:
+  sha256: [14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd]
+  debug_ok: true
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.SEND_SMS: Sends the location texts to your active trusted contacts. Each text may cost money on your plan.
+  android.permission.ACCESS_FINE_LOCATION: Puts your precise position in the text.
+  android.permission.ACCESS_COARSE_LOCATION: Falls back to an approximate position when GPS has no fix.
+  android.permission.ACCESS_BACKGROUND_LOCATION: Lets scheduled and signal-loss texts include your position while the app is closed.
+  android.permission.READ_PHONE_STATE: Notices when mobile data or signal drops, which can trigger a text.
+  android.permission.POST_NOTIFICATIONS: Shows that location sharing is active.
+  android.permission.SCHEDULE_EXACT_ALARM: Wakes the app at the times you scheduled.
+  android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: Asks Android not to stop the service while it waits for a trigger.
+screens:
+  - path: sms-geolocate/assets/sms-geolocate-screenshot.jpg
+    repo: tanzir71/android-apk-lab
+    caption: System monitor and emergency ping
+links:
+  landing: null
+  issues: null
+locales: [en]

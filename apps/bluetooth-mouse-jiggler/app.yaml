@@ -1,0 +1,45 @@
+slug: bluetooth-mouse-jiggler
+name: Bluetooth Mouse Jiggler
+job: devices
+status: experimental
+summary: Acts as a Bluetooth mouse so a paired computer stays awake.
+short: Keeps a paired computer awake
+description: >-
+  Acts as a Bluetooth mouse and nudges the cursor of a paired computer on a
+  timer, so long uploads, dashboards and remote sessions don't fall asleep.
+  Shows the connection phase and whether the jiggle is really running.
+features:
+  - title: Pairs like a mouse
+    body: Lists your paired Bluetooth computers, connects as a mouse and keeps the chosen device and its connection phase on screen.
+  - title: Jiggles on a timer
+    body: Starts and stops small cursor movements with an elapsed-time counter and an optional auto-start.
+  - title: Stays running
+    body: Runs as a connected-device foreground service with a notification, so Android is less likely to stop the session.
+caveat: Use it only on machines where you're allowed to keep the session awake.
+source:
+  repo: tanzir71/mouse-jiggler
+  public: false
+release:
+  repo: null
+  legacy_apk: bluetooth-mouse-jiggler/assets/bluetooth-mouse-jiggler.apk
+signer:
+  sha256: [14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd]
+  debug_ok: true
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.BLUETOOTH_CONNECT: Connects to the computer you pick from your paired devices.
+  android.permission.BLUETOOTH_SCAN: Lists the paired computers you can connect to.
+  android.permission.BLUETOOTH_ADVERTISE: Lets the computer see the phone as a mouse.
+  android.permission.POST_NOTIFICATIONS: Shows that a jiggle session is running, with a way to stop it.
+screens:
+  - path: bluetooth-mouse-jiggler/assets/bluetooth-mouse-jiggler-screenshot.jpg
+    repo: tanzir71/android-apk-lab
+    caption: Devices and connection state
+links:
+  landing: null
+  issues: null
+locales: [en]

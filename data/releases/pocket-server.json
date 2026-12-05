@@ -1,0 +1,145 @@
+{
+  "slug": "pocket-server",
+  "package": "io.github.tanzir71.pocketserver",
+  "label": "Pocket Server",
+  "icon": null,
+  "screens": [
+    {
+      "path": "docs/assets/app-home.png",
+      "repo": "tanzir71/pocket-server",
+      "ref": "v2.0.0",
+      "files": {
+        "720": "screens/pocket-server/01-app-home-720.webp",
+        "360": "screens/pocket-server/01-app-home-360.webp"
+      },
+      "width": 720,
+      "height": 1600
+    }
+  ],
+  "versions": [
+    {
+      "version": "2.0.0",
+      "versionCode": 2002,
+      "tag": "v2.0.0",
+      "published_at": "2026-12-05T14:06:47Z",
+      "release_url": "https://github.com/tanzir71/pocket-server/releases/tag/v2.0.0",
+      "notes_md": "Pocket Server 2.0.0\n\n- **Three jobs from one phone:** host static websites (with atomic releases, rollback, clean URLs, `_headers`/`_redirects`, Cloudflare caching, GitHub polling, and on-phone SQLite contact forms), share folders to browse/stream/zip, and run upload-only drop boxes.\n- **Reach:** This Wi-Fi, My devices (Tailscale), or Anyone with the link (Cloudflare custom domain or temporary Quick address) without touching your router.\n- **Built for a shelf:** battery charge-limit guard, thermal slowdown, automatic restart recovery, 30-day uptime bars, and drifting OLED standby screen.\n- **Extras:** read-only/write-gated WebDAV (`/_ps/dav/`), localhost app forwarding, `/llms.txt`, and sandboxed `functions/*.js` on QuickJS-ng in an isolated Android process.\n- **Per-ABI APKs:** `arm64-v8a` is 12 MB. Pick `arm64-v8a` for modern phones, or `universal` if unsure.\n\n**Upgrading from 1.1.0:** This release is signed with a new release certificate (`d7625ea2792bb72156ecc698c287553c0989c6669a04db8297d4df4e145dbf3a`). Uninstall 1.1.0 before installing 2.0.0.",
+      "label": "Pocket Server",
+      "minSdk": 24,
+      "targetSdk": 37,
+      "artifacts": [
+        {
+          "abi": "arm64-v8a",
+          "name": "pocket-server-2.0.0-arm64-v8a.apk",
+          "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk",
+          "bytes": 11979859,
+          "sha256": "6e3f481749910f8cabd8998fff32b7adac9cdd3477c86a712ba3ef8610778a27",
+          "versionCode": 2002,
+          "native_abis": [
+            "arm64-v8a"
+          ]
+        },
+        {
+          "abi": "armeabi-v7a",
+          "name": "pocket-server-2.0.0-armeabi-v7a.apk",
+          "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-armeabi-v7a.apk",
+          "bytes": 12341903,
+          "sha256": "34575a69c9e1800bef0fe03084969706b22730bfe11b2faf3f0e43e5c0824b7a",
+          "versionCode": 2001,
+          "native_abis": [
+            "armeabi-v7a"
+          ]
+        },
+        {
+          "abi": "x86_64",
+          "name": "pocket-server-2.0.0-x86_64.apk",
+          "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86_64.apk",
+          "bytes": 12974057,
+          "sha256": "d61b022606bfc2f0adffa6a16d76435466a2a795766344896897be1dc3602af8",
+          "versionCode": 2004,
+          "native_abis": [
+            "x86_64"
+          ]
+        },
+        {
+          "abi": "x86",
+          "name": "pocket-server-2.0.0-x86.apk",
+          "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86.apk",
+          "bytes": 12544599,
+          "sha256": "1f7c4d49807d170278e8f14da2d560bf169748720b0aada5325b961c6e5a42d2",
+          "versionCode": 2003,
+          "native_abis": [
+            "x86"
+          ]
+        },
+        {
+          "abi": "universal",
+          "name": "pocket-server-2.0.0-universal.apk",
+          "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-universal.apk",
+          "bytes": 41970697,
+          "sha256": "995b24e0e44513ef5778c8b0b500cbb605216337b6c5f5c2bc786f318d3cc439",
+          "versionCode": 2000,
+          "native_abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86",
+            "x86_64"
+          ]
+        }
+      ],
+      "native_abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "abis_in_universal": {
+        "arm64-v8a": 9.4,
+        "armeabi-v7a": 9.7,
+        "x86": 9.9,
+        "x86_64": 10.4
+      },
+      "signers": [
+        {
+          "sha256": "d7625ea2792bb72156ecc698c287553c0989c6669a04db8297d4df4e145dbf3a",
+          "subject": "CN=Pocket Server, OU=Tanzir, O=tanziro.com, C=BD",
+          "subject_fields": {
+            "CN": "Pocket Server",
+            "OU": "Tanzir",
+            "O": "tanziro.com",
+            "C": "BD"
+          },
+          "not_before": "2026-12-05T14:05:21Z",
+          "not_after": "2054-04-22T14:05:21Z",
+          "debug": false,
+          "schemes": [
+            "v2"
+          ]
+        }
+      ],
+      "schemes": [
+        "v2"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_LOCAL_NETWORK",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.CHANGE_WIFI_STATE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+        "android.permission.WAKE_LOCK"
+      ],
+      "app_private_permissions": [
+        "io.github.tanzir71.pocketserver.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "internet": true,
+      "attestation": null,
+      "source": "github-release",
+      "extracted_with": "aapt2+apksigner"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+slug: harkara
+name: Harkara
+job: community
+status: beta
+summary: Off-grid messages, errands, IOUs and maps for Dhaka, carried phone to phone.
+short: Off-grid messages and errands for Dhaka
+description: >-
+  An off-grid neighbourhood app for Dhaka: messages, errands, IOUs and maps
+  that travel phone to phone, over internet relays when there is a connection
+  and over Bluetooth, campus Wi-Fi, SMS or a QR code when there isn't. No
+  server, no sign-up and no ads.
+features:
+  - title: Nearby feed
+    body: An anonymous local feed for traffic, food, crowds and alerts that expires, shown as a list or on a map.
+  - title: Chats that find a way
+    body: Direct messages, groups and area channels carried over relays, a nearby phone with data, Bluetooth mesh, SMS or QR.
+  - title: Tasks and Khata
+    body: Local errands with signed steps, and IOUs both people sign and settle with a bKash or Nagad transaction ID.
+source:
+  repo: tanzir71/harkara
+  public: true
+  license: AGPL-3.0-or-later
+release:
+  repo: tanzir71/harkara
+  tag_prefix: v
+  asset_patterns:
+    arm64-v8a: '*-arm64-v8a.apk'
+    armeabi-v7a: '*-armeabi-v7a.apk'
+    universal: '*-universal.apk'
+  legacy_apk: null
+signer:
+  sha256: [b1f7c2e3971e6c0767de07784938911a66a15f4185cd6bdfef96d2bbbc3bd1b7]
+  debug_ok: false
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.BLUETOOTH_SCAN: Finds nearby Harkara phones for the Bluetooth mesh. Declared as never used for location.
+  android.permission.BLUETOOTH_CONNECT: Passes messages to nearby Harkara phones over Bluetooth.
+  android.permission.BLUETOOTH_ADVERTISE: Lets nearby Harkara phones find yours for the mesh.
+  android.permission.NEARBY_WIFI_DEVICES: Finds Harkara phones on the same Wi-Fi. Declared as never used for location.
+  android.permission.ACCESS_FINE_LOCATION: Places pins and area channels on the map when you turn map features on. On Android 11 and older, Bluetooth scanning needs it too.
+  android.permission.ACCESS_COARSE_LOCATION: Picks your area channel when map features are on.
+  android.permission.POST_NOTIFICATIONS: Tells you about new messages and that the mesh is running.
+  android.permission.RECORD_AUDIO: Records the voice notes you send in chats.
+  android.permission.CAMERA: Scans Harkara QR codes. No camera frames are saved.
+  android.permission.SEND_SMS: Asked for only if you turn on Send SMS directly or the volunteer SMS gateway. Each text may cost money on your plan.
+  android.permission.RECEIVE_SMS: Asked for only if you turn on the volunteer SMS gateway, which relays Harkara texts for neighbours.
+screens:
+  - path: fastlane/metadata/android/en-US/images/phoneScreenshots/1.png
+    repo: tanzir71/harkara
+    caption: Nearby
+  - path: fastlane/metadata/android/en-US/images/phoneScreenshots/2.png
+    repo: tanzir71/harkara
+    caption: Chats
+  - path: fastlane/metadata/android/en-US/images/phoneScreenshots/3.png
+    repo: tanzir71/harkara
+    caption: Tasks
+links:
+  landing: https://tanzir71.github.io/harkara/
+  issues: https://github.com/tanzir71/harkara/issues
+locales: [en, bn]

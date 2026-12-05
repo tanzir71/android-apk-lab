@@ -1,0 +1,54 @@
+slug: pocket-server
+name: Pocket Server
+job: server
+status: beta
+summary: Turns a spare phone into a web host, file share and drop box.
+short: A spare phone as a web host and file share
+description: >-
+  Turns a spare Android phone into a small, always-on server for websites,
+  file shares and drop boxes. Visitors connect straight to the phone over
+  Wi-Fi, Tailscale or a Cloudflare domain, with no hosting bill and no Pocket
+  Server cloud.
+features:
+  - title: Hosts websites
+    body: Static sites with atomic releases, rollback, clean URLs, _headers and _redirects, and on-phone contact forms.
+  - title: Shares folders
+    body: Browse, stream and zip shared folders, or run upload-only drop boxes.
+  - title: Reaches beyond Wi-Fi
+    body: This Wi-Fi, your own devices over Tailscale, or anyone with the link through Cloudflare, without touching your router.
+  - title: Built for a shelf
+    body: Battery charge-limit guard, thermal slowdown, restart recovery and 30-day uptime bars.
+source:
+  repo: tanzir71/pocket-server
+  public: true
+  license: Apache-2.0
+release:
+  repo: tanzir71/pocket-server
+  tag_prefix: v
+  asset_patterns:
+    arm64-v8a: '*-arm64-v8a.apk'
+    armeabi-v7a: '*-armeabi-v7a.apk'
+    x86_64: '*-x86_64.apk'
+    x86: '*-x86.apk'
+    universal: '*-universal.apk'
+  legacy_apk: null
+signer:
+  sha256: [d7625ea2792bb72156ecc698c287553c0989c6669a04db8297d4df4e145dbf3a]
+  debug_ok: false
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.ACCESS_LOCAL_NETWORK: Lets devices on your Wi-Fi reach the sites and shares the phone serves.
+  android.permission.POST_NOTIFICATIONS: Shows that the server is running and who is connected.
+  android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: Asks Android not to stop the server while the screen is off.
+screens:
+  - path: docs/assets/app-home.png
+    repo: tanzir71/pocket-server
+    caption: Server home
+links:
+  landing: https://tanzir71.github.io/pocket-server/
+  issues: https://github.com/tanzir71/pocket-server/issues
+locales: [en]

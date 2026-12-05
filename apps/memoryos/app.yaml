@@ -1,0 +1,66 @@
+slug: memoryos
+name: MemoryOS
+job: memory
+status: experimental
+summary: Ties calls, texts and meetings into threads on your phone, and learns what's due next.
+short: A private timeline of what happened and what's due
+description: >-
+  Ties calls, messages, emails, meetings, orders and payments into threads you
+  can look back on, and learns repeating cycles such as bills and recharges so
+  it can tell you what is due next. Everything is worked out and stored on the
+  phone. There is no server, no account and no cloud sync.
+features:
+  - title: Today
+    body: A short headline for the day, open asks that need you, bills and calls due in the next 7 days, and a grouped timeline of threads.
+  - title: Threads with reasons
+    body: Links calls, chats, emails, events, orders and payments about the same thing. Every link shows why it was made and can be split out.
+  - title: Ahead and patterns
+    body: Learns recurring recharges, bills, rent and weekly calls, and marks each prediction as Stated, Learned or a Guess.
+  - title: What MemoryOS sees
+    body: One screen with every source switch, what is read and what is never read, a 1-hour pause and time-range deletion.
+caveat: The 2.0.0 release is signed with an Android debug key, so a future re-signed version may need a reinstall.
+source:
+  repo: tanzir71/memoryOS
+  public: true
+release:
+  repo: tanzir71/memoryOS
+  tag_prefix: v
+  asset_patterns:
+    universal: 'app-release.apk'
+  legacy_apk: memoryos/assets/memoryos.apk
+signer:
+  sha256: [14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd]
+  debug_ok: true
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.READ_SMS: Imports the stored SMS you choose, for bills, recharges and personal texts. One-time codes are never kept.
+  android.permission.READ_CALL_LOG: Reads call times and length to build threads and weekly call rhythms. It never records or listens to calls.
+  android.permission.BIND_NOTIFICATION_LISTENER_SERVICE: Reads notifications from the apps you choose, such as chats, email and orders. It never opens those apps or reads inside them.
+  android.permission.READ_CONTACTS: Matches numbers and senders to the names in your contacts.
+  android.permission.READ_CALENDAR: Links calendar events and guests into threads. It never edits or creates events.
+  android.permission.RECORD_AUDIO: Records the voice notes you start yourself.
+  android.permission.POST_NOTIFICATIONS: Tells you when something you track is due.
+  android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: Asks Android not to stop the notification reader in the background.
+  android.permission.ACCESS_FINE_LOCATION: Kept for the optional Places source, which is off by default. Never requested until you turn Places on.
+  android.permission.ACCESS_COARSE_LOCATION: Kept for the optional Places source, which is off by default. Never requested until you turn Places on.
+  android.permission.ACCESS_BACKGROUND_LOCATION: Kept for the optional Places source, which is off by default. Never requested until you turn Places on.
+  android.permission.BLUETOOTH_CONNECT: Declared in the 2.0.0 manifest. No source in What MemoryOS sees uses it yet.
+  android.permission.BLUETOOTH_SCAN: Declared in the 2.0.0 manifest. No source in What MemoryOS sees uses it yet.
+screens:
+  - path: handover/screens/01-today.png
+    repo: tanzir71/memoryOS
+    caption: Today
+  - path: handover/screens/02-thread.png
+    repo: tanzir71/memoryOS
+    caption: A thread and why it was linked
+  - path: handover/screens/05-what-memoryos-sees.png
+    repo: tanzir71/memoryOS
+    caption: What MemoryOS sees
+links:
+  landing: https://tanzir71.github.io/memoryOS/
+  issues: https://github.com/tanzir71/memoryOS/issues
+locales: [en]

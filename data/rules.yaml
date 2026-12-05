@@ -1,0 +1,119 @@
+# Platform rules that change what a visitor must do to install or use an app.
+# Each rule is data: the site computes per-app exposure from the app's extracted
+# permissions and targetSdk, and shows the guidance text. Re-check every source
+# before each release of the site and bump last_checked.
+# Copy rules: plain words, no italics, no fear language.
+
+- id: dev-verification
+  title: Google developer verification
+  kind: install_gate
+  applies_when:
+    always: true                    # every app on certified Android 8+ devices
+    unless_registered: true          # app.yaml google_registration.status == registered
+  exempt_routes: [usb]               # ADB installs are not checked
+  regions:
+    enforced: [BR, ID, SG, TH]       # since 2026-09-30, only for 7 named stores
+    global_start: 2027-01            # widens to all install sources over several months
+    bangladesh: not_enforced         # as of last_checked
+  register_by: 2027-03-01
+  user_fix: >-
+    Turn on Developer options, then "Allow apps from unverified developers".
+    Confirm nobody is asking you to do this, restart, wait 24 hours once, then
+    confirm with fingerprint, face or PIN. Android asks "Install anyway" for
+    each unverified app.
+  sources:
+    - https://developer.android.com/developer-verification/guides/faq
+    - https://developer.android.com/blog/posts/android-developer-verification-2027
+    - https://developer.android.com/developer-verification/guides/distributor-resources
+    - https://support.google.com/android/answer/17588095?hl=en
+  last_checked: 2026-12-05
+
+- id: efp
+  title: Play Protect enhanced fraud protection
+  kind: install_block
+  applies_when:
+    any_permission: [android.permission.READ_SMS, android.permission.RECEIVE_SMS, android.permission.BIND_NOTIFICATION_LISTENER_SERVICE, android.permission.BIND_ACCESSIBILITY_SERVICE]
+  affected_routes: [direct]          # browser, messaging app or file manager installs
+  regions:
+    coverage: "185 markets per Google (list unpublished); Bangladesh assumed, not confirmed"
+  user_fix: >-
+    Install with Obtainium or the F-Droid repo, or over USB from a computer.
+    Do not tell users to turn off Play Protect.
+  unconfirmed: "Whether store-client installs (Obtainium, Droid-ify) avoid the block. Test on a phone before promising it."
+  sources:
+    - https://security.googleblog.com/2024/02/piloting-new-ways-to-protect-Android-users-from%20financial-fraud.html
+    - https://blog.google/security/keeping-google-play-android-app-ecosystem-safe-2025/
+    - https://developers.google.com/android/play-protect/warning-dev-guidance
+  last_checked: 2026-12-05
+
+- id: restricted-settings
+  title: Restricted settings
+  kind: post_install_step
+  applies_when:
+    any_permission: [android.permission.READ_SMS, android.permission.RECEIVE_SMS, android.permission.BIND_NOTIFICATION_LISTENER_SERVICE, android.permission.BIND_ACCESSIBILITY_SERVICE]
+    maybe_permission: [android.permission.SEND_SMS]   # unconfirmed; label as "may"
+  min_android: 13                     # 13 for notification listener and accessibility; 15 adds SMS
+  exempt_routes: [obtainium, fdroid]  # session-based installers, per Android Authority (2024); re-test
+  user_fix: "Open App info, tap ⋮ and choose Allow restricted settings, then grant the permission in the app."
+  sources:
+    - https://support.google.com/android/answer/12623953?hl=en
+    - https://androidauthority.com/android-15-restricted-settings-sideloading-3481098
+  last_checked: 2026-12-05
+
+- id: samsung-auto-blocker
+  title: Samsung Auto Blocker
+  kind: install_block
+  applies_when:
+    device_brand: samsung             # on by default on phones launched with One UI 6.1.1+
+  affected_routes: [direct, obtainium, fdroid, usb]
+  user_fix: "Settings › Security and privacy › Auto Blocker, switch it off while installing."
+  sources:
+    - https://www.samsung.com/pk/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/
+  last_checked: 2026-12-05
+
+- id: otp-sms-hold
+  title: One-time-code SMS hold (Android 17)
+  kind: runtime_behaviour
+  applies_when:
+    any_permission: [android.permission.READ_SMS, android.permission.RECEIVE_SMS]
+  detail: >-
+    Texts in WebOTP or SMS Retriever format are held for 3 hours for every app.
+    Apps targeting API 37 also lose ordinary texts that look like one-time codes
+    for 3 hours.
+  sources:
+    - https://developer.android.com/about/versions/17/behavior-changes-all?hl=en
+    - https://developer.android.com/about/versions/17/behavior-changes-17?hl=en
+  last_checked: 2026-12-05
+
+- id: local-network-permission
+  title: Local network permission (target 37)
+  kind: runtime_behaviour
+  applies_when:
+    target_sdk_at_least: 37
+    any_permission: [android.permission.INTERNET]
+  detail: "Apps that talk to devices on the local network must request ACCESS_LOCAL_NETWORK."
+  sources:
+    - https://developer.android.com/about/versions/17/behavior-changes-17?hl=en
+  last_checked: 2026-12-05
+
+- id: exact-alarms
+  title: Exact alarms off by default (Android 14+)
+  kind: runtime_behaviour
+  applies_when:
+    any_permission: [android.permission.SCHEDULE_EXACT_ALARM]
+  detail: "New installs don't get exact alarms until the user allows them or the app is exempt from battery optimisation."
+  sources:
+    - https://developer.android.com/about/versions/14/changes/schedule-exact-alarms
+  last_checked: 2026-12-05
+
+- id: advanced-protection
+  title: Android Advanced Protection
+  kind: install_block
+  applies_when:
+    user_setting: advanced_protection
+  affected_routes: [direct, obtainium, fdroid]
+  detail: "Blocks installs and updates from unknown sources. Android 17 (Dec 2026) allows a 3-hour pause."
+  sources:
+    - https://support.google.com/android/answer/16339980?hl=en
+    - https://blog.google/security/new-android-security-features-dec-2026/
+  last_checked: 2026-12-05

@@ -1,0 +1,49 @@
+slug: promiseqr
+name: PromiseQR
+job: money
+status: legacy
+summary: Borrowing and lending records you swap by QR code, Nearby or SMS.
+short: Lend and borrow records swapped by QR
+description: >-
+  Records personal borrowing and lending on your phone, and both people
+  confirm the same promise by swapping a QR code, a Nearby transfer or an SMS
+  code. Repayments and closing are confirmed the same way.
+features:
+  - title: Both sides confirm
+    body: A request, an acceptance, repayments and closing each pass between the two phones, so both ledgers agree.
+  - title: Swap without a server
+    body: Exchange promises by QR code, Android Nearby when you're close, or a short SMS code.
+  - title: Backups and reminders
+    body: Keeps the ledger on the phone with backup and import, and can text a reminder when you allow it.
+source:
+  repo: null
+  public: false
+release:
+  repo: null
+  legacy_apk: promiseqr/assets/promiseqr.apk
+signer:
+  sha256: [14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd]
+  debug_ok: true
+  previous: []
+google_registration:
+  status: not_registered
+  account: null
+  date: null
+permission_notes:
+  android.permission.CAMERA: Scans promise QR codes.
+  android.permission.READ_CONTACTS: Looks up the person when you create or import a promise.
+  android.permission.SEND_SMS: Sends promise codes or reminders by SMS when you turn that on. Each text may cost money on your plan.
+  android.permission.BLUETOOTH_SCAN: Finds the other phone for a Nearby transfer.
+  android.permission.BLUETOOTH_CONNECT: Connects to the other phone for a Nearby transfer.
+  android.permission.BLUETOOTH_ADVERTISE: Makes your phone visible to the other phone during a Nearby transfer.
+  android.permission.NEARBY_WIFI_DEVICES: Lets Nearby use Wi-Fi Direct between the two phones.
+  android.permission.ACCESS_FINE_LOCATION: Required by Android for Nearby discovery on older versions. The app doesn't record where you are.
+  android.permission.ACCESS_COARSE_LOCATION: Required by Android for Nearby discovery on older versions. The app doesn't record where you are.
+screens:
+  - path: promiseqr/assets/promiseqr-screenshot.jpg
+    repo: tanzir71/android-apk-lab
+    caption: Ledger home and trust profile
+links:
+  landing: null
+  issues: null
+locales: [en]

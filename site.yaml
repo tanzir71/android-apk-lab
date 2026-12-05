@@ -1,0 +1,45 @@
+# Site-wide settings for tools/build.py. Facts about apps never go here.
+title: APK Lab
+byline: tanziro.com
+base_url: https://tanzir71.github.io/android-apk-lab/
+repo: tanzir71/android-apk-lab
+owner: tanzir71
+author:
+  name: Tanzir Rahman
+  url: https://tanziro.com
+region: BD                 # drives the rules strip sentence
+default_abi: arm64-v8a     # catalog sizes and the default download
+featured_app: bengal-ledger  # fingerprints shown in the home Verify section
+template_url: https://github.com/tanzir71/android-apk-lab/generate   # works once the repo is marked as a template (owner setting)
+issues_url: https://github.com/tanzir71/android-apk-lab/issues
+features:
+  fdroid: false            # phase 3: show the F-Droid route once the repo exists (handoff Q7)
+  fdroid_repo_url: null
+  usb: true                # the USB route with manual adb steps on /usb/
+  webusb: false            # phase 3: in-browser install with vendored Tango
+  kitchen: true            # /_kitchen/ component page (excluded from the sitemap)
+budgets:
+  html_kb: 60
+  css_kb: 30
+  js_kb: 25
+jobs:
+  money: Money
+  people: People
+  safety: Safety
+  home-lab: Home lab
+  devices: Devices
+  memory: Memory
+  documents: Documents
+  voice: Voice
+  server: Server
+  community: Community
+  care: Care
+  health: Health
+countries:
+  BD: Bangladesh
+  BR: Brazil
+  ID: Indonesia
+  SG: Singapore
+  TH: Thailand
+  IN: India
+  US: United States

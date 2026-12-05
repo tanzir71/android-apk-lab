@@ -1,0 +1,92 @@
+{
+  "slug": "sms-wake-lan",
+  "package": "com.smstowol.wakesms.sms_wake_lan",
+  "label": "Wake LAN",
+  "icon": "icons/sms-wake-lan.webp",
+  "screens": [
+    {
+      "path": "sms-wake-lan/assets/sms-wake-lan-screenshot.png",
+      "repo": "tanzir71/android-apk-lab",
+      "ref": null,
+      "files": {
+        "720": "screens/sms-wake-lan/01-sms-wake-lan-screenshot-720.webp",
+        "360": "screens/sms-wake-lan/01-sms-wake-lan-screenshot-360.webp"
+      },
+      "width": 720,
+      "height": 1562
+    }
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "versionCode": 1,
+      "tag": null,
+      "published_at": "2026-06-19T20:29:02Z",
+      "release_url": null,
+      "notes_md": "First public build, kept in the APK Lab repository.",
+      "label": "Wake LAN",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "artifacts": [
+        {
+          "abi": "universal",
+          "name": "sms-wake-lan.apk",
+          "url": "https://tanzir71.github.io/android-apk-lab/sms-wake-lan/assets/sms-wake-lan.apk",
+          "bytes": 48728146,
+          "sha256": "6ae24e6f3564b9d0d85d02f71bb60437a89541e1c2ed0a2f90e9c3bf0454217f",
+          "versionCode": 1,
+          "native_abis": [
+            "arm64-v8a",
+            "armeabi-v7a",
+            "x86_64"
+          ]
+        }
+      ],
+      "native_abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "abis_in_universal": {
+        "arm64-v8a": 16.3,
+        "armeabi-v7a": 13.7,
+        "x86_64": 17.8
+      },
+      "signers": [
+        {
+          "sha256": "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd",
+          "subject": "CN=Android Debug, O=Android, C=US",
+          "subject_fields": {
+            "CN": "Android Debug",
+            "O": "Android",
+            "C": "US"
+          },
+          "not_before": "2025-10-13T10:02:23Z",
+          "not_after": "2055-10-06T10:02:23Z",
+          "debug": true,
+          "schemes": [
+            "v2"
+          ]
+        }
+      ],
+      "schemes": [
+        "v2"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.CHANGE_NETWORK_STATE",
+        "android.permission.INTERNET",
+        "android.permission.RECEIVE_SMS",
+        "android.permission.WAKE_LOCK"
+      ],
+      "app_private_permissions": [
+        "com.smstowol.wakesms.sms_wake_lan.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "internet": true,
+      "attestation": null,
+      "source": "legacy-copy",
+      "extracted_with": "aapt2+apksigner"
+    }
+  ]
+}
