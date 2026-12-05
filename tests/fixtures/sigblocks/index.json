@@ -1,0 +1,50 @@
+[
+  {
+    "bin": "bengal-ledger-bengal-ledger.bin",
+    "location": "bengal-ledger/assets/bengal-ledger.apk"
+  },
+  {
+    "bin": "bluetooth-mouse-jiggler-bluetooth-mouse-jiggler.bin",
+    "location": "bluetooth-mouse-jiggler/assets/bluetooth-mouse-jiggler.apk"
+  },
+  {
+    "bin": "memoryos-memoryos.bin",
+    "location": "memoryos/assets/memoryos.apk"
+  },
+  {
+    "bin": "pocket-crm-pocket-crm.bin",
+    "location": "pocket-crm/assets/pocket-crm.apk"
+  },
+  {
+    "bin": "promiseqr-promiseqr.bin",
+    "location": "promiseqr/assets/promiseqr.apk"
+  },
+  {
+    "bin": "sms-geolocate-sms-geolocate.bin",
+    "location": "sms-geolocate/assets/sms-geolocate.apk"
+  },
+  {
+    "bin": "sms-wake-lan-sms-wake-lan.bin",
+    "location": "sms-wake-lan/assets/sms-wake-lan.apk"
+  },
+  {
+    "bin": "tanzir71-git-pocket-crm-v2.0.0-PocketCRM.bin",
+    "location": "github.com/tanzir71/git-pocket-crm/releases/download/v2.0.0/PocketCRM.apk"
+  },
+  {
+    "bin": "tanzir71-pocket-server-v2.0.0-pocket-server-2.0.0-arm64-v8a.bin",
+    "location": "github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk"
+  },
+  {
+    "bin": "tanzir71-rosid-v2.0.0-rosid-arm64-v8a.bin",
+    "location": "github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk"
+  },
+  {
+    "bin": "tanzir71-dayline-android-dayline-1.0.0.bin",
+    "location": "github.com/tanzir71/dayline-android/releases/latest/download/dayline-1.0.0.apk"
+  },
+  {
+    "bin": "tanzir71-memoryOS-app-release.bin",
+    "location": "github.com/tanzir71/memoryOS/releases/latest/download/app-release.apk"
+  }
+]
