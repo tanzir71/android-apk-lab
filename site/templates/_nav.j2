@@ -1,0 +1,35 @@
+{% set cur = {"home": "apps", "app": "apps", "install": "install", "usb": "install", "verify": "verify", "rules": "rules", "builders": "builders"}.get(page, "") %}
+{% set links = [("apps", "Apps", root ~ "#apps"), ("install", "Install help", root ~ "#install"), ("verify", "Verify", root ~ "verify/"), ("rules", "Android rules", root ~ "rules/"), ("builders", "Builders", root ~ "builders/")] %}
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="{{ root }}" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by {{ site.byline }}</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      {% for key, label, href in links %}
+      <a href="{{ href }}"{% if key == cur %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <form class="search" role="search" action="{{ root }}#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="{{ root }}#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          {% for key, label, href in links %}
+          <a href="{{ href }}"{% if key == cur %} aria-current="page"{% endif %}>{{ label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>

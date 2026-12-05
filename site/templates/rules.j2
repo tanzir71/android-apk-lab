@@ -1,0 +1,40 @@
+{% extends "base.j2" %}
+{% import "_ui.j2" as ui with context %}
+{% block main %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="t-label">Android rules</p>
+    <h1 class="t-h1">What's changing for apps from outside Play</h1>
+    <p class="t-lead">Tracked against Google's own announcements. Last checked {{ rc.last_checked_long }}. Each rule below is data: the site works out which apps it touches from their permissions and target SDK.</p>
+  </header>
+  <section aria-labelledby="h-timeline" class="rules-page__timeline">
+    <h2 class="t-h2" id="h-timeline">Developer verification timeline</h2>
+    <div class="block__body">{{ ui.timeline_list(timeline) }}</div>
+  </section>
+  <section class="section" aria-labelledby="h-allrules">
+    <h2 class="t-h2" id="h-allrules" style="margin-bottom:24px">Every rule</h2>
+    <div class="rule-cards">
+      {% for r in rules_page %}
+      <article class="card rule-card" id="{{ r.id }}">
+        <div class="spread"><h3 class="t-h3">{{ r.title }}</h3>{{ ui.chip(r.kind_label, r.kind_tone) }}</div>
+        <dl>
+          <dt>What it is</dt><dd>{{ r.summary }}</dd>
+          <dt>Who it affects</dt><dd>{{ r.who }}</dd>
+          {% if r.user_fix %}<dt>What to do</dt><dd>{{ r.user_fix }}</dd>{% endif %}
+          {% if r.unconfirmed %}<dt>Not yet confirmed</dt><dd>{{ r.unconfirmed }}</dd>{% endif %}
+          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+            {% if r.device %}<span class="t-small muted">Every app, on those phones.</span>
+            {% elif r.touches %}{% for t in r.touches %}<a class="chip{% if t.maybe %} chip--outline{% endif %}" href="{{ root }}{{ t.slug }}/">{{ t.name }}{% if t.maybe %} (may){% endif %}</a>{% endfor %}
+            {% else %}<span class="t-small muted">None of the apps here.</span>{% endif %}
+          </dd>
+          <dt>Sources</dt>
+          <dd class="sources">{% for u in r.sources %}<a href="{{ u }}">{{ u|replace("https://", "") }}</a>{% endfor %}</dd>
+          <dt>Last checked</dt><dd>{{ r.last_checked|date_dmy }}</dd>
+        </dl>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

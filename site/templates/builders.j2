@@ -1,0 +1,117 @@
+{% extends "base.j2" %}
+{% import "_ui.j2" as ui with context %}
+{% block main %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="t-label">Builders · release readiness</p>
+    <h1 class="t-h1">{{ M.number_word(b.n) }} apps, {{ M.number_word(b.k)|lower }} {{ "fix" if b.k == 1 else "fixes" }} before {{ rc.global_start }}</h1>
+    <p class="t-lead">Read from each app's latest release APK on {{ rc.last_checked_long }}. Fix the red items before registering with Google's developer verification, because registration ties each package name to one signing key.</p>
+  </header>
+  <div class="tiles" style="--cols:{{ b.tiles|length }}">
+    {% for t in b.tiles %}
+    <div class="card">
+      {{ ui.chipd(t.chip) }}
+      <p class="t-h1 num">{{ t.big }}</p>
+      <b>{{ t.label }}</b>
+      <p>{{ t.text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <section class="block" aria-labelledby="h-ready">
+    <h2 class="t-h2" id="h-ready">Per-app readiness</h2>
+    <div class="dtable block__body">
+      <table class="ready stack-table">
+        <thead><tr><th scope="col">App</th><th scope="col">Signer</th><th scope="col">Google registration</th><th scope="col">Download today</th><th scope="col">Sideload checks it hits</th><th scope="col">Next step</th></tr></thead>
+        <tbody>
+          {% for a in apps|sort(attribute="name") %}
+          {% set r = a.readiness %}
+          <tr>
+            <td data-th="App"><b><a href="{{ root }}{{ a.slug }}/">{{ a.name }}</a></b><span class="t-mono-s muted wrap-any">{{ a.package }}</span></td>
+            <td data-th="Signer"><div class="stack-8">{% if r.release_key %}{{ ui.chip("Release key", "ok") }}{% else %}{{ ui.chip("Debug key", "risk") }}{% endif %}{% if not r.package_ok %}<div>{{ ui.chip("com.example", "risk") }}</div>{% endif %}</div></td>
+            <td data-th="Registration">{{ ui.chipd(a.registration_chip) }}</td>
+            <td data-th="Download"><span class="num">{{ a.size_default }}</span><div class="t-mono-s muted">{% if r.splits %}split per ABI{% else %}universal{% endif %}</div></td>
+            <td data-th="Checks">{% if a.sideload_checks %}{% set c = a.sideload_checks|join(", ") %}{{ c[:1]|upper }}{{ c[1:] }}{% else %}None found{% endif %}</td>
+            <td data-th="Next step">{{ r.next_step }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="t-small muted" style="margin-top:14px">Signer, size and permissions come from the APK files. “Sideload checks” combine those permissions with Google's published rules on the <a href="{{ root }}rules/">Android rules</a> page; they change when an app's permissions or target SDK change.</p>
+  </section>
+</div>
+
+<section class="section" aria-labelledby="h-pipe">
+  <div class="wrap">
+    <h2 class="t-h2" id="h-pipe">One tag, one workflow, every output</h2>
+    <p class="t-body muted" style="margin-top:8px">Runs on free GitHub Actions for a public repo. APKs live in GitHub Releases, so the Pages site stays small.</p>
+    <ol class="pipeline block__body">
+      <li><span class="t-label">01 · Tag</span><p>git tag v1.1.0 on the app repo</p></li>
+      <li><span class="t-label">02 · Build</span><p>flutter build apk --split-per-abi</p></li>
+      <li><span class="t-label">03 · Sign</span><p>release key from repo secrets</p></li>
+      <li><span class="t-label">04 · Read</span><p>aapt2 + apksigner: permissions, SDKs, ABIs, cert</p></li>
+      <li class="is-gate"><span class="t-label">05 · Gate</span><p>signer matches app.yaml, permission diff, versionCode up</p></li>
+      <li><span class="t-label">06 · Attest</span><p>actions/attest: build provenance</p></li>
+      <li><span class="t-label">07 · Publish</span><p>ingest PR, then Pages build</p></li>
+    </ol>
+    <p class="note-bar">The gate is the safety net. A changed signing certificate fails the ingest. A new permission fails it too, until data/permissions.yaml gives it a plain label, and a sensitive one needs a sentence in app.yaml explaining why the app needs it. That sentence becomes the permission text on the site.</p>
+  </div>
+</section>
+
+<section class="section" id="model" aria-labelledby="h-model">
+  <div class="wrap">
+    <h2 class="t-h2" id="h-model">One hand-written file per app; everything else is derived</h2>
+    <div class="model block__body">
+      <div class="card">
+        <div class="spread"><h3 class="t-h3">app.yaml</h3><span class="t-small muted">written by you</span></div>
+        <ul>
+          <li>slug · name · job · status</li>
+          <li>summary · short · description · features</li>
+          <li>source: repo, public, license</li>
+          <li>release: repo, asset_patterns</li>
+          <li>signer: expected cert SHA-256</li>
+          <li>permission_notes: why each one</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="spread"><h3 class="t-h3">releases/&lt;slug&gt;.json</h3><span class="t-small muted">written by ingest</span></div>
+        <ul>
+          <li>version · versionCode · published_at</li>
+          <li>minSdk · targetSdk · label</li>
+          <li>artifacts[]: abi, url, bytes, sha256</li>
+          <li>signers[]: sha256, subject, debug, schemes</li>
+          <li>permissions[] · internet</li>
+          <li>attestation · notes_md</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="spread"><h3 class="t-h3">Generated outputs</h3><span class="t-small muted">rebuilt on every push</span></div>
+        <ul>
+          <li>/&lt;slug&gt;/ pages and install guide</li>
+          <li>/apps.json · /feed.json (JSON Feed 1.1)</li>
+          {% if fdroid %}<li>/fdroid/repo (signed index-v2)</li>{% endif %}
+          <li>Obtainium add links</li>
+          <li>llms.txt · sitemap.xml · schema.org</li>
+          <li>/&lt;slug&gt;/llms.md per app</li>
+        </ul>
+      </div>
+    </div>
+    <p class="t-small muted" style="margin-top:14px">signers is a list on purpose: key rotation and Android 17's new signature scheme both mean one app can carry more than one certificate over time.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-decide">
+  <div class="wrap">
+    <h2 class="t-h2" id="h-decide">Decisions to make before {{ rc.global_start }}</h2>
+    <div class="decisions block__body">
+      {% for d in decisions %}
+      <div class="card">
+        <span class="t-label">{{ "%02d"|format(loop.index) }}</span>
+        <h3 class="t-h3">{{ d.title }}</h3>
+        {{ d.html }}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,250 @@
+{% extends "base.j2" %}
+{% import "_ui.j2" as ui with context %}
+{% block main %}
+{% set v = a.v %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{{ root }}#apps">Apps</a><span aria-hidden="true">/</span>
+    <a href="{{ root }}?job={{ a.job }}#job-{{ a.job }}">{{ a.job_label }}</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{{ a.name }}</span>
+  </nav>
+  <div class="app-layout">
+    <div class="app-main">
+      <header class="app-top app-head">
+        {{ ui.tile(a, root, "l") }}
+        <div>
+          <h1 class="t-h1">{{ a.name }}</h1>
+          <p class="t-lead">{{ a.description }}</p>
+          <div class="row-wrap">
+            {% for c in a.chips %}{{ ui.chipd(c) }}{% endfor %}
+            {{ ui.chip(a.status_label) }}
+          </div>
+          <p class="t-mono-s">{{ a.package }} · version {{ v.version }} (build {{ v.versionCode }}) · Android {{ a.min_android }} or newer</p>
+          {% if a.legacy %}<p class="banner banner--sunken">This is an older build kept for existing users.</p>{% endif %}
+          {% if a.caveat %}<p class="banner banner--warn">{{ a.caveat }}</p>{% endif %}
+        </div>
+      </header>
+
+      <div class="app-content">
+        <nav class="tabs" aria-label="On this page" data-tabs>
+          <a href="#overview" class="is-active">Overview</a>
+          <a href="#permissions">Permissions</a>
+          <a href="#verify">Verify</a>
+          <a href="#versions">Versions</a>
+          <a href="#rules">Android rules</a>
+          <a href="#compatibility">Compatibility</a>
+        </nav>
+
+        <section class="block" id="overview" aria-labelledby="h-overview">
+          <div class="{% if a.screens %}overview{% endif %}">
+            <div>
+              <h2 class="t-h2" id="h-overview">What it does</h2>
+              <ul class="features block__body">
+                {% for ft in a.features %}
+                <li><h3 class="t-h3">{{ ft.title }}</h3><p>{{ ft.body }}</p></li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% if a.screens %}
+            <div class="shots">
+              {% for s in a.screens[:3] %}
+              {% if loop.index == 2 %}<div class="shots--more">{% endif %}
+              <figure>
+                <div class="phone"><img src="{{ root }}static/{{ s.src }}" srcset="{% for f, w in s.srcset %}{{ root }}static/{{ f }} {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ '232px' if loop.first else '110px' }}" width="{{ s.w }}" height="{{ s.h }}" {% if not loop.first %}loading="lazy" {% endif %}decoding="async" alt="{{ a.name }} screenshot{% if s.caption %}: {{ s.caption }}{% endif %}"></div>
+                {% if s.caption %}<figcaption>{{ s.caption }}</figcaption>{% endif %}
+              </figure>
+              {% if loop.last and loop.index > 1 %}</div>{% endif %}
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="block" id="permissions" aria-labelledby="h-perms">
+          <h2 class="t-h2" id="h-perms">Permissions</h2>
+          <p class="t-small">Read from the {{ v.version }} manifest by the release workflow. Nothing on this list is typed by hand.</p>
+          <div class="table block__body">
+            {% set asked = a.perms.runtime + a.perms.special %}
+            {% if asked %}
+            <ul class="table__list">
+              {% for p in a.perms.runtime %}{{ ui.perm_row(p) }}{% endfor %}
+              {% if a.perms.special %}
+              <li class="table__group"><span class="t-label">Special access, switched on in Settings</span></li>
+              {% for p in a.perms.special %}{{ ui.perm_row(p) }}{% endfor %}
+              {% endif %}
+            </ul>
+            {% endif %}
+            {% set n_install = a.perms.install|length + a.perms.private|length %}
+            {% if n_install %}
+            <details{% if not asked %} open{% endif %}>
+              <summary>Also granted at install ({{ n_install }})</summary>
+              <ul class="table__list">
+                {% for p in a.perms.install %}{{ ui.perm_row(p) }}{% endfor %}
+                {% for p in a.perms.private %}
+                <li class="perm">
+                  <div>
+                    <h4 class="perm__name">App-private signal</h4>
+                    <p class="perm__why">Added by Android's build tools so the app can only message itself.</p>
+                    <p class="perm__const">…{{ p.rsplit(".", 1)[-1] }}</p>
+                  </div>
+                  <div class="perm__chips">{{ ui.chip("Automatic") }}</div>
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% endif %}
+            {% if a.perms.not_requested %}
+            <div class="not-req">
+              <p class="t-label">Not requested</p>
+              <div class="row-wrap">{% for x in a.perms.not_requested %}{{ ui.chip(x, "ok") }}{% endfor %}</div>
+            </div>
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="block" id="verify" aria-labelledby="h-verify">
+          <h2 class="t-h2" id="h-verify">Verify</h2>
+          <p class="t-small">Check the certificate first: it is the same on every version. File hashes change with every build and every CPU split.</p>
+          <div class="block__body verify-app">
+            <div class="stack-12">
+              {% for x in a.artifacts %}
+              {{ ui.copyfield(x.abi_label ~ " · " ~ x.size_exact ~ " · SHA-256", x.sha256, "sha-" ~ x.abi) }}
+              {% endfor %}
+              <p class="t-small muted"><a href="{{ root }}verify/">Check a downloaded file in your browser →</a></p>
+            </div>
+            <div class="stack-12">
+              <div class="card">
+                <p class="t-label">AppVerifier</p>
+                <pre class="mono-block" style="margin-top:10px" id="av-{{ a.slug }}">{{ a.package }}
+{{ a.signer_fp }}</pre>
+                <button class="btn btn--quiet" type="button" data-copy="#av-{{ a.slug }}" style="margin-top:10px">Copy for AppVerifier →</button>
+              </div>
+              <div class="code-card">
+                <pre>$ apksigner verify --print-certs \
+    {{ a.default.name }}</pre>
+                <p class="t-small">Look for “Signer #1 certificate SHA-256 digest” and compare it with {{ a.signer.sha256|short_fp }}.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="versions" aria-labelledby="h-versions">
+          <h2 class="t-h2" id="h-versions">Versions</h2>
+          <p class="t-small">Every build lists its sizes, signer and where it was built. Follow releases with feed.json or Obtainium.</p>
+          <div class="dtable block__body">
+            <table class="stack-table">
+              <thead><tr><th scope="col">Version</th><th scope="col">Changes</th><th scope="col">{{ M.ABI_LABEL[site.default_abi] }}</th><th scope="col">Universal</th><th scope="col">Signer</th><th scope="col">Provenance</th></tr></thead>
+              <tbody>
+                {% for h in a.versions %}
+                <tr id="v{{ h.version }}-{{ h.versionCode }}">
+                  <td data-th="Version" class="t-mono">{% if h.release_url %}<a href="{{ h.release_url }}">{{ h.version }}</a>{% else %}{{ h.version }}{% endif %} ({{ h.versionCode }})</td>
+                  <td data-th="Changes">{{ h.changes }}</td>
+                  <td data-th="{{ M.ABI_LABEL[site.default_abi] }}" class="t-mono">{{ h.default_size }}</td>
+                  <td data-th="Universal" class="t-mono">{{ h.universal_size }}</td>
+                  <td data-th="Signer" class="t-mono-s">{{ h.signer_short }}</td>
+                  <td data-th="Provenance">{{ ui.chip(h.provenance, "ok" if h.provenance == "Attested" else "neutral") }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="links-row">
+            {% if v.release_url %}<a href="{{ v.release_url }}">Release notes on GitHub</a>{% endif %}
+            <a href="{{ root }}feed.json">feed.json</a>
+            <a href="{{ a.obtainium.add }}">Add to Obtainium</a>
+            <a href="llms.md">llms.md</a>
+          </p>
+        </section>
+
+        <section class="block" id="rules" aria-labelledby="h-rules">
+          <h2 class="t-h2" id="h-rules">Android rules for this app</h2>
+          <p class="t-small">What Google's and Android's current checks mean for {{ a.name }} specifically. Last checked {{ rc.last_checked_short }}.</p>
+          <ul class="table table__list block__body">
+            {% for r in a.app_rules %}
+            <li class="rule-row"><b>{{ r.name }}</b><p>{{ r.text }}</p>{{ ui.chipd(r.chip) }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="block" id="compatibility" aria-labelledby="h-compat">
+          <h2 class="t-h2" id="h-compat">Compatibility</h2>
+          <div class="block__body">{{ ui.facts(a) }}</div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="Install and signer">
+      <section class="card install-card" aria-labelledby="h-install" data-abi-card>
+        <p class="t-label" id="h-install">Install</p>
+        {% if a.multi_abi %}
+        <fieldset class="seg" data-abi-seg>
+          <legend class="sr-only">CPU type</legend>
+          {% for x in a.artifacts %}
+          <input type="radio" name="abi" id="abi-{{ x.abi }}" value="{{ x.abi }}" data-url="{{ x.url }}" data-size="{{ x.size }}"{% if x.abi == a.default.abi %} checked{% endif %}>
+          <label for="abi-{{ x.abi }}"><span>{{ x.abi_label }}</span><small>{{ x.size }}</small></label>
+          {% endfor %}
+        </fieldset>
+        <p class="helper" data-abi-helper>{% if a.has_armv7 %}arm64 fits almost every phone sold since 2017. Pick armv7 for older or low-cost phones.{% else %}arm64 fits almost every phone sold since 2017. Universal works everywhere and is larger.{% endif %}</p>
+        {% else %}
+        <div class="single-abi"><span>{{ a.default.abi_label }}</span><span class="t-mono-s">{{ a.size_default }}</span></div>
+        <p class="helper">One APK for every phone{% if a.native_abis|length > 1 %}, with native code for {{ a.native_abis|length }} CPU types inside{% endif %}.</p>
+        {% endif %}
+
+        {% if not a.legacy %}
+        {% set p = a.primary %}
+        {% if p.id == "obtainium" %}
+        <a class="btn btn--primary btn--block" href="{{ a.obtainium.add }}" style="margin-top:16px">Install with Obtainium</a>
+        <p class="helper">Needs Obtainium on the phone. <a href="{{ p.get_url }}">Get Obtainium</a></p>
+        {% else %}
+        <a class="btn btn--primary btn--block" href="{{ a.default.url }}" data-abi-link style="margin-top:16px">Download APK · <span data-abi-size>{{ a.size_default }}</span></a>
+        {% endif %}
+        {% endif %}
+
+        <ul class="routes-list">
+          {% for r in a.routes %}
+          {% if a.legacy or r.id != a.primary.id %}
+          <li>
+            {% if r.id == "direct" %}
+            <a href="{{ a.default.url }}" data-abi-link><span><b>Download the APK · <span data-abi-size>{{ a.size_default }}</span></b><small>{{ r.list_note_blocked if r.may_block else r.list_note }}</small></span><span aria-hidden="true">→</span></a>
+            {% elif r.id == "obtainium" %}
+            <a href="{{ a.obtainium.add }}"><span><b>Add to Obtainium</b><small>{{ r.list_note }}</small></span><span aria-hidden="true">→</span></a>
+            {% elif r.id == "fdroid" %}
+            <a href="{{ site.features.fdroid_repo_url }}"><span><b>Add the F-Droid repo</b><small>{{ r.list_note }}</small></span><span aria-hidden="true">→</span></a>
+            {% elif r.id == "usb" %}
+            <a href="{{ root }}usb/"><span><b>Install over USB</b><small>{{ r.list_note }}</small></span><span aria-hidden="true">→</span></a>
+            {% endif %}
+          </li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+
+        {% if a.reinstall %}
+        <div class="banner banner--risk"><b>New signing key.</b> Version {{ a.reinstall.new_version }} is signed with a new key. Uninstall {{ a.reinstall.old_version }} first; your data in the old version will not carry over unless the app has its own export.</div>
+        {% endif %}
+
+        {% if a.headsup %}
+        <div class="headsup">
+          <b>{{ a.headsup.title }}</b>
+          <p>{{ a.headsup.text }}</p>
+          <a class="btn btn--quiet" href="install/">Walk me through it →</a>
+        </div>
+        {% elif not a.legacy %}
+        <a class="btn btn--quiet" href="install/" style="margin-top:14px">Step-by-step install guide →</a>
+        {% endif %}
+      </section>
+
+      {{ ui.signer_card(a) }}
+
+      <section class="card qr-card" aria-labelledby="h-qr">
+        <div class="qr">
+          {{ qr }}
+          <div>
+            <h2 class="t-h3" id="h-qr">On a computer?</h2>
+            <p class="t-small muted" style="margin-top:6px">Scan to open this page on your phone, or use the <a href="{{ root }}usb/">USB route</a> from here.</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

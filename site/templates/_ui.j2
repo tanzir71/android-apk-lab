@@ -1,0 +1,135 @@
+{# Component partials. Figma Foundations / Components (5:2). #}
+
+{% macro chip(text, tone="neutral", dot=None) -%}
+<span class="chip{% if tone and tone != 'neutral' %} chip--{{ tone }}{% endif %}">{% if dot or (dot is none and tone not in ('neutral', 'outline', 'night')) %}<span class="chip__dot" aria-hidden="true"></span>{% endif %}{{ text }}</span>
+{%- endmacro %}
+
+{% macro chipd(c) -%}{{ chip(c.text, c.tone, c.dot if c.dot is defined else None) }}{%- endmacro %}
+
+{% macro btn(label, href, kind="primary", extra="", attrs="") -%}
+<a class="btn btn--{{ kind }}{% if extra %} {{ extra }}{% endif %}" href="{{ href }}" {{ attrs|safe }}>{{ label }}</a>
+{%- endmacro %}
+
+{% macro tile(a, root, size="") -%}
+<span class="tile{% if size == 'l' %} tile--l{% endif %}" aria-hidden="true">{% if a.icon %}<img src="{{ root }}static/{{ a.icon }}" alt="" width="{{ 64 if size == 'l' else 40 }}" height="{{ 64 if size == 'l' else 40 }}" loading="lazy">{% else %}{{ a.initials }}{% endif %}</span>
+{%- endmacro %}
+
+{% macro copyfield(label, value, id) -%}
+<div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">{{ label }}</span><button class="copyfield__btn" type="button" data-copy="#{{ id }}">Copy</button></div>
+  <div class="copyfield__value" id="{{ id }}">{{ value }}</div>
+</div>
+{%- endmacro %}
+
+{% macro section_head(eyebrow, title, sub=None, id=None) -%}
+<header class="section-head">
+  <p class="t-label">{{ eyebrow }}</p>
+  <h2 class="t-h2"{% if id %} id="{{ id }}"{% endif %}>{{ title }}</h2>
+  {% if sub %}<p class="t-body">{{ sub }}</p>{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro app_row(a, root) -%}
+<li class="app-item" data-slug="{{ a.slug }}" data-job="{{ a.job }}" data-uses="{{ a.uses|join(' ') }}" data-status="{{ a.status }}" data-internet="{{ 'yes' if a.internet else 'no' }}" data-size="{{ a.default.bytes }}" data-updated="{{ a.updated }}" data-name="{{ a.name|lower }}" data-search="{{ (a.name ~ ' ' ~ a.summary ~ ' ' ~ a.job_label ~ ' ' ~ a.package ~ ' ' ~ (a.perms.runtime|map(attribute='label')|join(' ')) ~ ' ' ~ (a.perms.special|map(attribute='label')|join(' ')) ~ ' ' ~ (a.v.permissions|join(' ')))|lower }}">
+  <article class="app-row">
+    {{ tile(a, root) }}
+    <div class="app-row__main">
+      <h3 class="app-row__name t-h3"><a href="{{ root }}{{ a.slug }}/">{{ a.name }}</a></h3>
+      <p class="app-row__line">{{ a.summary }}</p>
+      <p class="app-row__short">{{ a.short }}</p>
+      <div class="row-wrap">{% for c in a.chips %}{{ chipd(c) }}{% endfor %}</div>
+    </div>
+    <div class="app-row__size">
+      <div class="t-mono num">{{ a.size_default }}</div>
+      <div class="t-mono-s">{% if a.was %}was {{ a.size_was }}{% elif a.default.abi == 'universal' %}universal{% else %}{{ M.ABI_LABEL[a.default.abi] }}{% endif %}</div>
+    </div>
+    <a class="btn btn--secondary btn--sm" href="{{ root }}{{ a.slug }}/" aria-label="Get {{ a.name }}">Get</a>
+  </article>
+</li>
+{%- endmacro %}
+
+{% macro verify_widget(root, compact=False, sample=None) -%}
+<div class="verify-widget" data-verify data-apps="{{ root }}apps.json">
+  <label class="drop" data-drop>
+    <input type="file" accept=".apk,application/vnd.android.package-archive" data-file aria-label="Choose an APK file to check">
+    <span class="drop__title">Drop .apk here, or {% if compact %}paste a hash{% else %}choose a file{% endif %}</span>
+    <span class="drop__sub">Hashing runs in your browser. Nothing is uploaded.</span>
+  </label>
+  <form class="paste" data-paste>
+    <label class="sr-only" for="hash-{{ 'c' if compact else 'f' }}">SHA-256 of a file or a signing certificate</label>
+    <input id="hash-{{ 'c' if compact else 'f' }}" name="hash" autocomplete="off" spellcheck="false" placeholder="Paste a SHA-256, with or without colons">
+    <button class="btn btn--secondary btn--sm" type="submit">Check</button>
+  </form>
+  <div class="progress" data-progress hidden><span></span></div>
+  <div class="vresult" data-result aria-live="polite">
+    <span class="chip">{% if sample %}Example{% else %}Ready{% endif %}</span>
+    <div>
+      {% if sample %}
+      <div class="vresult__title">{{ sample.name }} {{ sample.v.version }} · {{ sample.default.abi_label }}</div>
+      <div class="t-mono-s">Signed by {{ sample.signer_subject }} · {{ sample.signer.sha256|short_fp }}</div>
+      {% else %}
+      <div class="vresult__title">Results show up here</div>
+      <div class="t-mono-s">A listed build shows its app, version, ABI and signer.</div>
+      {% endif %}
+    </div>
+  </div>
+  <noscript><p class="t-small muted" style="margin-top:10px">Checking needs JavaScript. Without it, compare the hashes on each app page by hand.</p></noscript>
+</div>
+{%- endmacro %}
+
+{% macro route_card(r, root) -%}
+<article class="route" id="route-{{ r.id }}">
+  <div class="route__top"><span class="t-label">Route {{ r.letter }}</span>{% if r.chip %}{{ chipd(r.chip) }}{% endif %}</div>
+  <h3 class="t-h3">{{ r.name }}</h3>
+  <p class="route__desc">{{ r.description }}</p>
+  <dl class="kv">
+    {% for k, v in r.rows %}<dt>{{ k }}</dt><dd>{{ chip(v.text, v.tone) }}</dd>{% endfor %}
+  </dl>
+  {% if r.id == "obtainium" %}<a class="btn btn--quiet route__link" href="{{ r.get_url }}">Get Obtainium →</a>
+  {% elif r.id == "usb" %}<a class="btn btn--quiet route__link" href="{{ root }}usb/">Step by step →</a>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro timeline_list(items) -%}
+<ol class="timeline">
+  {% for t in items %}
+  <li><time datetime="{{ t.iso }}">{{ t.label }}</time><p>{{ t.text }}</p>{{ chip(t.chip.text, t.chip.tone) }}</li>
+  {% endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro signer_card(a) -%}
+<section class="card" aria-labelledby="signed-by">
+  <p class="t-label" id="signed-by">Signed by</p>
+  <p class="signer-subject">{{ a.signer_subject }}</p>
+  {% if a.debug %}
+  <p class="row-wrap" style="margin-top:10px">{{ chip("Debug-signed build", "risk") }}</p>
+  <p class="t-small muted" style="margin-top:8px">This build is signed with a development key. Updates may stop working if that key changes.</p>
+  {% else %}
+  <p class="t-small muted" style="margin-top:8px">Release key, valid until {{ a.signer_until }}. Every future version must carry this certificate.</p>
+  {% endif %}
+  <div style="margin-top:14px">{{ copyfield("Certificate SHA-256", a.signer_fp, "fp-" ~ a.slug) }}</div>
+</section>
+{%- endmacro %}
+
+{% macro facts(a) -%}
+<dl class="facts">
+  <div><dt class="t-label">Runs on</dt><dd>Android {{ a.min_android }} (API {{ a.v.minSdk }}) or newer</dd></div>
+  <div><dt class="t-label">Built for</dt><dd>Android {{ a.target_android }} (API {{ a.v.targetSdk }})</dd></div>
+  <div><dt class="t-label">CPU</dt><dd>{% if a.native_abis %}{{ a.native_abis|join(', ') }}{% else %}Any (no native code){% endif %}</dd></div>
+  <div><dt class="t-label">Network</dt><dd>{% if a.internet %}Internet{% else %}None requested{% endif %}</dd></div>
+  <div><dt class="t-label">Signature</dt><dd>APK Signature Scheme {{ a.schemes|join(' + ') }}</dd></div>
+  <div><dt class="t-label">Source code</dt><dd>{% if a.source_public and a.source_repo %}<a href="https://github.com/{{ a.source_repo }}">{{ a.source_repo }}</a>{% if a.license %} ({{ a.license }}){% endif %}{% else %}Not public{% endif %}</dd></div>
+</dl>
+{%- endmacro %}
+
+{% macro perm_row(p) -%}
+<li class="perm">
+  <div>
+    <h4 class="perm__name">{{ p.label }}</h4>
+    {% if p.why %}<p class="perm__why">{{ p.why }}</p>{% endif %}
+    <p class="perm__const">{{ p.short }}</p>
+  </div>
+  {% if p.chips %}<div class="perm__chips">{% for c in p.chips %}{{ chipd(c) }}{% endfor %}</div>{% endif %}
+</li>
+{%- endmacro %}

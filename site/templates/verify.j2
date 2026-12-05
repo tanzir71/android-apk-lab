@@ -1,0 +1,52 @@
+{% extends "base.j2" %}
+{% import "_ui.j2" as ui with context %}
+{% block main %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="t-label">Verify</p>
+    <h1 class="t-h1">Check a download before you install it</h1>
+    <p class="t-lead">Drop an APK to hash it and read its signing certificate, or paste a SHA-256 from AppVerifier or apksigner. Everything runs in this page; the file never leaves your computer or phone.</p>
+  </header>
+  <div class="verify-page">
+    <section class="card" aria-labelledby="h-vtool">
+      <h2 class="t-h3" id="h-vtool">Drop an APK or paste a SHA-256</h2>
+      {{ ui.verify_widget(root, False) }}
+    </section>
+    <div class="stack-16">
+      <div class="card">
+        <h2 class="t-h3">What the results mean</h2>
+        <ul class="vkey">
+          <li>{{ ui.chip("Match", "ok") }}<p>The file is a build listed here. You see its app, version, CPU type and signer.</p></li>
+          <li>{{ ui.chip("Signer only", "warn") }}<p>Signed by a listed app's key, but this exact file isn't listed. It may be a newer or older build.</p></li>
+          <li>{{ ui.chip("No match", "risk") }}<p>Not a build listed here. Don't install it.</p></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="t-h3">How it checks</h2>
+        <ol class="stepper">
+          <li><div><b>Hashes the whole file</b><p>SHA-256, read in chunks so large APKs work on a phone.</p></div></li>
+          <li><div><b>Reads the APK Signing Block</b><p>The v2, v3 or v3.1 block just before the ZIP central directory holds the signer's certificate.</p></div></li>
+          <li><div><b>Hashes the certificate</b><p>and looks both hashes up in <a href="{{ root }}apps.json">apps.json</a>.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <section class="section" aria-labelledby="h-signers">
+    {{ ui.section_head("Signers", "Every certificate in the catalog", "Pin these. Every future version of an app must carry the same certificate, or Android refuses the update.", "h-signers") }}
+    <div class="dtable">
+      <table class="stack-table">
+        <thead><tr><th scope="col">App</th><th scope="col">Certificate SHA-256</th><th scope="col">Key</th></tr></thead>
+        <tbody>
+          {% for a in apps|sort(attribute="name") %}
+          <tr>
+            <td data-th="App"><a href="{{ root }}{{ a.slug }}/">{{ a.name }}</a><div class="t-mono-s muted">{{ a.package }}</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">{{ a.signer_fp }}</span></td>
+            <td data-th="Key">{% if a.debug %}{{ ui.chip("Debug key", "risk") }}{% else %}{{ ui.chip("Release key", "ok") }}{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,214 @@
+{% extends "base.j2" %}
+{% import "_ui.j2" as ui with context %}
+{% block main %}
+{% set v = a.v %}
+{% set efp = a.exposure.efp.applies %}
+{% set numbered = a.install_steps|selectattr("numbered")|list %}
+{% set rs = a.restricted %}
+{% set rs_sms = rs.perms|select("in", M.SMS_PERMS)|list %}
+<div class="install" data-install data-efp="{{ 'yes' if efp else 'no' }}" data-min-sdk="{{ v.minSdk }}" data-name="{{ a.name }}">
+  <div class="install__bar">
+    <div class="install__top">
+      <a href="../" data-back><span aria-hidden="true">←</span> <span>Install {{ a.name }}</span></a>
+      <span class="t-mono-s" data-counter>{{ numbered|length }} steps</span>
+    </div>
+    <div class="bars" aria-hidden="true" data-bars>{% for s in numbered %}<span></span>{% endfor %}</div>
+  </div>
+
+  {% for s in a.install_steps %}
+  <section class="step" id="step-{{ s.id }}" data-step="{{ s.id }}" data-when="{{ s.when }}"{% if s.numbered %} data-numbered{% endif %} aria-labelledby="h-{{ s.id }}">
+
+  {% if s.id == "route" %}
+    <h1 class="t-h1" id="h-route">Pick how to install</h1>
+    <div class="step__body">
+      <div class="phone-card" data-device>
+        <div class="phone-card__top">
+          <span class="t-label">Your phone</span>
+          <button class="link-btn" type="button" data-device-change hidden>Change</button>
+        </div>
+        <b data-device-summary>Android version and CPU type</b>
+        <p data-device-note>{% if efp %}Read from your browser when it can tell. {% endif %}{{ a.name }} needs Android {{ a.min_android }} or newer.</p>
+        <div class="selects" data-device-form>
+          <div>
+            <label for="dv-android">Android</label>
+            <select id="dv-android" data-dv="sdk">
+              <option value="">Not sure</option>
+              {% for sdk in range(37, 25, -1) %}<option value="{{ sdk }}">{{ M.android_name(sdk) }}</option>{% endfor %}
+              <option value="25">7.1 or older</option>
+            </select>
+          </div>
+          <div>
+            <label for="dv-abi">CPU</label>
+            <select id="dv-abi" data-dv="abi">
+              <option value="">Not sure</option>
+              <option value="arm64-v8a">arm64</option>
+              <option value="armeabi-v7a">armv7</option>
+              <option value="x86_64">x86_64</option>
+            </select>
+          </div>
+          <div>
+            <label for="dv-brand">Brand</label>
+            <select id="dv-brand" data-dv="brand">
+              <option value="">Other</option>
+              <option value="samsung">Samsung</option>
+              <option value="google">Pixel</option>
+              <option value="xiaomi">Xiaomi, Redmi, Poco</option>
+              <option value="oppo">Oppo, Realme, OnePlus</option>
+              <option value="vivo">Vivo</option>
+              <option value="motorola">Motorola</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="t-small ink-2">
+        {% if efp %}{{ a.name }} reads {{ a.sms_perm_words }}, so a plain browser download is the route most likely to be blocked on this phone.
+        {% else %}{{ a.name }} doesn't read SMS or notifications, so a download from your browser is the simplest route.{% endif %}
+      </p>
+      <div class="stack-12" role="radiogroup" aria-labelledby="h-route">
+        {% for r in a.routes %}
+        <label class="radio-card">
+          <input type="radio" name="route" value="{{ r.id }}"{% if r.recommended %} checked{% endif %} data-route-name="{{ r.name }}"
+            data-href="{% if r.id == 'direct' %}{{ a.default.url }}{% elif r.id == 'obtainium' %}{{ a.obtainium.add }}{% elif r.id == 'usb' %}{{ root }}usb/{% else %}{{ site.features.fdroid_repo_url }}{% endif %}">
+          <span class="spread">
+            <b>{{ r.name }}{% if r.id == "direct" %} · {{ a.size_default }}{% endif %}</b>
+            {% if r.recommended and r.id != "direct" %}{{ ui.chip("Recommended", "accent", True) }}
+            {% elif r.may_block %}{{ ui.chip("May be blocked", "risk") }}
+            {% elif r.id == "usb" %}{{ ui.chip("Needs a PC") }}{% endif %}
+          </span>
+          <p>{{ r.pick_note }}{% if r.id == "obtainium" %} <a href="{{ r.get_url }}">Get Obtainium first</a> if you don't have it.{% endif %}</p>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="cta-bar">
+      <a class="btn btn--primary btn--block" href="{% if a.primary.id == 'obtainium' %}{{ a.obtainium.add }}{% else %}{{ a.default.url }}{% endif %}" data-route-cta>Continue with {{ a.primary.name }}</a>
+    </div>
+
+  {% elif s.id == "blocked" %}
+    <h2 class="t-h1" id="h-blocked">If Android blocks the install</h2>
+    <p class="step__lead">{% if efp %}You might see one of these. Wording varies by phone.{% else %}Only some phones do this. Skip ahead if the install went through.{% endif %}</p>
+    <div class="step__body">
+      {% if efp %}
+      <div class="dialog-mock" role="img" aria-label="Example of the Play Protect dialog: App blocked to protect your device">
+        <span class="t-label">Play Protect</span>
+        <b>App blocked to protect your device</b>
+        <p>This app can request access to sensitive data…</p>
+      </div>
+      <div class="card">
+        <h3 class="t-ui">Why this happens</h3>
+        <p class="t-small muted" style="margin-top:6px">Google blocks apps that {{ a.efp_kind }} when they arrive from a browser, chat app or file manager. It isn't a verdict on {{ a.name }}.</p>
+      </div>
+      <div class="card">
+        <h3 class="t-ui">What still works</h3>
+        <ul class="works">
+          <li><span class="arrow" aria-hidden="true">→</span><div><b>Obtainium{% if fdroid %} or the F-Droid repo{% endif %}</b><p>Installs through an app store–style installer instead of the browser.</p></div></li>
+          {% if usb %}<li><span class="arrow" aria-hidden="true">→</span><div><b>USB from a computer</b><p>Android doesn't apply this check to installs over ADB.</p></div></li>{% endif %}
+        </ul>
+      </div>
+      {% endif %}
+      <div class="card card--warn" data-brand-only="samsung">
+        <h3 class="t-ui">On Samsung: Auto Blocker</h3>
+        <p class="t-small" style="margin-top:6px">Turn it off while installing: {{ rc.by["samsung-auto-blocker"].user_fix.split(",")[0] }}.</p>
+      </div>
+    </div>
+    <div class="cta-bar">
+      {% if efp %}
+      <a class="btn btn--primary btn--block" href="{{ a.obtainium.add }}" data-next>Try Obtainium instead</a>
+      {% if usb %}<a class="btn btn--quiet" href="{{ root }}usb/">Set up USB install</a>{% endif %}
+      {% else %}
+      <a class="btn btn--primary btn--block" href="#step-{{ a.install_steps[loop.index].id }}" data-next>Done, next step</a>
+      {% endif %}
+    </div>
+
+  {% elif s.id == "restricted" %}
+    {% if rs.applies %}
+    <h2 class="t-h1" id="h-restricted">Let {{ a.name }} {% if rs_sms %}read SMS{% if "android.permission.READ_CALL_LOG" in v.permissions %} and calls{% endif %}{% elif "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" in rs.perms %}read notifications{% else %}use accessibility{% endif %}</h2>
+    <p class="step__lead">Android {{ a.restricted_min }} locks {{ a.restricted_what }} for apps from outside a store until you allow it. Do this once, right after installing.</p>
+    {% else %}
+    <h2 class="t-h1" id="h-restricted">If Android locks {{ a.restricted_what }}</h2>
+    <p class="step__lead">Android may lock {{ a.restricted_what }} for apps from outside a store. If {{ a.name }} can't get the permission, do this once.</p>
+    {% endif %}
+    <div class="step__body">
+      <div class="app-info" role="img" aria-label="App info screen with the three-dot menu open on Allow restricted settings">
+        <div class="app-info__top"><span>App info</span><span class="kebab" aria-hidden="true">⋮</span></div>
+        <div class="app-info__menu">Allow restricted settings</div>
+      </div>
+      <ol class="stepper">
+        <li><div><b>Open Settings › Apps › {{ a.name }}</b><p>Or long-press the app icon and tap App info.</p></div></li>
+        <li><div><b>Tap ⋮ in the top corner</b><p>Choose Allow restricted settings and confirm with your PIN.</p></div></li>
+        <li><div><b>Open {{ a.name }}</b><p>Grant {{ a.sms_perm_words }} when it asks.</p></div></li>
+      </ol>
+    </div>
+    <div class="cta-bar">
+      <a class="btn btn--primary btn--block" href="#step-{{ a.install_steps[loop.index].id }}" data-next>Done, next step</a>
+    </div>
+
+  {% elif s.id == "verification" %}
+    <p>{{ ui.chip(rc.by["dev-verification"].chip_label.format(global_start_year=rc.global_start_year), "warn") }}</p>
+    <h2 class="t-h1" id="h-verification" style="margin-top:14px">If Android says the developer isn't verified</h2>
+    <p class="step__lead">Apps from developers who haven't registered with Google need Android's advanced flow. You set it up once per phone.</p>
+    <div class="step__body">
+      <div class="wait">
+        <p class="t-label">One-time wait</p>
+        <p class="wait__clock">24:00:00</p>
+        <p>Starts after you switch the setting on and restart</p>
+      </div>
+      <ol class="stepper">
+        <li><div><b>Open Developer options</b><p>Tap Build number 7 times in About phone if you don't see it.</p></div></li>
+        <li><div><b>Allow apps from unverified developers</b><p>Confirm nobody is asking you to do this, then restart.</p></div></li>
+        <li><div><b>Come back after 24 hours</b><p>Confirm with fingerprint, face or PIN.</p></div></li>
+        <li><div><b>Tap Install anyway</b><p>Android asks again for each unverified app.</p></div></li>
+      </ol>
+      {% if usb %}
+      <div class="card card--ok">
+        <h3 class="t-ui">Don't want to wait?</h3>
+        <p class="t-small" style="margin-top:4px">Installs over USB skip this check entirely. <a href="{{ root }}usb/">Set up USB install</a></p>
+      </div>
+      {% endif %}
+    </div>
+    <div class="cta-bar">
+      <a class="btn btn--primary btn--block" href="#step-{{ a.install_steps[loop.index].id }}" data-next>Got it</a>
+    </div>
+
+  {% elif s.id == "check" %}
+    <h2 class="t-h1" id="h-check">Installed. Check it, then forget about it.</h2>
+    <div class="step__body">
+      <div class="card" data-sig-check>
+        <div class="spread">
+          <span class="t-label">Who signed it</span>
+          <span data-sig-chip>{{ ui.chip("Matches the listing", "ok") }}</span>
+        </div>
+        <pre class="mono-block" style="margin-top:12px" id="chk-av">{{ a.package }}
+{{ a.signer.sha256|short_fp }}</pre>
+        <form class="paste" data-sig-form data-expect="{{ a.signer.sha256 }}">
+          <label class="sr-only" for="sig-paste">Paste the SHA-256 AppVerifier shows</label>
+          <input id="sig-paste" autocomplete="off" spellcheck="false" placeholder="Paste what AppVerifier shows">
+          <button class="btn btn--secondary btn--sm" type="submit">Compare</button>
+        </form>
+        <button class="btn btn--quiet" type="button" data-copy="#chk-av-full" style="margin-top:10px">Copy for AppVerifier →</button>
+        <span id="chk-av-full" hidden>{{ a.package }}
+{{ a.signer_fp }}</span>
+      </div>
+      <div class="card switch-row" data-route-only="obtainium">
+        <div><h3 class="t-ui">Updates through Obtainium</h3><p class="t-small muted" style="margin-top:4px">Checks {% if a.release_repo %}this app's GitHub Releases{% else %}this lab's download link{% endif %} and only accepts the same signer.</p></div>
+        <span class="switch" aria-hidden="true"></span>
+      </div>
+      <div class="card" data-route-only="direct usb fdroid">
+        <h3 class="t-ui">Updates</h3>
+        <p class="t-small muted" style="margin-top:4px">Come back to this page for new versions, or follow <a href="{{ root }}feed.json">feed.json</a>. Android only installs an update signed with the same key.</p>
+      </div>
+      <div class="card">
+        <h3 class="t-ui">What {{ a.name }} can reach</h3>
+        <div class="row-wrap" style="margin-top:10px">{% for c in a.reach %}{{ ui.chipd(c) }}{% endfor %}</div>
+        <p class="t-small muted" style="margin-top:10px">You can turn any of these off in App info › Permissions.</p>
+      </div>
+    </div>
+    <div class="cta-bar">
+      <a class="btn btn--primary btn--block" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package={{ a.package }};S.browser_fallback_url={{ a.page_url|urlencode }};end">Open {{ a.name }}</a>
+      <a class="btn btn--quiet" href="{{ a.issues }}">Something went wrong? Open an issue</a>
+    </div>
+  {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

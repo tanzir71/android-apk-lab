@@ -6,6 +6,7 @@
 
 - id: dev-verification
   title: Google developer verification
+  summary: Certified Android phones check that an app's package name and signing key are registered to a verified developer before they install it.
   kind: install_gate
   applies_when:
     always: true                    # every app on certified Android 8+ devices
@@ -14,8 +15,34 @@
   regions:
     enforced: [BR, ID, SG, TH]       # since 2026-09-30, only for 7 named stores
     global_start: 2027-01            # widens to all install sources over several months
-    bangladesh: not_enforced         # as of last_checked
+    status: {BD: not_enforced}       # as of last_checked
+  strip:
+    not_enforced: "In {country}, browser installs aren't checked for developer verification yet. The checks reach every country from {global_start}."
+    enforced: "In {country}, installs from named app stores are checked for developer verification. Browser installs follow from {global_start}."
+  strip_short:
+    not_enforced: "Browser installs aren't checked in {country} yet. Checks reach every country from {global_start}."
+    enforced: "Store installs are checked in {country}. Browser installs follow from {global_start}."
   register_by: 2027-03-01
+  short: Google developer check
+  chip_label: "From {global_start_year}"
+  app_text:
+    not_registered: From {global_start_year}, installing needs Android's advanced flow until this package and key are registered with Google.
+    registered: Registered with Google, so installs from any source keep working without extra steps.
+    not_planned: Not planned for registration. From {global_start_year}, installs need Android's advanced flow, or USB.
+  app_chip:
+    not_registered: {text: Not registered, tone: warn}
+    registered: {text: Registered, tone: ok}
+    not_planned: {text: Not planned, tone: neutral}
+  readiness_label: "Developer verification from {global_start_year}"
+  home_card:
+    title: If the developer isn't registered yet
+    text: From {global_start_year} you can still install through Android's advanced flow; turn on "Allow apps from unverified developers" in Developer options, wait 24 hours once, then confirm with your fingerprint or PIN.
+  timeline:
+    - {date: 2025-08-25, text: "Google announces developer verification for every app on certified Android phones."}
+    - {date: 2026-03-30, text: "Registration opens to all developers. $25 with ID, or a free account capped at 50 devices."}
+    - {date: 2026-09-30, text: "Checks start in Brazil, Indonesia, Singapore and Thailand, for installs from seven named app stores.", ongoing: true}
+    - {date: 2027-01, text: "Global rollout begins and widens to every install source, country by country, over several months."}
+    - {date: 2027-03-01, text: "Google's suggested deadline for developers to register their apps.", month_only: true}
   user_fix: >-
     Turn on Developer options, then "Allow apps from unverified developers".
     Confirm nobody is asking you to do this, restart, wait 24 hours once, then
@@ -30,10 +57,23 @@
 
 - id: efp
   title: Play Protect enhanced fraud protection
+  summary: Play Protect can refuse to install an app that asks for SMS, notification or accessibility access when the file comes from a browser, messaging app or file manager.
   kind: install_block
   applies_when:
     any_permission: [android.permission.READ_SMS, android.permission.RECEIVE_SMS, android.permission.BIND_NOTIFICATION_LISTENER_SERVICE, android.permission.BIND_ACCESSIBILITY_SERVICE]
   affected_routes: [direct]          # browser, messaging app or file manager installs
+  short: SMS-app install block
+  route_chip:
+    affected: {text: Can block, tone: risk}
+    other: {text: Not a listed source, tone: neutral}
+    usb: {text: Not applied (ADB), tone: ok}
+  app_text: The app declares {perms}, so installs from a browser or file manager can be blocked. Obtainium, the F-Droid repo and USB avoid that path.
+  app_chip: {text: Applies, tone: warn}
+  perm_chip: {text: Play Protect checks this, tone: warn}
+  readiness_label: "{kind} install block"
+  home_card:
+    title: If the app reads SMS or notifications
+    text: Play Protect may refuse installs that come from a browser or file manager. Google says this protection covers 185 markets. Installing over USB avoids it.
   regions:
     coverage: "185 markets per Google (list unpublished); Bangladesh assumed, not confirmed"
   user_fix: >-
@@ -48,12 +88,22 @@
 
 - id: restricted-settings
   title: Restricted settings
+  summary: Android keeps the most sensitive permissions locked for apps installed from outside a store until you allow restricted settings in App info.
   kind: post_install_step
   applies_when:
     any_permission: [android.permission.READ_SMS, android.permission.RECEIVE_SMS, android.permission.BIND_NOTIFICATION_LISTENER_SERVICE, android.permission.BIND_ACCESSIBILITY_SERVICE]
     maybe_permission: [android.permission.SEND_SMS]   # unconfirmed; label as "may"
   min_android: 13                     # 13 for notification listener and accessibility; 15 adds SMS
   exempt_routes: [obtainium, fdroid]  # session-based installers, per Android Authority (2024); re-test
+  short: Restricted settings
+  app_text: Open App info, tap ⋮ and choose Allow restricted settings before you grant {what}.
+  app_text_maybe: Android may ask you to allow restricted settings before {what} works. Open App info, tap ⋮ and choose Allow restricted settings.
+  perm_chip: {text: "Restricted on Android {min}+", tone: warn}
+  perm_chip_maybe: {text: "May be restricted", tone: neutral}
+  readiness_label: restricted settings
+  home_card:
+    title: After installing an SMS app
+    text: Android 15 and later keep SMS access locked for sideloaded apps until you open App info, tap ⋮ and choose Allow restricted settings.
   user_fix: "Open App info, tap ⋮ and choose Allow restricted settings, then grant the permission in the app."
   sources:
     - https://support.google.com/android/answer/12623953?hl=en
@@ -66,6 +116,8 @@
   applies_when:
     device_brand: samsung             # on by default on phones launched with One UI 6.1.1+
   affected_routes: [direct, obtainium, fdroid, usb]
+  short: Samsung Auto Blocker
+  note: Auto Blocker is on by default on newer Galaxy phones and stops every route above. Switch it off while installing; Settings › Security and privacy › Auto Blocker.
   user_fix: "Settings › Security and privacy › Auto Blocker, switch it off while installing."
   sources:
     - https://www.samsung.com/pk/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/
@@ -73,7 +125,11 @@
 
 - id: otp-sms-hold
   title: One-time-code SMS hold (Android 17)
+  short: One-time-code hold
   kind: runtime_behaviour
+  app_text: Android 17 holds texts that look like one-time codes for up to 3 hours. Messages the app reads that contain a code may appear late.
+  app_chip: {text: Android 17, tone: neutral}
+  readiness_label: Android 17 code hold
   applies_when:
     any_permission: [android.permission.READ_SMS, android.permission.RECEIVE_SMS]
   detail: >-
@@ -87,7 +143,11 @@
 
 - id: local-network-permission
   title: Local network permission (target 37)
+  short: Local network permission
   kind: runtime_behaviour
+  app_text: The app targets Android 17, so reaching devices on your Wi-Fi needs the local network permission, which Android asks for.
+  app_chip: {text: Target 37, tone: neutral}
+  readiness_label: Android 17 local-network permission
   applies_when:
     target_sdk_at_least: 37
     any_permission: [android.permission.INTERNET]
@@ -98,7 +158,12 @@
 
 - id: exact-alarms
   title: Exact alarms off by default (Android 14+)
+  short: Exact alarms
   kind: runtime_behaviour
+  app_text: On Android 14 and later, exact timing is off for new installs until you allow Alarms and reminders for the app.
+  app_chip: {text: Android 14+, tone: neutral}
+  perm_chip: {text: Off by default on Android 14+, tone: neutral}
+  readiness_label: exact alarms
   applies_when:
     any_permission: [android.permission.SCHEDULE_EXACT_ALARM]
   detail: "New installs don't get exact alarms until the user allows them or the app is exempt from battery optimisation."
@@ -108,6 +173,7 @@
 
 - id: advanced-protection
   title: Android Advanced Protection
+  short: Advanced Protection
   kind: install_block
   applies_when:
     user_setting: advanced_protection

@@ -1,0 +1,37 @@
+# Install routes. Which ones are shown, and in what order, is computed per app
+# from data/rules.yaml (handoff decision D8). Copy: plain words, no italics.
+- id: direct
+  letter: A
+  name: Direct APK
+  description: Download the {abi_label} APK in your phone's browser and open it.
+  updates: {text: Manual, tone: neutral}
+  setup: {text: None, tone: neutral}
+  pick_note: Simplest, but Play Protect can refuse SMS and notification apps from a browser.
+  list_note_blocked: From the browser. Can be blocked for SMS apps
+  list_note: From the browser. You update by downloading again
+- id: obtainium
+  letter: B
+  name: Obtainium
+  description: A free updater that watches this lab's GitHub Releases and installs new versions.
+  updates: {text: Automatic checks, tone: ok}
+  setup: {text: Install Obtainium once, tone: neutral}
+  pick_note: Installs now and keeps it updated, using its own installer rather than the browser.
+  list_note: Installs and keeps it updated
+  get_url: https://github.com/ImranR98/Obtainium/releases/latest
+- id: fdroid
+  letter: C
+  name: F-Droid repo
+  description: Add the lab's own repo to F-Droid, Droid-ify or Neo Store with one link.
+  updates: {text: Automatic checks, tone: ok}
+  setup: {text: Scan the repo QR, tone: neutral}
+  pick_note: Use this if you already have F-Droid, Droid-ify or Neo Store.
+  list_note: For F-Droid, Droid-ify, Neo Store
+- id: usb
+  letter: D
+  name: USB from a computer
+  description: Plug the phone into a computer and install it with adb, step by step.
+  updates: {text: Manual, tone: neutral}
+  setup: {text: USB debugging on, tone: neutral}
+  pick_note: Works even when the phone blocks other routes.
+  list_note: When your phone blocks the install
+  chip: {text: Works when blocked, tone: ok}

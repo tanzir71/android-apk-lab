@@ -1,0 +1,15 @@
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by {{ site.author.name }}<span class="hide-sm"> · <a href="{{ site.author.url }}">{{ site.byline }}</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="{{ root }}apps.json">/apps.json</a>
+      <a href="{{ root }}feed.json">/feed.json</a>
+      {% if fdroid %}<a href="{{ site.features.fdroid_repo_url }}">/fdroid/repo</a>{% endif %}
+      <a href="{{ root }}llms.txt">/llms.txt</a>
+      <a href="https://github.com/{{ site.repo }}">GitHub</a>
+    </nav>
+  </div>
+</footer>

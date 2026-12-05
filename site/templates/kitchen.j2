@@ -1,0 +1,46 @@
+{% extends "base.j2" %}
+{% import "_ui.j2" as ui with context %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+{% set a = featured %}
+<div class="wrap kitchen">
+  <header class="page-head">
+    <p class="t-label">Kitchen</p>
+    <h1 class="t-h1">Components</h1>
+    <p class="t-lead">Every partial from Figma Foundations / Components (5:2), rendered with real data. Not linked from the site.</p>
+  </header>
+  <section><h2 class="t-h2">Type</h2>
+    <p class="t-display">Display 52</p><p class="t-h1">H1 36</p><p class="t-h2">H2 26</p><p class="t-h3">H3 17</p>
+    <p class="t-lead">Body L 17</p><p class="t-body">Body 15</p><p class="t-small">Small 13</p><p class="t-ui">UI 14</p>
+    <p class="t-mono">Mono 13 · 46:F3:A3</p><p class="t-mono-s">Mono S 12</p><p class="t-label">Label 11</p>
+    <p>Italics reset: <em>em</em> <i>i</i> <cite>cite</cite> <dfn>dfn</dfn></p>
+  </section>
+  <section><h2 class="t-h2">Button</h2>
+    <div class="row-wrap">{{ ui.btn("Primary", "#") }}{{ ui.btn("Use this template", "#", "accent") }}{{ ui.btn("Secondary", "#", "secondary") }}{{ ui.btn("Quiet →", "#", "quiet") }}</div>
+  </section>
+  <section><h2 class="t-h2">Chip</h2>
+    <div class="row-wrap">{{ ui.chip("Neutral") }}{{ ui.chip("No internet", "ok") }}{{ ui.chip("Reads SMS", "warn") }}{{ ui.chip("Can block", "risk") }}{{ ui.chip("Recommended", "accent") }}{{ ui.chip("Outline", "outline") }}</div>
+  </section>
+  <section><h2 class="t-h2">Tile</h2>
+    <div class="row-wrap">{% for x in apps[:4] %}{{ ui.tile(x, root) }}{% endfor %}{{ ui.tile(a, root, "l") }}</div>
+  </section>
+  <section><h2 class="t-h2">CopyField</h2>
+    <div style="max-width:420px">{{ ui.copyfield("Certificate SHA-256", a.signer_fp, "k-fp") }}</div>
+  </section>
+  <section>{{ ui.section_head("01 · Apps", "SectionHead", "Eyebrow, title and an optional sub line, 720 px wide.") }}</section>
+  <section><h2 class="t-h2">AppRow</h2><ul class="app-list">{{ ui.app_row(a, root) }}</ul></section>
+  <section><h2 class="t-h2">Route card</h2><div class="routes" style="--cols:{{ routes_home|length }}">{% for r in routes_home %}{{ ui.route_card(r, root) }}{% endfor %}</div></section>
+  <section><h2 class="t-h2">Verify card</h2><div class="card" style="max-width:476px">{{ ui.verify_widget(root, True, a) }}</div></section>
+  <section><h2 class="t-h2">Signer card</h2><div style="max-width:400px">{{ ui.signer_card(a) }}</div></section>
+  <section><h2 class="t-h2">Permission table</h2><ul class="table table__list">{% for p in (a.perms.runtime + a.perms.special + a.perms.install)[:3] %}{{ ui.perm_row(p) }}{% endfor %}</ul></section>
+  <section><h2 class="t-h2">Rules table</h2><ul class="table table__list">{% for r in a.app_rules %}<li class="rule-row"><b>{{ r.name }}</b><p>{{ r.text }}</p>{{ ui.chipd(r.chip) }}</li>{% endfor %}</ul></section>
+  <section><h2 class="t-h2">Facts grid</h2>{{ ui.facts(a) }}</section>
+  <section><h2 class="t-h2">Stepper and phone mock</h2>
+    <div style="max-width:420px" class="stack-16">
+      <div class="app-info"><div class="app-info__top"><span>App info</span><span class="kebab" aria-hidden="true">⋮</span></div><div class="app-info__menu">Allow restricted settings</div></div>
+      <ol class="stepper"><li><div><b>Open Settings › Apps</b><p>Or long-press the app icon.</p></div></li><li><div><b>Tap ⋮</b><p>Choose Allow restricted settings.</p></div></li></ol>
+    </div>
+  </section>
+  <section><h2 class="t-h2">Timeline</h2>{{ ui.timeline_list(timeline) }}</section>
+</div>
+{% endblock %}

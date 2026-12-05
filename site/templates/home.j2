@@ -1,0 +1,200 @@
+{% extends "base.j2" %}
+{% import "_ui.j2" as ui with context %}
+{% block head %}
+<style>{{ filter_css }}</style>
+{% endblock %}
+{% block strip %}{% include "_strip.j2" %}{% endblock %}
+{% block main %}
+{% set f = featured %}
+{% set routes_word = M.number_word(routes_home|length)|lower %}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="t-label"><span class="only-lg">Android utilities · </span>outside Play · local-first</p>
+      <h1 class="t-display" id="hero-title">Small Android tools you can check before you install.</h1>
+      <p class="t-lead">
+        <span class="only-lg">{{ M.number_word(n) }} single-purpose apps, distributed outside Google Play. Every release lists who signed it, every permission it asks for, and {{ routes_word }} ways to install that keep working as Android tightens the rules.</span>
+        <span class="only-sm">Every release lists who signed it, what it can touch, and a way to install that still works on your phone.</span>
+      </p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="#apps">Browse {{ n }} apps</a>
+        <a class="btn btn--secondary only-lg-flex" href="#install">Which install route?</a>
+        <a class="btn btn--secondary hero__mobile-verify" href="{{ root }}verify/">Verify a download</a>
+      </div>
+    </div>
+    <aside class="card verify-card" aria-labelledby="vc-title">
+      <p class="t-label">Verify a download</p>
+      <h2 class="t-h3" id="vc-title">Drop an APK or paste its SHA-256</h2>
+      {{ ui.verify_widget(root, True, f) }}
+    </aside>
+  </div>
+</section>
+
+<section class="section catalog-section" id="apps" aria-labelledby="apps-title">
+  <div class="wrap">
+    {{ ui.section_head("01 · Apps", "Pick by the job, not the name", "Permissions, size and network access are read from each APK's manifest, so the filters are facts rather than marketing.", "apps-title") }}
+    <div class="catalog" data-catalog>
+      <span class="ftarget" id="no-internet"></span>
+      {% for x in job_filters %}<span class="ftarget" id="job-{{ x.key }}"></span>{% endfor %}
+      {% for x in uses_filters if x.count %}<span class="ftarget" id="uses-{{ x.key }}"></span>{% endfor %}
+      {% for x in status_filters if x.count %}<span class="ftarget" id="status-{{ x.key }}"></span>{% endfor %}
+      <nav class="rail" aria-label="Filter apps">
+        <div class="rail__group">
+          <span class="t-label" id="g-job">Job</span>
+          <ul aria-labelledby="g-job">
+            <li><a href="#apps" data-filter="all">All <span class="t-mono-s">{{ n }}</span></a></li>
+            {% for x in job_filters %}
+            <li><a href="#job-{{ x.key }}" data-filter="job" data-value="{{ x.key }}">{{ x.label }} <span class="t-mono-s" data-count>{{ x.count }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="rail__group">
+          <span class="t-label" id="g-uses">Uses</span>
+          <ul aria-labelledby="g-uses">
+            {% for x in uses_filters if x.count %}
+            <li><a href="#uses-{{ x.key }}" data-filter="uses" data-value="{{ x.key }}">{{ x.label }} <span class="t-mono-s" data-count>{{ x.count }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="rail__group">
+          <span class="t-label" id="g-status">Status</span>
+          <ul aria-labelledby="g-status">
+            {% for x in status_filters %}
+            {% if x.count %}
+            <li><a href="#status-{{ x.key }}" data-filter="status" data-value="{{ x.key }}">{{ x.label }} <span class="t-mono-s" data-count>{{ x.count }}</span></a></li>
+            {% else %}
+            <li><a class="is-empty" aria-disabled="true">{{ x.label }} <span class="t-mono-s">0</span></a></li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+        <a class="toggle-card" href="#no-internet" data-filter="internet" data-value="no">
+          <span class="switch" aria-hidden="true"></span>
+          <span><b>No internet permission</b><span class="t-small muted">{{ no_internet }} apps can't open a network connection at all</span></span>
+        </a>
+      </nav>
+      <div class="catalog__list">
+        <div class="chip-scroller" aria-label="Filter apps">
+          <a href="#apps" data-filter="all">All {{ n }}</a>
+          <a href="#no-internet" data-filter="internet" data-value="no">No internet {{ no_internet }}</a>
+          {% for x in uses_filters if x.count %}{% if loop.first %}<a href="#uses-{{ x.key }}" data-filter="uses" data-value="{{ x.key }}">{{ x.label }} {{ x.count }}</a>{% endif %}{% endfor %}
+          {% for x in job_filters %}<a href="#job-{{ x.key }}" data-filter="job" data-value="{{ x.key }}">{{ x.label }} {{ x.count }}</a>{% endfor %}
+          {% for x in uses_filters if x.count %}{% if not loop.first %}<a href="#uses-{{ x.key }}" data-filter="uses" data-value="{{ x.key }}">{{ x.label }} {{ x.count }}</a>{% endif %}{% endfor %}
+        </div>
+        <div class="list-head">
+          <span><span data-list-count>{{ n }} apps</span> · sizes are {{ M.ABI_LABEL[site.default_abi] }} downloads</span>
+          <label class="sort" hidden data-sort-wrap>Sort
+            <select data-sort>
+              <option value="size">Smallest download</option>
+              <option value="updated">Recently updated</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <ul class="app-list" data-list>
+          {% for a in apps %}
+          {{ ui.app_row(a, root) }}
+          {% endfor %}
+        </ul>
+        <p class="empty" data-empty hidden>No app matches these filters. <a href="#apps" data-filter="all">Show all {{ n }}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    {{ ui.section_head("02 · Install", routes_word|capitalize ~ " ways in. Pick the one your phone still allows.", "Android keeps adding checks for apps from outside Play. Each route trades convenience against which of those checks it runs into.", "install-title") }}
+    <div class="routes" style="--cols:{{ routes_home|length }}">
+      {% for r in routes_home %}
+      {{ ui.route_card(r, root) }}
+      {% endfor %}
+    </div>
+    <p class="note-bar">{{ ui.chip("Samsung", "warn") }}<span>{{ rc.by["samsung-auto-blocker"].note }}</span></p>
+  </div>
+</section>
+
+<section class="section" id="verify" aria-labelledby="verify-title">
+  <div class="wrap">
+    {{ ui.section_head("03 · Verify", "Check who signed it, not only the file.", "A file hash matches one download. The signing certificate stays the same for every release, and Android refuses an update signed with any other key.", "verify-title") }}
+    <div class="verify3">
+      <div>
+        {{ ui.copyfield(f.name ~ " · signing certificate SHA-256", f.signer_fp, "home-fp") }}
+        <p class="caption">Same on every {{ f.name }} release. Pin this one.</p>
+        <div style="margin-top:16px">{{ ui.copyfield("This file · SHA-256 (" ~ f.default.abi_label ~ " " ~ f.v.version ~ ")", f.default.sha256, "home-sha") }}</div>
+        <p class="caption">Changes with every build and every ABI split.</p>
+      </div>
+      <div class="card">
+        <p class="t-label">On your phone</p>
+        <h3 class="t-h3" style="margin-top:10px">AppVerifier</h3>
+        <p class="t-small muted" style="margin-top:6px">Share the APK or the installed app to AppVerifier. It compares the certificate against this text.</p>
+        <pre class="mono-block" style="margin-top:14px" id="home-av">{{ f.package }}
+{{ f.signer_fp }}</pre>
+        <button class="btn btn--quiet" type="button" data-copy="#home-av" style="margin-top:12px">Copy for AppVerifier →</button>
+      </div>
+      <div class="code-card">
+        <p class="t-label">On a computer</p>
+        <pre style="margin-top:14px">$ apksigner verify --print-certs \
+    {{ f.default.name }}
+Signer #1 certificate SHA-256 digest:
+{{ f.signer.sha256[:24] }}…{{ f.signer.sha256[-4:] }}</pre>
+        {% if f.v.attestation %}
+        <hr>
+        <pre>$ gh attestation verify \
+    {{ f.default.name }} \
+    -R {{ f.release_repo }}
+✓ Verification succeeded!</pre>
+        <p class="t-small">The second check proves the file came out of this repo's release workflow.</p>
+        {% else %}
+        <p class="t-small">apksigner ships with the Android SDK build-tools. Compare the digest with the certificate on the left.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rules" aria-labelledby="rules-title">
+  <div class="wrap">
+    {{ ui.section_head("04 · Android rules", "What's changing for apps from outside Play", "Tracked against Google's own announcements. Last checked " ~ rc.last_checked_long ~ ".", "rules-title") }}
+    <div class="rules-home">
+      {{ ui.timeline_list(timeline) }}
+      <div class="means">
+        {% for rid in ["dev-verification", "efp", "restricted-settings"] %}
+        {% set hc = rc.by[rid].home_card %}
+        <div class="card">
+          <h3>{{ hc.title }}</h3>
+          <p>{{ hc.text.format(global_start_year=rc.global_start_year) }}</p>
+        </div>
+        {% endfor %}
+        <a class="btn btn--quiet" href="{{ root }}rules/">Every rule, with sources →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="night band" id="builders" aria-labelledby="builders-title">
+  <div class="wrap band__grid">
+    <div>
+      <p class="t-label">05 · For builders</p>
+      <h2 class="t-h2" id="builders-title">Fork the lab. Write one file per app and let CI generate the rest.</h2>
+      <p>Add an app.yaml and tag a signed release. A workflow reads the APK, fills in permissions, sizes and fingerprints, checks them against the gates, then publishes every output listed here.</p>
+      <ul class="outs">
+        <li>Site pages and per-app install guides</li>
+        <li>/apps.json and /feed.json for scripts and agents</li>
+        {% if fdroid %}<li>/fdroid/repo, a signed F-Droid repository</li>{% endif %}
+        <li>Obtainium links for every app</li>
+        <li>llms.txt, sitemap.xml and schema.org data</li>
+      </ul>
+      <div class="hero__ctas">
+        <a class="btn btn--accent" href="{{ site.template_url }}">Use this template</a>
+        <a class="btn btn--secondary" href="{{ root }}builders/#model">Read the manifest spec</a>
+      </div>
+    </div>
+    <div class="codebox">
+      <div class="codebox__head"><b>apps/{{ f.slug }}/app.yaml</b><span>the only hand-written file</span></div>
+      <pre tabindex="0">{{ yaml_sample|yaml_hl }}</pre>
+    </div>
+  </div>
+</section>
+{% endblock %}

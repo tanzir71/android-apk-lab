@@ -1,0 +1,50 @@
+{% extends "base.j2" %}
+{% import "_ui.j2" as ui with context %}
+{% block main %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="t-label">Install help · Route D</p>
+    <h1 class="t-h1">Install over USB from a computer</h1>
+    <p class="t-lead">adb is Google's own command-line tool for Android. Installs made with it skip the browser checks that can block SMS and notification apps, and Google says developer verification doesn't apply to them. It takes about ten minutes the first time.</p>
+  </header>
+  <div class="usb-grid">
+    <ol class="stepper usb-steps">
+      <li><div><b>Turn on USB debugging on the phone</b><p>Settings › About phone, tap Build number 7 times. Then Settings › System › Developer options › USB debugging.</p></div></li>
+      <li><div><b>Get adb on the computer</b><p>Download <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools</a> for Windows, macOS or Linux and unzip it.</p></div></li>
+      <li><div><b>Connect the phone and allow the computer</b><p>Plug in a data cable. The phone asks “Allow USB debugging?”; check the fingerprint and tap Allow.</p><pre class="mono-block" style="margin-top:8px">adb devices</pre></div></li>
+      <li><div><b>Download the APK on the computer</b><p>Pick your app below and check its SHA-256 before installing.</p></div></li>
+      <li><div><b>Install it</b><p>Use the path of the file you downloaded. Add -r to update an app that is already installed.</p><pre class="mono-block" style="margin-top:8px">adb install -r path/to/app.apk</pre></div></li>
+      <li><div><b>Turn USB debugging off again</b><p>Developer options › USB debugging. Leave it off until the next install.</p></div></li>
+    </ol>
+    <aside class="stack-16">
+      <div class="card card--warn">
+        <h2 class="t-ui">On Samsung</h2>
+        <p class="t-small" style="margin-top:6px">{{ rc.by["samsung-auto-blocker"].note }}</p>
+      </div>
+      <div class="card">
+        <h2 class="t-ui">Check the certificate</h2>
+        <p class="t-small muted" style="margin-top:6px">After installing, compare the signer with the app's page, or run apksigner on the file first:</p>
+        <pre class="mono-block" style="margin-top:8px">apksigner verify --print-certs app.apk</pre>
+      </div>
+    </aside>
+  </div>
+  <section class="section" aria-labelledby="h-usb-apps">
+    {{ ui.section_head("Downloads", "Every app, " ~ M.ABI_LABEL[site.default_abi] ~ " build", "Phones from before 2017 may need the armv7 or universal file from the app's page.", "h-usb-apps") }}
+    <div class="dtable">
+      <table class="stack-table">
+        <thead><tr><th scope="col">App</th><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
+        <tbody>
+          {% for a in apps|sort(attribute="name") %}
+          <tr>
+            <td data-th="App"><a href="{{ root }}{{ a.slug }}/">{{ a.name }}</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="{{ a.default.url }}">{{ a.default.name }}</a></td>
+            <td data-th="Size" class="t-mono">{{ a.size_default }}</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="{{ a.default.sha256 }}">{{ a.default.sha256[:12] }}…{{ a.default.sha256[-8:] }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
