@@ -99,12 +99,26 @@ Don't commit APKs here. They live in GitHub Releases.
 - **`.github/workflows/pages.yml`** runs on every push and pull request: the Python and Node tests, the build, and `check.py --external`. On `main` it also deploys `_site/` to GitHub Pages.
 - **`.github/workflows/ingest.yml`** runs daily at 03:17 UTC, and can be started by hand. It discovers repos, ingests, builds and checks. When release data, permissions, screens or icons change, it pushes branch `ingest/auto` and opens or updates one pull request, with a readable summary: new versions, new permissions and signer changes. If a gate fails, the run fails, and nothing is merged automatically.
 
+## Deploy by hand
+
+Use this when Actions can't run, for example when the Actions quota is used up. Set Pages to serve the `gh-pages` branch, then run:
+
+```bash
+python tools/deploy_pages.py           # build, check, commit _site/ to gh-pages; prints the push command
+python tools/deploy_pages.py --push    # same, and push
+```
+
+The branch holds only the built site, plus `.nojekyll`. Each deploy adds one commit named after the source commit, so `git log gh-pages` is the deploy history.
+
 ## Owner setup
 
 These are repo settings, so the workflows can't do them:
 
-- Settings › Pages › Source: **GitHub Actions**.
-- Add the `APK_LAB_READ_TOKEN` secret: a fine-grained token with read access to the private app repos' contents. Without it, the daily ingest sees public repos only.
+- Settings › Pages › Build and deployment › Source:
+  - **GitHub Actions**, if `pages.yml` deploys from `main`;
+  - or **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`, for deploys by hand.
+- Settings › Actions › General › Workflow permissions: tick **Allow GitHub Actions to create and approve pull requests**. Without it, the daily ingest pushes `ingest/auto` but can't open the PR. The run then fails and links to a page where you can open the PR by hand.
+- Add the `APK_LAB_READ_TOKEN` secret: a fine-grained token with read access to the private app repos' contents. Without it, the daily ingest sees public repos only, and leaves `data/inventory.json` alone.
 - Settings › General: tick **Template repository**, so the "Use this template" link on `/builders/` works.
 
 ## Legacy files
