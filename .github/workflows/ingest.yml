@@ -57,13 +57,17 @@ jobs:
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          HAS_READ_TOKEN: ${{ secrets.APK_LAB_READ_TOKEN != '' }}
         run: |
           if git diff --quiet -- data/releases data/permissions.yaml site/static/screens site/static/icons \
              && [ -z "$(git ls-files --others --exclude-standard -- data site/static)" ]; then
             echo "No upstream changes. No pull request." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          cp "$RUNNER_TEMP/inventory.json" data/inventory.json
+          if [ "$HAS_READ_TOKEN" = "true" ]; then
+            # Without the read token discovery can't see private repos, so keep the committed inventory.
+            cp "$RUNNER_TEMP/inventory.json" data/inventory.json
+          fi
           title="$(head -n 1 "$RUNNER_TEMP/summary.md")"
           tail -n +3 "$RUNNER_TEMP/summary.md" > "$RUNNER_TEMP/body.md"
           printf '\n---\nOpened by the ingest workflow, run %s. Review the permission and signer lines before merging.\n' \
@@ -76,9 +80,12 @@ jobs:
           git push --force origin "$PR_BRANCH"   # bot-owned branch, rebuilt from the run's branch each time
           if [ "$(gh pr view "$PR_BRANCH" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
             gh pr edit "$PR_BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
-          else
-            gh pr create --base "${{ github.ref_name }}" --head "$PR_BRANCH" \
-              --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          elif ! gh pr create --base "$GITHUB_REF_NAME" --head "$PR_BRANCH" \
+              --title "$title" --body-file "$RUNNER_TEMP/body.md"; then
+            compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$GITHUB_REF_NAME...$PR_BRANCH?expand=1"
+            echo "::error::The update is on branch $PR_BRANCH, but GitHub refused to open the pull request. Turn on Settings > Actions > General > Workflow permissions > 'Allow GitHub Actions to create and approve pull requests', or open it by hand: $compare"
+            { echo "**Open the pull request by hand:** $compare"; echo; cat "$RUNNER_TEMP/summary.md"; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
