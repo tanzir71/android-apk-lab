@@ -1,0 +1,56 @@
+/* APK Lab tokens: Figma "APK-Lab" variable collection "Lab color", mode Light.
+   Every colour lives here so dark mode can be added later. */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F3F2EE;
+  --surface: #FCFCFA;
+  --sunken: #E9E8E2;
+  --night: #111214;
+  --night-2: #1C1D20;
+  --ink: #111214;
+  --ink-2: #3A3B3F;
+  --muted: #646569;            /* darkened from #6B6C70 so it passes AA on --sunken (4.74:1) */
+  --on-night: #ECEBE6;
+  --on-night-muted: #9A9B97;
+  --line: #DAD8D0;
+  --line-strong: #B5B3AA;
+  --line-night: #2C2D31;
+  --accent: #2F3BFF;
+  --accent-soft: #E4E6FF;
+  --ok: #17734A;
+  --ok-soft: #DDEFE5;
+  --warn: #8F5400;
+  --warn-soft: #F6EAD3;
+  --risk: #B42318;
+  --risk-soft: #F8E0DC;
+
+  --r-chip: 4px;
+  --r-btn: 6px;
+  --r-field: 8px;
+  --r-row: 10px;
+  --r-card: 12px;
+  --r-phone: 28px;
+
+  --container: 1200px;
+  --gutter: 120px;             /* 1440 frame: 120 + 1200 + 120 */
+
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* No italics anywhere. */
+em, i, cite, address, dfn, var { font-style: normal; }
