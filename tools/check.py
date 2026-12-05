@@ -259,16 +259,29 @@ def check_site(p: Problems, site_dir: Path, external: bool) -> None:
 
     if external:
         for url in sorted(externals):
-            try:
-                req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "apk-lab-check"})
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    if resp.status >= 400:
-                        p.warn(f"external {url}: HTTP {resp.status}")
-            except urllib.error.HTTPError as exc:
-                if exc.code not in (403, 405, 429):
-                    p.warn(f"external {url}: HTTP {exc.code}")
-            except (urllib.error.URLError, TimeoutError, OSError) as exc:
-                p.warn(f"external {url}: {exc}")
+            problem = external_status(url)
+            if problem:
+                p.warn(f"external {url}: {problem}")
+
+
+def external_status(url: str) -> str | None:
+    """None when the link works. HEAD first; some hosts (support.google.com) answer
+    HEAD with 404 but serve the page, so any HEAD error is retried as a GET."""
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; apk-lab-check)"}
+    for method in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(url, method=method, headers=headers)
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                if resp.status < 400:
+                    return None
+                problem = f"HTTP {resp.status}"
+        except urllib.error.HTTPError as exc:
+            if exc.code in (403, 429):   # bot walls and rate limits say nothing about the link
+                return None
+            problem = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            problem = str(exc)
+    return problem
 
 
 # --------------------------------------------------------------------------- css
