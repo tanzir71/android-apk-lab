@@ -1,0 +1,1045 @@
+{
+  "generated": "2026-12-05T16:20:12Z",
+  "owners": [
+    "tanzir71"
+  ],
+  "repos_inspected": 160,
+  "android": [
+    {
+      "repo": "tanzir71/bengal-ledger",
+      "name": "bengal-ledger",
+      "visibility": "private",
+      "pushed_at": "2026-11-18T04:47:07Z",
+      "description": "Offline Flutter app that parses transaction SMS into a searchable ledger with CSV export; no servers, no cloud. Maturity: 5/10",
+      "url": "https://github.com/tanzir71/bengal-ledger",
+      "homepage": null,
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": null,
+      "has_release": false,
+      "screens": [],
+      "slug": "bengal-ledger",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/mouse-jiggler",
+      "name": "mouse-jiggler",
+      "visibility": "private",
+      "pushed_at": "2026-11-18T04:50:55Z",
+      "description": "Android app that acts as a Bluetooth HID mouse to keep a paired computer awake with small cursor movements. Maturity: 4/10",
+      "url": "https://github.com/tanzir71/mouse-jiggler",
+      "homepage": null,
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": null,
+      "has_release": false,
+      "screens": [],
+      "slug": "bluetooth-mouse-jiggler",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/dayline-android",
+      "name": "dayline-android",
+      "visibility": "public",
+      "pushed_at": "2026-11-21T21:40:52Z",
+      "description": "Android app for Dayline: a Capacitor shell plus on-device Speak in Bangla and English.",
+      "url": "https://github.com/tanzir71/dayline-android",
+      "homepage": null,
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": {
+        "tag": "v1.0.0",
+        "name": "Dayline 1.0.0",
+        "published_at": "2026-11-21T21:43:27Z",
+        "prerelease": false,
+        "html_url": "https://github.com/tanzir71/dayline-android/releases/tag/v1.0.0",
+        "apks": [
+          {
+            "name": "dayline-1.0.0.apk",
+            "size": 2942667,
+            "url": "https://github.com/tanzir71/dayline-android/releases/download/v1.0.0/dayline-1.0.0.apk",
+            "abi": "unknown"
+          }
+        ],
+        "manifest_files": [
+          {
+            "name": "latest.json",
+            "size": 849,
+            "url": "https://github.com/tanzir71/dayline-android/releases/download/v1.0.0/latest.json"
+          }
+        ],
+        "manifest": {
+          "version": "1.0.0",
+          "versionCode": 10000,
+          "date": "2026-11-21",
+          "file": "dayline-1.0.0.apk",
+          "bytes": 2942667,
+          "sha256": "9c07b532dd1075a2d88b224fa70fad78cd1a20aff34f2909205cbb14c92a9c54",
+          "cert_sha256": "8c5e8c390cd9527a73899f4396564b43723231007c4fb1013565178072654364",
+          "minSdk": 26,
+          "internet": false,
+          "notes": {
+            "en": "First Android release. Tap Speak and say what happened, in Bangla or English. It goes on the day line, and your words stay on the phone.",
+            "bn": "অ্যান্ড্রয়েডের প্রথম সংস্করণ। ‘বলুন’ চাপুন, বাংলা বা ইংরেজিতে বলুন কী হয়েছে। সেটা দিনের লাইনে উঠে যাবে, আপনার কথা ফোনেই থাকবে।"
+          }
+        }
+      },
+      "has_release": true,
+      "screens": [],
+      "slug": "dayline",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/harkara",
+      "name": "harkara",
+      "visibility": "public",
+      "pushed_at": "2026-12-03T04:02:57Z",
+      "description": "Harkara (হরকরা) — an off-grid neighbourhood app for Dhaka: messages, errands, IOUs and maps over relays, Bluetooth mesh, LAN, SMS and QR.",
+      "url": "https://github.com/tanzir71/harkara",
+      "homepage": "https://tanzir71.github.io/harkara/",
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": {
+        "tag": "v0.11.0",
+        "name": "Harkara 0.11.0",
+        "published_at": "2026-11-25T10:36:29Z",
+        "prerelease": false,
+        "html_url": "https://github.com/tanzir71/harkara/releases/tag/v0.11.0",
+        "apks": [
+          {
+            "name": "harkara-0.11.0-arm64-v8a.apk",
+            "size": 23156938,
+            "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-arm64-v8a.apk",
+            "abi": "arm64-v8a"
+          },
+          {
+            "name": "harkara-0.11.0-armeabi-v7a.apk",
+            "size": 22119830,
+            "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-armeabi-v7a.apk",
+            "abi": "armeabi-v7a"
+          },
+          {
+            "name": "harkara-0.11.0-universal.apk",
+            "size": 46880986,
+            "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-universal.apk",
+            "abi": "universal"
+          }
+        ],
+        "manifest_files": [
+          {
+            "name": "latest.json",
+            "size": 2645,
+            "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/latest.json"
+          },
+          {
+            "name": "SHA256SUMS",
+            "size": 287,
+            "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/SHA256SUMS"
+          }
+        ],
+        "manifest": {
+          "version": "0.11.0",
+          "versionCode": 1100,
+          "published": "2026-11-25T10:36:25.140Z",
+          "apks": [
+            {
+              "abi": "arm64-v8a",
+              "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-arm64-v8a.apk",
+              "bytes": 23156938,
+              "sha256": "79fa8dc9687b161578fbe1e57e834a6fd2d72df4bd4ca5820b80ac62f3d9d09d"
+            },
+            {
+              "abi": "armeabi-v7a",
+              "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-armeabi-v7a.apk",
+              "bytes": 22119830,
+              "sha256": "fe3414324201e93c5add7613139db29a6dfb3d9e58db47095252705c264f11b8"
+            },
+            {
+              "abi": "universal",
+              "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-universal.apk",
+              "bytes": 46880986,
+              "sha256": "551dc9bc0553a952694a19404e5550f429aa1e477aeaa90f801c03ec96e69fdd"
+            }
+          ],
+          "notes": "- Final handover hardening and distribution milestone. In-app QR camera scanning now complements paste import, multipart event QR, encrypted key-backup restore, task handoff and face-to-face Khata exchange. Scan asks for camera permission only when tapped; Stop, pause, screen disposal and a result release preview and decoding. Disabling the QR module removes scanning controls while paste remains usable.\n- Scanned text is bounded, shown for review and passed through the existing signature/handoff verifier or password-protected backup unlock only on explicit import. No camera frames are saved. Fake camera and permission/lifecycle tests cover denial, driver errors, stale callbacks, module-off behavior and multipart decoding from generated QR pixels; Day/Night goldens include the scanner and import sheet.\n- Distribution checks enforce 30 MB per ABI, matching English/Bangla metadata, 816 translated app resources, 24 normal-text contrast checks and 80 extended Day/Night accessibility states at 1.3× text size. The beta notice remains on the landing page.\n- Clean CI builds compare all unsigned APK variants and retain a complete reproducibility report; final release evidence is recorded in `docs/RELEASING.md`. Signed APKs, checksums and update metadata use the existing signing certificate and Obtainium-compatible asset names.\n- Test hardening waits for the LAN inbox callback independently of socket delivery and verifies restored keys through persistent state rather than a transient snackbar. Real camera, radio, SIM, GPS and sensor behavior remains unverified on hardware, as documented.\n- SOS history replay handles an alert, resolution and new alert sharing the same second: the new alert remains visible and keeps its own cooldown."
+        }
+      },
+      "has_release": true,
+      "screens": [
+        {
+          "path": "fastlane/metadata/android/bn-BD/images/phoneScreenshots/1.png",
+          "sha": "5aee868fede7fff019d7cb6dfe5ab99ce38476aa",
+          "size": 49818,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/bn-BD/images/phoneScreenshots/2.png",
+          "sha": "9a5d04943eba5a599d51eed7c1259e7715d9f9b7",
+          "size": 49403,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+          "sha": "af819c283b3f025f865f9d9f636da036a6a1599d",
+          "size": 55001,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+          "sha": "f2ec99569d4ec39c51f36a97dbf8d93f48ad2604",
+          "size": 62141,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+          "sha": "6c0f49c72183666462fd4369c0d9e68e7d596ce4",
+          "size": 42106,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+          "sha": "11ee3ce5e4179487d5c31d243affbd42b70b6f0a",
+          "size": 50330,
+          "score": 100
+        }
+      ],
+      "slug": "harkara",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/memoryOS",
+      "name": "memoryOS",
+      "visibility": "public",
+      "pushed_at": "2026-12-05T06:15:13Z",
+      "description": "Flutter app that passively logs phone activity (voice, location, calendar, notifications, photos) into a local timeline.",
+      "url": "https://github.com/tanzir71/memoryOS",
+      "homepage": "https://tanzir71.github.io/memoryOS/",
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": {
+        "tag": "v2.0.0",
+        "name": "MemoryOS v2.0.0",
+        "published_at": "2026-12-05T05:56:10Z",
+        "prerelease": false,
+        "html_url": "https://github.com/tanzir71/memoryOS/releases/tag/v2.0.0",
+        "apks": [
+          {
+            "name": "app-release.apk",
+            "size": 61351045,
+            "url": "https://github.com/tanzir71/memoryOS/releases/download/v2.0.0/app-release.apk",
+            "abi": "universal"
+          }
+        ],
+        "manifest_files": []
+      },
+      "has_release": true,
+      "screens": [
+        {
+          "path": "docs/img/today.png",
+          "sha": "382d35a5f174d87cfb03415c8f02dd50ee609e8c",
+          "size": 70089,
+          "score": 80
+        },
+        {
+          "path": "handover/screens/01-today.png",
+          "sha": "e63c73fb773427a96ceceb94d8776091a3fe9f75",
+          "size": 142579,
+          "score": 60
+        },
+        {
+          "path": "handover/screens/02-thread.png",
+          "sha": "132900cebfac1a013bd541789f6b3d6c82af02d6",
+          "size": 99185,
+          "score": 60
+        },
+        {
+          "path": "handover/screens/03-person.png",
+          "sha": "642d2eec7e3ca53b0c99a66252b436eead74b968",
+          "size": 71216,
+          "score": 60
+        },
+        {
+          "path": "handover/screens/04-meeting.png",
+          "sha": "d140e7eac7408192783a5b457e7f464a0e8b8131",
+          "size": 76831,
+          "score": 60
+        },
+        {
+          "path": "handover/screens/05-what-memoryos-sees.png",
+          "sha": "2e94b926f7c970669c2124c8c7621baafcfcb741",
+          "size": 109784,
+          "score": 60
+        }
+      ],
+      "slug": "memoryos",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/git-pocket-crm",
+      "name": "git-pocket-crm",
+      "visibility": "public",
+      "pushed_at": "2026-11-27T13:39:58Z",
+      "description": "A private, on-device relationship app for Android: call and SMS history per person, notes, follow-ups, and scheduled SMS. No account, no server.",
+      "url": "https://github.com/tanzir71/git-pocket-crm",
+      "homepage": "https://tanzir71.github.io/git-pocket-crm/",
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": {
+        "tag": "v2.0.0",
+        "name": "PocketCRM 2.0.0",
+        "published_at": "2026-11-27T13:27:33Z",
+        "prerelease": false,
+        "html_url": "https://github.com/tanzir71/git-pocket-crm/releases/tag/v2.0.0",
+        "apks": [
+          {
+            "name": "PocketCRM.apk",
+            "size": 72303401,
+            "url": "https://github.com/tanzir71/git-pocket-crm/releases/download/v2.0.0/PocketCRM.apk",
+            "abi": "unknown"
+          }
+        ],
+        "manifest_files": [
+          {
+            "name": "PocketCRM.apk.sha256",
+            "size": 80,
+            "url": "https://github.com/tanzir71/git-pocket-crm/releases/download/v2.0.0/PocketCRM.apk.sha256"
+          }
+        ]
+      },
+      "has_release": true,
+      "screens": [
+        {
+          "path": "docs/assets/screen-after-call.webp",
+          "sha": "7b7e64243b7f4847e9f21738bac70d9290e020e5",
+          "size": 36578,
+          "score": 80
+        },
+        {
+          "path": "docs/assets/screen-new-message.webp",
+          "sha": "ff90bc0dd91f488017f83c240e09d3f3944d249a",
+          "size": 32448,
+          "score": 80
+        },
+        {
+          "path": "docs/assets/screen-today.webp",
+          "sha": "d0a19b9c3bd53a74161e7661a481aa2ffaedd132",
+          "size": 34526,
+          "score": 80
+        },
+        {
+          "path": "docs/assets/screen-after-call-dark.webp",
+          "sha": "d10ce418190a451ad07c52e6d3fe3c16da4721ea",
+          "size": 35016,
+          "score": 80
+        },
+        {
+          "path": "handover/design/screens/01-today.png",
+          "sha": "986a40c25c81b6740f8b801d0ea2551463f1e1d1",
+          "size": 132150,
+          "score": 60
+        },
+        {
+          "path": "handover/design/screens/02-after-call-note.png",
+          "sha": "3a9934959c2be91f76849e6b47a8074b991ab32c",
+          "size": 121603,
+          "score": 60
+        }
+      ],
+      "slug": "pocket-crm",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/pocket-server",
+      "name": "pocket-server",
+      "visibility": "public",
+      "pushed_at": "2026-12-05T14:07:26Z",
+      "description": "Turn a spare Android phone into a web host, file share and drop box.",
+      "url": "https://github.com/tanzir71/pocket-server",
+      "homepage": "https://tanzir71.github.io/pocket-server/",
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": {
+        "tag": "v2.0.0",
+        "name": "2.0.0",
+        "published_at": "2026-12-05T14:06:47Z",
+        "prerelease": false,
+        "html_url": "https://github.com/tanzir71/pocket-server/releases/tag/v2.0.0",
+        "apks": [
+          {
+            "name": "pocket-server-2.0.0-arm64-v8a.apk",
+            "size": 11979859,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk",
+            "abi": "arm64-v8a"
+          },
+          {
+            "name": "pocket-server-2.0.0-armeabi-v7a.apk",
+            "size": 12341903,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-armeabi-v7a.apk",
+            "abi": "armeabi-v7a"
+          },
+          {
+            "name": "pocket-server-2.0.0-universal.apk",
+            "size": 41970697,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-universal.apk",
+            "abi": "universal"
+          },
+          {
+            "name": "pocket-server-2.0.0-x86.apk",
+            "size": 12544599,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86.apk",
+            "abi": "x86"
+          },
+          {
+            "name": "pocket-server-2.0.0-x86_64.apk",
+            "size": 12974057,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86_64.apk",
+            "abi": "x86_64"
+          }
+        ],
+        "manifest_files": [
+          {
+            "name": "pocket-server-2.0.0-arm64-v8a.apk.sha256",
+            "size": 100,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk.sha256"
+          },
+          {
+            "name": "pocket-server-2.0.0-armeabi-v7a.apk.sha256",
+            "size": 102,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-armeabi-v7a.apk.sha256"
+          },
+          {
+            "name": "pocket-server-2.0.0-universal.apk.sha256",
+            "size": 100,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-universal.apk.sha256"
+          },
+          {
+            "name": "pocket-server-2.0.0-x86.apk.sha256",
+            "size": 94,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86.apk.sha256"
+          },
+          {
+            "name": "pocket-server-2.0.0-x86_64.apk.sha256",
+            "size": 97,
+            "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86_64.apk.sha256"
+          }
+        ]
+      },
+      "has_release": true,
+      "screens": [],
+      "slug": "pocket-server",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/rosid",
+      "name": "rosid",
+      "visibility": "public",
+      "pushed_at": "2026-11-27T00:44:04Z",
+      "description": "Offline Bangla and English paper scanner for Android: scan, read, translate to an English draft, export.",
+      "url": "https://github.com/tanzir71/rosid",
+      "homepage": "https://tanzir71.github.io/rosid/",
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": {
+        "tag": "v2.0.0",
+        "name": "Rosid 2.0.0",
+        "published_at": "2026-11-27T00:42:37Z",
+        "prerelease": false,
+        "html_url": "https://github.com/tanzir71/rosid/releases/tag/v2.0.0",
+        "apks": [
+          {
+            "name": "rosid-arm64-v8a.apk",
+            "size": 104593115,
+            "url": "https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk",
+            "abi": "arm64-v8a"
+          },
+          {
+            "name": "rosid-armeabi-v7a.apk",
+            "size": 92825881,
+            "url": "https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-armeabi-v7a.apk",
+            "abi": "armeabi-v7a"
+          }
+        ],
+        "manifest_files": []
+      },
+      "has_release": true,
+      "screens": [
+        {
+          "path": "design/screens/bundle-checklist-bn.png",
+          "sha": "fd0b00e5ac6088c28c8ec5ac855cc82bd5fe23d7",
+          "size": 62537,
+          "score": 60
+        },
+        {
+          "path": "design/screens/bundle-checklist.png",
+          "sha": "dfdc229327c1c0ff464f5c4706f02a7909a0a23a",
+          "size": 56404,
+          "score": 60
+        },
+        {
+          "path": "design/screens/bundle-export.png",
+          "sha": "8f7f16b7a13a74b7e9d756db8abbe69722218db2",
+          "size": 56938,
+          "score": 60
+        },
+        {
+          "path": "design/screens/bundles.png",
+          "sha": "1c5d23e9c6137df1d7fa8c29608e45e84f500925",
+          "size": 68361,
+          "score": 60
+        },
+        {
+          "path": "design/screens/expenses-check-receipt.png",
+          "sha": "c49030b3ff6f683350cdd4123c52fa9c671de082",
+          "size": 46685,
+          "score": 60
+        },
+        {
+          "path": "design/screens/expenses.png",
+          "sha": "f6cc4c14770bf837804887e119d0edc5300733ba",
+          "size": 56132,
+          "score": 60
+        }
+      ],
+      "slug": "rosid",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/sms-geolocate",
+      "name": "sms-geolocate",
+      "visibility": "private",
+      "pushed_at": "2026-11-19T20:24:42Z",
+      "description": "Android app that texts GPS and cell location to chosen contacts when Wi-Fi or data drops, using a native foreground service. Maturity: 4/10",
+      "url": "https://github.com/tanzir71/sms-geolocate",
+      "homepage": null,
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": null,
+      "has_release": false,
+      "screens": [],
+      "slug": "sms-geolocate",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/sms-wake-lan",
+      "name": "sms-wake-lan",
+      "visibility": "private",
+      "pushed_at": "2026-11-18T04:53:12Z",
+      "description": "Android app that sends a Wake-on-LAN magic packet when an SMS containing a secret keyword arrives. Flutter UI with a Kotlin SMS receiver. Maturity: 4/10",
+      "url": "https://github.com/tanzir71/sms-wake-lan",
+      "homepage": null,
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": null,
+      "has_release": false,
+      "screens": [],
+      "slug": "sms-wake-lan",
+      "matched_by": "repo",
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/glucose-keeper-android",
+      "name": "glucose-keeper-android",
+      "visibility": "private",
+      "pushed_at": "2026-11-21T00:03:55Z",
+      "description": "Keeper for Android: a gentle, local-first diary for people with diabetes who feel scared to check their glucose. Native Kotlin + Jetpack Compose port of the Keeper v2 handoff.",
+      "url": "https://github.com/tanzir71/glucose-keeper-android",
+      "homepage": null,
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": null,
+      "has_release": false,
+      "screens": [
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/1_today.png",
+          "sha": "a64f76f559dd0c1ac83fd86d1e2636d386b04a07",
+          "size": 191868,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/2_week.png",
+          "sha": "a9c4dee35dcc0cf33a0d72a812a25f3cbde896cc",
+          "size": 158698,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/3_type_privately.png",
+          "sha": "2dc1dcbfd440f77720dbcd08f908b9195889e49e",
+          "size": 72707,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/4_sealed.png",
+          "sha": "0b86ce312f90f41e280f94937c28394a86c82054",
+          "size": 114924,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/5_glucose_comfort.png",
+          "sha": "cf648c6378e39687e99b70f8a09ea2be3bdc836c",
+          "size": 175396,
+          "score": 100
+        },
+        {
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/6_fasting.png",
+          "sha": "1f4c6b7a7f03fe2c586dba864623c07430337a16",
+          "size": 163341,
+          "score": 100
+        }
+      ],
+      "slug": null,
+      "matched_by": null,
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/intercept-log",
+      "name": "intercept-log",
+      "visibility": "private",
+      "pushed_at": "2026-11-18T04:49:26Z",
+      "description": "Android-first Flutter app that passively logs food, fitness, health and payment context from notifications into local SQLite. Maturity: 5/10",
+      "url": "https://github.com/tanzir71/intercept-log",
+      "homepage": null,
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": null,
+      "has_release": false,
+      "screens": [],
+      "slug": null,
+      "matched_by": null,
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/kotha-local",
+      "name": "kotha-local",
+      "visibility": "private",
+      "pushed_at": "2026-11-18T04:49:47Z",
+      "description": "Android prototype for local order verification in Bangladesh: order queue, outbound call with Bangla TTS, local call recording and telemetry. Maturity: 4/10",
+      "url": "https://github.com/tanzir71/kotha-local",
+      "homepage": null,
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": null,
+      "has_release": false,
+      "screens": [],
+      "slug": null,
+      "matched_by": null,
+      "candidate": false
+    },
+    {
+      "repo": "tanzir71/nearcast",
+      "name": "nearcast",
+      "visibility": "private",
+      "pushed_at": "2026-07-13T05:02:23Z",
+      "description": "An offline-first mesh social app for Android: chat and post with people physically near you — no internet, no SIM, no server required.",
+      "url": "https://github.com/tanzir71/nearcast",
+      "homepage": "https://tanzir71.github.io/nearcast/",
+      "android": true,
+      "release_host": false,
+      "access": "ok",
+      "tree_truncated": false,
+      "latest_release": null,
+      "has_release": false,
+      "screens": [],
+      "slug": null,
+      "matched_by": null,
+      "candidate": false
+    }
+  ],
+  "missing": [],
+  "skipped": [
+    {
+      "repo": "tanzir71/pocket-server-site-legacy",
+      "why": "archived"
+    },
+    {
+      "repo": "tanzir71/pocket-server-android",
+      "why": "archived"
+    },
+    {
+      "repo": "tanzir71/ShadeTube",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/buzz",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/codeburn",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/dawarich",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/greptile-style-review",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/imou-hx21-openwrt",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/rowboat",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/FigGrid",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/OpenBB",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/rescript",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/Instatic",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/webclaw",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/vendo",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/agent-orchestrator",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/phoenix",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/colibri",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/httpsms",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/pixovid",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/yt-dlp",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/hallmark",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/clearml",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/PipraPay",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/awesome-design-md",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/sherlock",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/surya",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/nango",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/openpencil",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/web-llm",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/agentmemory",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/9router",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/UI-TARS-desktop",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/OpenWA",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/portfolio-cockpit",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/crawlee",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/ragflow",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/LightRAG",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/tf-playwright-stealth",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/agentql",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/agentql-integrations",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/tinyfish-cookbook",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/tinyfish-web-agent-integrations",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/agentql-mcp",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/skills",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/PaddleOCR",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/Scrapegraph-ai",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/nullclaw",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/mindsdb",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/pexels-cli",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/docuseal",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/openwork",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/openclaude",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/Cap",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/holaOS",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/optillm",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/open-codesign",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/OpenCut",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/Scrapling",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/open-design",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/warp",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/bitchat-android",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/andrej-karpathy-skills",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/Vane",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/youtube-shorts-pipeline",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/MiroFish",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/gstack",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/khoj",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/autoresearch",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/lightclaw",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/awesome-claude-skills",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/youtube-video-summarizer",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/WiFi-Mangoapple-Resources",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/bitchat",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/rpcsx-ui-android",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/Gemma-CalorAI",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/langflow",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/bolt.diy",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/instant",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/Kavita",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/foliate-js",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/epub.js",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/epubjs-reader",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/awesome-chatgpt-prompts",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/excalidraw",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/tldraw",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/books",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/uxchecklist.github.io",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/erpnext",
+      "why": "fork"
+    },
+    {
+      "repo": "tanzir71/django-tenants",
+      "why": "fork"
+    }
+  ]
+}
