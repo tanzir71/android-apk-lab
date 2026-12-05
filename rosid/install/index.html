@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Rosid · APK Lab</title>
+<meta name="description" content="Step-by-step install guide for Rosid, computed from its permissions and Android&#39;s current rules.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/rosid/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="Install Rosid · APK Lab">
+<meta property="og:description" content="Step-by-step install guide for Rosid, computed from its permissions and Android&#39;s current rules.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/rosid/install/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../static/css/base.css">
+<link rel="stylesheet" href="../../static/css/install.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../../feed.json">
+</head>
+<body class="page-install">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../../#apps">Apps</a>
+      <a href="../../#install" aria-current="page">Install help</a>
+      <a href="../../verify/">Verify</a>
+      <a href="../../rules/">Android rules</a>
+      <a href="../../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../../#apps">Apps</a>
+          <a href="../../#install" aria-current="page">Install help</a>
+          <a href="../../verify/">Verify</a>
+          <a href="../../rules/">Android rules</a>
+          <a href="../../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="install" data-install data-efp="no" data-min-sdk="26" data-name="Rosid">
+  <div class="install__bar">
+    <div class="install__top">
+      <a href="../" data-back><span aria-hidden="true">←</span> <span>Install Rosid</span></a>
+      <span class="t-mono-s" data-counter>3 steps</span>
+    </div>
+    <div class="bars" aria-hidden="true" data-bars><span></span><span></span><span></span></div>
+  </div>
+
+  <section class="step" id="step-route" data-step="route" data-when="always" data-numbered aria-labelledby="h-route">
+
+    <h1 class="t-h1" id="h-route">Pick how to install</h1>
+    <div class="step__body">
+      <div class="phone-card" data-device>
+        <div class="phone-card__top">
+          <span class="t-label">Your phone</span>
+          <button class="link-btn" type="button" data-device-change hidden>Change</button>
+        </div>
+        <b data-device-summary>Android version and CPU type</b>
+        <p data-device-note>Rosid needs Android 8.0 or newer.</p>
+        <div class="selects" data-device-form>
+          <div>
+            <label for="dv-android">Android</label>
+            <select id="dv-android" data-dv="sdk">
+              <option value="">Not sure</option>
+<option value="37">17</option><option value="36">16</option><option value="35">15</option><option value="34">14</option><option value="33">13</option><option value="32">12L</option><option value="31">12</option><option value="30">11</option><option value="29">10</option><option value="28">9</option><option value="27">8.1</option><option value="26">8.0</option>              <option value="25">7.1 or older</option>
+            </select>
+          </div>
+          <div>
+            <label for="dv-abi">CPU</label>
+            <select id="dv-abi" data-dv="abi">
+              <option value="">Not sure</option>
+              <option value="arm64-v8a">arm64</option>
+              <option value="armeabi-v7a">armv7</option>
+              <option value="x86_64">x86_64</option>
+            </select>
+          </div>
+          <div>
+            <label for="dv-brand">Brand</label>
+            <select id="dv-brand" data-dv="brand">
+              <option value="">Other</option>
+              <option value="samsung">Samsung</option>
+              <option value="google">Pixel</option>
+              <option value="xiaomi">Xiaomi, Redmi, Poco</option>
+              <option value="oppo">Oppo, Realme, OnePlus</option>
+              <option value="vivo">Vivo</option>
+              <option value="motorola">Motorola</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="t-small ink-2">
+Rosid doesn't read SMS or notifications, so a download from your browser is the simplest route.      </p>
+      <div class="stack-12" role="radiogroup" aria-labelledby="h-route">
+        <label class="radio-card">
+          <input type="radio" name="route" value="direct" checked data-route-name="Direct APK"
+            data-href="https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk">
+          <span class="spread">
+            <b>Direct APK · 105 MB</b>
+          </span>
+          <p>Simplest, but Play Protect can refuse SMS and notification apps from a browser.</p>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="route" value="obtainium" data-route-name="Obtainium"
+            data-href="obtainium://add/https://github.com/tanzir71/rosid">
+          <span class="spread">
+            <b>Obtainium</b>
+          </span>
+          <p>Installs now and keeps it updated, using its own installer rather than the browser. <a href="https://github.com/ImranR98/Obtainium/releases/latest">Get Obtainium first</a> if you don't have it.</p>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="route" value="usb" data-route-name="USB from a computer"
+            data-href="../../usb/">
+          <span class="spread">
+            <b>USB from a computer</b>
+<span class="chip">Needs a PC</span>          </span>
+          <p>Works even when the phone blocks other routes.</p>
+        </label>
+      </div>
+    </div>
+    <div class="cta-bar">
+      <a class="btn btn--primary btn--block" href="https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk" data-route-cta>Continue with Direct APK</a>
+    </div>
+
+  </section>
+  <section class="step" id="step-blocked" data-step="blocked" data-when="samsung" data-numbered aria-labelledby="h-blocked">
+
+    <h2 class="t-h1" id="h-blocked">If Android blocks the install</h2>
+    <p class="step__lead">Only some phones do this. Skip ahead if the install went through.</p>
+    <div class="step__body">
+      <div class="card card--warn" data-brand-only="samsung">
+        <h3 class="t-ui">On Samsung: Auto Blocker</h3>
+        <p class="t-small" style="margin-top:6px">Turn it off while installing: Settings › Security and privacy › Auto Blocker.</p>
+      </div>
+    </div>
+    <div class="cta-bar">
+      <a class="btn btn--primary btn--block" href="#step-verification" data-next>Done, next step</a>
+    </div>
+
+  </section>
+  <section class="step" id="step-verification" data-step="verification" data-when="always" aria-labelledby="h-verification">
+
+    <p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>From 2027</span></p>
+    <h2 class="t-h1" id="h-verification" style="margin-top:14px">If Android says the developer isn't verified</h2>
+    <p class="step__lead">Apps from developers who haven't registered with Google need Android's advanced flow. You set it up once per phone.</p>
+    <div class="step__body">
+      <div class="wait">
+        <p class="t-label">One-time wait</p>
+        <p class="wait__clock">24:00:00</p>
+        <p>Starts after you switch the setting on and restart</p>
+      </div>
+      <ol class="stepper">
+        <li><div><b>Open Developer options</b><p>Tap Build number 7 times in About phone if you don't see it.</p></div></li>
+        <li><div><b>Allow apps from unverified developers</b><p>Confirm nobody is asking you to do this, then restart.</p></div></li>
+        <li><div><b>Come back after 24 hours</b><p>Confirm with fingerprint, face or PIN.</p></div></li>
+        <li><div><b>Tap Install anyway</b><p>Android asks again for each unverified app.</p></div></li>
+      </ol>
+      <div class="card card--ok">
+        <h3 class="t-ui">Don't want to wait?</h3>
+        <p class="t-small" style="margin-top:4px">Installs over USB skip this check entirely. <a href="../../usb/">Set up USB install</a></p>
+      </div>
+    </div>
+    <div class="cta-bar">
+      <a class="btn btn--primary btn--block" href="#step-check" data-next>Got it</a>
+    </div>
+
+  </section>
+  <section class="step" id="step-check" data-step="check" data-when="always" data-numbered aria-labelledby="h-check">
+
+    <h2 class="t-h1" id="h-check">Installed. Check it, then forget about it.</h2>
+    <div class="step__body">
+      <div class="card" data-sig-check>
+        <div class="spread">
+          <span class="t-label">Who signed it</span>
+          <span data-sig-chip><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Matches the listing</span></span>
+        </div>
+        <pre class="mono-block" style="margin-top:12px" id="chk-av">app.rosid.rosid
+1B:83 … FE:47</pre>
+        <form class="paste" data-sig-form data-expect="1b83a52955864ba1c98d1b5236c2967257b363413f4074bac7356895fb9dfe47">
+          <label class="sr-only" for="sig-paste">Paste the SHA-256 AppVerifier shows</label>
+          <input id="sig-paste" autocomplete="off" spellcheck="false" placeholder="Paste what AppVerifier shows">
+          <button class="btn btn--secondary btn--sm" type="submit">Compare</button>
+        </form>
+        <button class="btn btn--quiet" type="button" data-copy="#chk-av-full" style="margin-top:10px">Copy for AppVerifier →</button>
+        <span id="chk-av-full" hidden>app.rosid.rosid
+1B:83:A5:29:55:86:4B:A1:C9:8D:1B:52:36:C2:96:72:57:B3:63:41:3F:40:74:BA:C7:35:68:95:FB:9D:FE:47</span>
+      </div>
+      <div class="card switch-row" data-route-only="obtainium">
+        <div><h3 class="t-ui">Updates through Obtainium</h3><p class="t-small muted" style="margin-top:4px">Checks this app's GitHub Releases and only accepts the same signer.</p></div>
+        <span class="switch" aria-hidden="true"></span>
+      </div>
+      <div class="card" data-route-only="direct usb fdroid">
+        <h3 class="t-ui">Updates</h3>
+        <p class="t-small muted" style="margin-top:4px">Come back to this page for new versions, or follow <a href="../../feed.json">feed.json</a>. Android only installs an update signed with the same key.</p>
+      </div>
+      <div class="card">
+        <h3 class="t-ui">What Rosid can reach</h3>
+        <div class="row-wrap" style="margin-top:10px"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Camera</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>No internet</span></div>
+        <p class="t-small muted" style="margin-top:10px">You can turn any of these off in App info › Permissions.</p>
+      </div>
+    </div>
+    <div class="cta-bar">
+      <a class="btn btn--primary btn--block" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=app.rosid.rosid;S.browser_fallback_url=https%3A//tanzir71.github.io/android-apk-lab/rosid/;end">Open Rosid</a>
+      <a class="btn btn--quiet" href="https://github.com/tanzir71/rosid/issues">Something went wrong? Open an issue</a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../../apps.json">/apps.json</a>
+      <a href="../../feed.json">/feed.json</a>
+      <a href="../../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../../static/js/site.js" defer></script>
+<script src="../../static/js/device.js" defer></script>
+<script src="../../static/js/install.js" defer></script>
+</body>
+</html>

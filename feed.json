@@ -1,0 +1,515 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "APK Lab releases",
+ "home_page_url": "https://tanzir71.github.io/android-apk-lab/",
+ "feed_url": "https://tanzir71.github.io/android-apk-lab/feed.json",
+ "description": "Every release of the apps in APK Lab, with signer and checksums.",
+ "authors": [
+  {
+   "name": "Tanzir Rahman",
+   "url": "https://tanziro.com"
+  }
+ ],
+ "language": "en",
+ "items": [
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/pocket-server/#v2.0.0-2002",
+   "url": "https://github.com/tanzir71/pocket-server/releases/tag/v2.0.0",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/pocket-server/",
+   "title": "Pocket Server 2.0.0",
+   "content_text": "Pocket Server 2.0.0\n\n- **Three jobs from one phone:** host static websites (with atomic releases, rollback, clean URLs, `_headers`/`_redirects`, Cloudflare caching, GitHub polling, and on-phone SQLite contact forms), share folders to browse/stream/zip, and run upload-only drop boxes.\n- **Reach:** This Wi-Fi, My devices (Tailscale), or Anyone with the link (Cloudflare custom domain or temporary Quick address) without touching your router.\n- **Built for a shelf:** battery charge-limit guard, thermal slowdown, automatic restart recovery, 30-day uptime bars, and drifting OLED standby screen.\n- **Extras:** read-only/write-gated WebDAV (`/_ps/dav/`), localhost app forwarding, `/llms.txt`, and sandboxed `functions/*.js` on QuickJS-ng in an isolated Android process.\n- **Per-ABI APKs:** `arm64-v8a` is 12 MB. Pick `arm64-v8a` for modern phones, or `universal` if unsure.\n\n**Upgrading from 1.1.0:** This release is signed with a new release certificate (`d7625ea2792bb72156ecc698c287553c0989c6669a04db8297d4df4e145dbf3a`). Uninstall 1.1.0 before installing 2.0.0.",
+   "date_published": "2026-12-05T14:06:47Z",
+   "tags": [
+    "server",
+    "beta"
+   ],
+   "attachments": [
+    {
+     "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 11979859,
+     "title": "Pocket Server 2.0.0 arm64"
+    },
+    {
+     "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-armeabi-v7a.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 12341903,
+     "title": "Pocket Server 2.0.0 armv7"
+    },
+    {
+     "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86_64.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 12974057,
+     "title": "Pocket Server 2.0.0 x86_64"
+    },
+    {
+     "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 12544599,
+     "title": "Pocket Server 2.0.0 x86"
+    },
+    {
+     "url": "https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-universal.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 41970697,
+     "title": "Pocket Server 2.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "io.github.tanzir71.pocketserver",
+    "versionCode": 2002,
+    "signer_sha256": [
+     "d7625ea2792bb72156ecc698c287553c0989c6669a04db8297d4df4e145dbf3a"
+    ],
+    "artifacts": [
+     {
+      "abi": "arm64-v8a",
+      "sha256": "6e3f481749910f8cabd8998fff32b7adac9cdd3477c86a712ba3ef8610778a27"
+     },
+     {
+      "abi": "armeabi-v7a",
+      "sha256": "34575a69c9e1800bef0fe03084969706b22730bfe11b2faf3f0e43e5c0824b7a"
+     },
+     {
+      "abi": "x86_64",
+      "sha256": "d61b022606bfc2f0adffa6a16d76435466a2a795766344896897be1dc3602af8"
+     },
+     {
+      "abi": "x86",
+      "sha256": "1f7c4d49807d170278e8f14da2d560bf169748720b0aada5325b961c6e5a42d2"
+     },
+     {
+      "abi": "universal",
+      "sha256": "995b24e0e44513ef5778c8b0b500cbb605216337b6c5f5c2bc786f318d3cc439"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/memoryos/#v2.0.0-2",
+   "url": "https://github.com/tanzir71/memoryOS/releases/tag/v2.0.0",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/memoryos/",
+   "title": "MemoryOS 2.0.0",
+   "content_text": "MemoryOS v2.0.0 — complete on-device redesign for Android.\n\n- Today, Threads, People, Ahead, Patterns, Meeting, Search, Onboarding, and What MemoryOS sees screens\n- On-device triage, person matching, extraction (10 sender packs + generic fallbacks), EN/BN/Banglish intent detection, transparent thread linking, open loops, and repeating pattern engine\n- Everything stays on this phone only (no INTERNET permission in the release APK)\n\nInstall note: On Android 13+, open App info -> top-right menu -> Allow restricted settings before enabling Notification access or SMS history.",
+   "date_published": "2026-12-05T05:56:10Z",
+   "tags": [
+    "memory",
+    "experimental"
+   ],
+   "attachments": [
+    {
+     "url": "https://github.com/tanzir71/memoryOS/releases/download/v2.0.0/app-release.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 61351045,
+     "title": "MemoryOS 2.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.memoryos.memoryos",
+    "versionCode": 2,
+    "signer_sha256": [
+     "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "0177cefb7ef74f3bffe54d1a903c59060ff19201ab02dc70cd44a49da5c71a45"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/pocket-crm/#v2.0.0-200",
+   "url": "https://github.com/tanzir71/git-pocket-crm/releases/tag/v2.0.0",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/pocket-crm/",
+   "title": "PocketCRM 2.0.0",
+   "content_text": "## What's new in PocketCRM 2.0.0\r\n\r\n- **Automatic history, completely private:** Calls and SMS messages sync automatically per person on your phone, with international phone number matching, zero spam-filter deletion of messages from saved contacts, and zero internet permission in the release build.\r\n- **Today and reminders:** A single Today screen surfaces recent calls to note, due and overdue follow-ups, people due to reconnect with, scheduled messages going out today, and upcoming birthdays, backed by reliable reminder notifications with Done and Tomorrow actions.\r\n- **Fast People directory and Person view:** Search thousands of contacts instantly by name, company, number, or note; filter by Starred, Due to reconnect, Owes me, or custom lists; merge duplicate contacts; and track per-currency payment balances.\r\n- **Quick capture after calls and visits:** Log notes, calls, visits (with photos and optional coarse location), tasks, payments, and files from one unified Add sheet with 5-second Undo, plus an after-call prompt when a call ends.\r\n- **Reliable scheduled and bulk SMS from your own SIM:** Native Android SMS outbox using exact alarms and WorkManager so scheduled and bulk personalised messages send on time even when the app is closed, idle, or after a restart, with reusable templates, live preview, pacing controls, send window, Pause/Resume/Stop, CSV results export, and automatic opt-out detection.\r\n- **Encrypted backup and open exports:** Save plain or passphrase-encrypted `.pcrm` backups anywhere via Android's file picker, restore safely with an automatic pre-restore backup, import v1 JSON backups without duplicates, keep weekly automatic local backups, and export People as CSV/vCard or a person's history as CSV.\r\n- **Built for everyone:** English and Bengali (`বাংলা`), light and dark themes, right-to-left layout support, text scaling up to 200%, TalkBack screen-reader labels, predictive back, and edge-to-edge display.\r\n\r\n## Verify download (SHA-256)\r\n\r\n```\r\n4351d91f91f5549ea8150d2139b83002d05780e6c10133b46b08dc1050778170  PocketCRM.apk\r\n```\r\n\r\n## How to install on Android\r\n\r\n1. Download `PocketCRM.apk` and open it. Allow your browser or file manager to install apps if Android asks.\r\n2. Open PocketCRM and follow the five-step setup screen.\r\n3. On Android 13 and later, if Calls and messages is refused immediately, tap **Open app info**, tap the three dots at the top right, tap **Allow restricted settings**, confirm with your screen lock, and return to PocketCRM to tap **Allow** again.",
+   "date_published": "2026-11-27T13:27:33Z",
+   "tags": [
+    "people",
+    "beta"
+   ],
+   "attachments": [
+    {
+     "url": "https://github.com/tanzir71/git-pocket-crm/releases/download/v2.0.0/PocketCRM.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 72303401,
+     "title": "PocketCRM 2.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.pocketcrm.pocket_crm",
+    "versionCode": 200,
+    "signer_sha256": [
+     "a95afb89926aabf96904be21dd77f7fefec3e1c5df89fe8d4482cd35e04b5a14"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "4351d91f91f5549ea8150d2139b83002d05780e6c10133b46b08dc1050778170"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/rosid/#v2.0.0-22000",
+   "url": "https://github.com/tanzir71/rosid/releases/tag/v2.0.0",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/rosid/",
+   "title": "Rosid 2.0.0",
+   "content_text": "# Rosid 2.0.0 (রসিদ ২.০.০)\n\n## English\n\n### What is new in 2.0.0\n- **Scan any Bangla or English paper**: live edge detection, auto-capture when steady, manual corner adjustment with a magnifier, perspective straightening, lighting cleanup, and both-sides-on-one-page National ID capture.\n- **Read and fix words**: on-device PP-OCRv5 + per-line Bangla reading with key details extraction (khatian, plot, owner, land area conversions in sq ft / katha / bigha / decimals), tap-a-line inspection, and word-by-word checking against a photo crop that remembers your corrections.\n- **Offline English draft**: Mozilla Firefox Translations Bangla-to-English model + Bergamot WebAssembly running completely on device, with a personal Name Book (passport/NID spellings), legal/land term choices, Bangla calendar date conversion, and a clear `DRAFT` stamp on every screen and export.\n- **Export and redaction**: PDF (with optional Translator's signature page, size limit, diagonal watermark, and destructive Cover a detail black-bar/blur redaction), editable Word (`.docx`), plain text (`.txt`), and JPG.\n- **Library and bundles**: cross-script search across Bangla text, English drafts, and Name Book spellings; renewal dates; application checklists (Student visa, Visit visa, Land papers, Bank loan, Empty) exported as one numbered PDF with a Contents page or separate numbered files.\n- **Expenses, app lock, and encrypted backup**: optional monthly receipt tracking with VAT, payment method, items-add-up verification, and CSV export; optional fingerprint + PIN app lock (`FLAG_SECURE` while locked); single-file Argon2id + AES-256-GCM encrypted backup and atomic restore.\n\n### Privacy & requirements\n- **No internet permission**: Rosid requests no `INTERNET` or `ACCESS_NETWORK_STATE` permission, has no accounts, no analytics, and no ads. Verify in Android Settings → Apps → Rosid → Permissions.\n- **Android 8.0 (API 26) or newer** is required.\n- **Android only for 2.0.0**: iPhone build requires a Mac with Xcode and is not included in this release.\n\n### Which file to download\n- **Most phones from the last eight years need `rosid-arm64-v8a.apk`** (99.75 MB).\n- Older 32-bit Android phones should use `rosid-armeabi-v7a.apk` (88.53 MB).\n- `symbols-2.0.0.zip` contains obfuscated debug symbols for decoding crash traces.\n\n### Upgrading from Version 1\n**If you installed version 1, uninstall it first.** Version 2.0.0 is signed with a new release key because the version 1 keystore was not present on the build machine.\n\n### Checksums & signing certificate\n- `rosid-arm64-v8a.apk` SHA-256: `4af5a9f041ebdf521013777030adffdcc9c5ea38ba65ed4c8d79daa9e77bd3b4`\n- `rosid-armeabi-v7a.apk` SHA-256: `4371d02f47eb1d5c9ecabd9dac0c4b0a01d0e85bffd9e98f105b351528c76735`\n- Signing certificate SHA-256: `1B:83:A5:29:55:86:4B:A1:C9:8D:1B:52:36:C2:96:72:57:B3:63:41:3F:40:74:BA:C7:35:68:95:FB:9D:FE:47`\n\n### Not verified by machine\nThis release was verified automatically on a headless Android 15 emulator (281 unit/widget/golden tests, all 11 end-to-end flows, 5,000-event monkey stress test, 16 KB ELF alignment, DEX package audit, and manifest checks). The following require physical hardware and were not exercised on this machine:\n- Installing from a mobile browser download on a physical Android phone.\n- Real camera lens, autofocus, and real paper under real lighting.\n- Real physical fingerprint sensor hardware (PIN path tested end to end; fingerprint path tested with a fake authenticator).\n- External Android system file picker (SAF), third-party share apps, physical printing, and an offline Bangla text-to-speech voice pack.\n\n---\n\n## বাংলা\n\n### ২.০.০ সংস্করণে যা নতুন\n- **যেকোনো বাংলা বা ইংরেজি কাগজ স্ক্যান**: ক্যামেরায় কাগজের কিনারা চেনা, স্থির হলে নিজেই ছবি তোলা, ম্যাগনিফায়ারসহ কোণা ঠিক করা, আলো পরিষ্কার করা, এবং জাতীয় পরিচয়পত্রের দুই পিঠ এক পাতায় সাজানো।\n- **লেখা পড়া ও শব্দ মিলিয়ে ঠিক করা**: অফলাইন PP-OCRv5 ও বাংলা লাইন রিডিং, খতিয়ান/দাগ/মালিক/জমির মাপ (শতাংশ, কাঠা, বিঘা, বর্গফুট) বের করা, লাইনে ট্যাপ করে মূল ছবি দেখা, এবং সন্দেহজনক শব্দ ঠিক করা যা রসিদ মনে রাখে।\n- **অফলাইন ইংরেজি খসড়া**: ফোনের ভেতরেই Mozilla Firefox Translations বাংলা-থেকে-ইংরেজি মডেল, নামের তালিকা (পাসপোর্ট/এনআইডি বানান), আইনি ও জমির শব্দের ধরন পছন্দ, বাংলা তারিখ রূপান্তর, এবং প্রতিটি খসড়ায় স্পষ্ট `DRAFT` সিল।\n- **এক্সপোর্ট ও ব্যক্তিগত তথ্য ঢাকা**: PDF (অনুবাদকের স্বাক্ষরের পাতা, ফাইল সাইজ সীমা, জলছাপ, এবং কালো দাগ বা ঝাপসা করে তথ্য স্থায়ীভাবে মোছার সুবিধাসহ), সম্পাদনাযোগ্য Word (`.docx`), টেক্সট (`.txt`), এবং JPG।\n- **লাইব্রেরি ও ফাইল গুছানো**: বাংলা লেখা, ইংরেজি খসড়া ও নামের তালিকা জুড়ে দুই ভাষায় খোঁজা; নবায়নের তারিখ; ভিসা/জমি/ব্যাংক লোনের চেকলিস্ট ধরে সূচিপত্রসহ এক PDF বা আলাদা নম্বরযুক্ত ফাইলে এক্সপোর্ট।\n- **খরচ, অ্যাপ লক ও এনক্রিপ্টেড ব্যাকআপ**: রসিদ থেকে মাসিক খরচের হিসাব ও CSV এক্সপোর্ট; ফিঙ্গারপ্রিন্ট ও পিন লক; পাসওয়ার্ড-সুরক্ষিত এক ফাইলে সম্পূর্ণ ব্যাকআপ ও পুনরুদ্ধার।\n\n### গোপনীয়তা ও শর্তাবলি\n- **ইন্টারনেট অনুমতি নেই**: রসিদ কোনো ইন্টারনেট বা নেটওয়ার্ক অনুমতি চায় না; কোনো অ্যাকাউন্ট, অ্যানালিটিক্স বা বিজ্ঞাপন নেই। অ্যান্ড্রয়েড সেটিংস → অ্যাপস → রসিদ → পারমিশন-এ নিজেই যাচাই করুন।\n- **অ্যান্ড্রয়েড ৮.০ (API 26) বা নতুন** সংস্করণ প্রয়োজন।\n- **২.০.০ শুধু অ্যান্ড্রয়েডের জন্য**।\n\n### কোন ফাইলটি ডাউনলোড করবেন\n- **গত আট বছরের বেশিরভাগ ফোনের জন্য `rosid-arm64-v8a.apk`** (৯৯.৭৫ MB) বেছে নিন।\n- পুরোনো ৩২-বিট অ্যান্ড্রয়েড ফোনের জন্য `rosid-armeabi-v7a.apk` (৮৮.৫৩ MB) ব্যবহার করুন।\n\n### সংস্করণ ১ থেকে আপগ্রেড\n**সংস্করণ ১ ইনস্টল করা থাকলে আগে সেটি আনইনস্টল করুন।** এই সংস্করণের সাইনিং চাবি আলাদা।\n\n### চেকসাম ও সাইনিং সার্টিফিকেট\n- `rosid-arm64-v8a.apk` SHA-256: `4af5a9f041ebdf521013777030adffdcc9c5ea38ba65ed4c8d79daa9e77bd3b4`\n- `rosid-armeabi-v7a.apk` SHA-256: `4371d02f47eb1d5c9ecabd9dac0c4b0a01d0e85bffd9e98f105b351528c76735`\n- সাইনিং সার্টিফিকেট SHA-256: `1B:83:A5:29:55:86:4B:A1:C9:8D:1B:52:36:C2:96:72:57:B3:63:41:3F:40:74:BA:C7:35:68:95:FB:9D:FE:47`\n\n### যা মেশিনে যাচাই করা যায়নি\nএই রিলিজটি হেডলেস অ্যান্ড্রয়েড ১৫ এমুলেটরে স্বয়ংক্রিয়ভাবে যাচাই করা হয়েছে (২৮১টি টেস্ট, ১১টি এন্ড-টু-এন্ড ফ্লো, ৫,০০০-ইভেন্ট মাঙ্কি টেস্ট, ১৬ KB অ্যালাইনমেন্ট ও অফলাইন অডিট)। বাস্তব ফোনে ব্রাউজার থেকে ইনস্টল, আসল ক্যামেরা লেন্স ও আলো, আসল ফিঙ্গারপ্রিন্ট সেন্সর, সিস্টেম ফাইল পিকার/শেয়ার অ্যাপ, বাস্তব প্রিন্টার এবং অফলাইন বাংলা ভয়েস প্যাক বাস্তব যন্ত্র ছাড়া যাচাই করা সম্ভব হয়নি।",
+   "date_published": "2026-11-27T00:42:37Z",
+   "tags": [
+    "documents",
+    "beta"
+   ],
+   "attachments": [
+    {
+     "url": "https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 104593115,
+     "title": "Rosid 2.0.0 arm64"
+    },
+    {
+     "url": "https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-armeabi-v7a.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 92825881,
+     "title": "Rosid 2.0.0 armv7"
+    }
+   ],
+   "_apk_lab": {
+    "package": "app.rosid.rosid",
+    "versionCode": 22000,
+    "signer_sha256": [
+     "1b83a52955864ba1c98d1b5236c2967257b363413f4074bac7356895fb9dfe47"
+    ],
+    "artifacts": [
+     {
+      "abi": "arm64-v8a",
+      "sha256": "4af5a9f041ebdf521013777030adffdcc9c5ea38ba65ed4c8d79daa9e77bd3b4"
+     },
+     {
+      "abi": "armeabi-v7a",
+      "sha256": "4371d02f47eb1d5c9ecabd9dac0c4b0a01d0e85bffd9e98f105b351528c76735"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/harkara/#v0.11.0-1100",
+   "url": "https://github.com/tanzir71/harkara/releases/tag/v0.11.0",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/harkara/",
+   "title": "Harkara 0.11.0",
+   "content_text": "- Final handover hardening and distribution milestone. In-app QR camera scanning now complements paste import, multipart event QR, encrypted key-backup restore, task handoff and face-to-face Khata exchange. Scan asks for camera permission only when tapped; Stop, pause, screen disposal and a result release preview and decoding. Disabling the QR module removes scanning controls while paste remains usable.\n- Scanned text is bounded, shown for review and passed through the existing signature/handoff verifier or password-protected backup unlock only on explicit import. No camera frames are saved. Fake camera and permission/lifecycle tests cover denial, driver errors, stale callbacks, module-off behavior and multipart decoding from generated QR pixels; Day/Night goldens include the scanner and import sheet.\n- Distribution checks enforce 30 MB per ABI, matching English/Bangla metadata, 816 translated app resources, 24 normal-text contrast checks and 80 extended Day/Night accessibility states at 1.3× text size. The beta notice remains on the landing page.\n- Clean CI builds compare all unsigned APK variants and retain a complete reproducibility report; final release evidence is recorded in `docs/RELEASING.md`. Signed APKs, checksums and update metadata use the existing signing certificate and Obtainium-compatible asset names.\n- Test hardening waits for the LAN inbox callback independently of socket delivery and verifies restored keys through persistent state rather than a transient snackbar. Real camera, radio, SIM, GPS and sensor behavior remains unverified on hardware, as documented.\n- SOS history replay handles an alert, resolution and new alert sharing the same second: the new alert remains visible and keeps its own cooldown.\n\n**SHA-256**\n\n```\n79fa8dc9687b161578fbe1e57e834a6fd2d72df4bd4ca5820b80ac62f3d9d09d  harkara-0.11.0-arm64-v8a.apk\nfe3414324201e93c5add7613139db29a6dfb3d9e58db47095252705c264f11b8  harkara-0.11.0-armeabi-v7a.apk\n551dc9bc0553a952694a19404e5550f429aa1e477aeaa90f801c03ec96e69fdd  harkara-0.11.0-universal.apk\n```",
+   "date_published": "2026-11-25T10:36:29Z",
+   "tags": [
+    "community",
+    "beta"
+   ],
+   "attachments": [
+    {
+     "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-arm64-v8a.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 23156938,
+     "title": "Harkara 0.11.0 arm64"
+    },
+    {
+     "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-armeabi-v7a.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 22119830,
+     "title": "Harkara 0.11.0 armv7"
+    },
+    {
+     "url": "https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-universal.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 46880986,
+     "title": "Harkara 0.11.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "io.github.tanzir71.harkara",
+    "versionCode": 1100,
+    "signer_sha256": [
+     "b1f7c2e3971e6c0767de07784938911a66a15f4185cd6bdfef96d2bbbc3bd1b7"
+    ],
+    "artifacts": [
+     {
+      "abi": "arm64-v8a",
+      "sha256": "79fa8dc9687b161578fbe1e57e834a6fd2d72df4bd4ca5820b80ac62f3d9d09d"
+     },
+     {
+      "abi": "armeabi-v7a",
+      "sha256": "fe3414324201e93c5add7613139db29a6dfb3d9e58db47095252705c264f11b8"
+     },
+     {
+      "abi": "universal",
+      "sha256": "551dc9bc0553a952694a19404e5550f429aa1e477aeaa90f801c03ec96e69fdd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/dayline/#v1.0.0-10000",
+   "url": "https://github.com/tanzir71/dayline-android/releases/tag/v1.0.0",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/dayline/",
+   "title": "Dayline 1.0.0",
+   "content_text": "First Android release. Tap Speak and say what happened, in Bangla or English. It goes on the day line, and your words stay on the phone.\n\nঅ্যান্ড্রয়েডের প্রথম সংস্করণ। ‘বলুন’ চাপুন, বাংলা বা ইংরেজিতে বলুন কী হয়েছে। সেটা দিনের লাইনে উঠে যাবে, আপনার কথা ফোনেই থাকবে।",
+   "date_published": "2026-11-21T21:43:27Z",
+   "tags": [
+    "care",
+    "beta"
+   ],
+   "attachments": [
+    {
+     "url": "https://github.com/tanzir71/dayline-android/releases/download/v1.0.0/dayline-1.0.0.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 2942667,
+     "title": "Dayline 1.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.tanziro.dayline",
+    "versionCode": 10000,
+    "signer_sha256": [
+     "8c5e8c390cd9527a73899f4396564b43723231007c4fb1013565178072654364"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "9c07b532dd1075a2d88b224fa70fad78cd1a20aff34f2909205cbb14c92a9c54"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/bluetooth-mouse-jiggler/#v1.0.0-1",
+   "url": "https://tanzir71.github.io/android-apk-lab/bluetooth-mouse-jiggler/",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/bluetooth-mouse-jiggler/",
+   "title": "Bluetooth Mouse Jiggler 1.0.0",
+   "content_text": "First public build, kept in the APK Lab repository.",
+   "date_published": "2026-06-19T20:29:02Z",
+   "tags": [
+    "devices",
+    "experimental"
+   ],
+   "attachments": [
+    {
+     "url": "https://tanzir71.github.io/android-apk-lab/bluetooth-mouse-jiggler/assets/bluetooth-mouse-jiggler.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 47480195,
+     "title": "Bluetooth Mouse Jiggler 1.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.antigravity.bg_mouse_jiggler",
+    "versionCode": 1,
+    "signer_sha256": [
+     "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "a5692bd2039de4a0296b7bf7a00915d37d2e9bf32abd3f40d2aa22fb9df9c056"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/sms-wake-lan/#v1.0.0-1",
+   "url": "https://tanzir71.github.io/android-apk-lab/sms-wake-lan/",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/sms-wake-lan/",
+   "title": "SMS Wake-on-LAN 1.0.0",
+   "content_text": "First public build, kept in the APK Lab repository.",
+   "date_published": "2026-06-19T20:29:02Z",
+   "tags": [
+    "home-lab",
+    "experimental"
+   ],
+   "attachments": [
+    {
+     "url": "https://tanzir71.github.io/android-apk-lab/sms-wake-lan/assets/sms-wake-lan.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 48728146,
+     "title": "SMS Wake-on-LAN 1.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.smstowol.wakesms.sms_wake_lan",
+    "versionCode": 1,
+    "signer_sha256": [
+     "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "6ae24e6f3564b9d0d85d02f71bb60437a89541e1c2ed0a2f90e9c3bf0454217f"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/bengal-ledger/#v1.0.0-1",
+   "url": "https://tanzir71.github.io/android-apk-lab/bengal-ledger/",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/bengal-ledger/",
+   "title": "Bengal Ledger 1.0.0",
+   "content_text": "First public build, kept in the APK Lab repository.",
+   "date_published": "2026-06-19T20:29:02Z",
+   "tags": [
+    "money",
+    "experimental"
+   ],
+   "attachments": [
+    {
+     "url": "https://tanzir71.github.io/android-apk-lab/bengal-ledger/assets/bengal-ledger.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 51844552,
+     "title": "Bengal Ledger 1.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "bengalledger.offline.sms",
+    "versionCode": 1,
+    "signer_sha256": [
+     "46f3a33898fe91ef1b86972bb961ce0cab671e6e1d9c93e2ae377a867e69e9ad"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "0fc40d0a1ce7b7a6692e14b36148d3e36d50fdde3f29f760181d4013d08001e5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/sms-geolocate/#v1.0.0-1",
+   "url": "https://tanzir71.github.io/android-apk-lab/sms-geolocate/",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/sms-geolocate/",
+   "title": "SMS Geolocate 1.0.0",
+   "content_text": "First public build, kept in the APK Lab repository.",
+   "date_published": "2026-06-19T20:29:02Z",
+   "tags": [
+    "safety",
+    "experimental"
+   ],
+   "attachments": [
+    {
+     "url": "https://tanzir71.github.io/android-apk-lab/sms-geolocate/assets/sms-geolocate.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 52022077,
+     "title": "SMS Geolocate 1.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.example.sms_geolocate",
+    "versionCode": 1,
+    "signer_sha256": [
+     "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "4b07b31c1637c439ae11e0ea9aad32aed20eaca2d187d826634657ec758f5b3c"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/memoryos/#v1.0.0-1",
+   "url": "https://tanzir71.github.io/android-apk-lab/memoryos/",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/memoryos/",
+   "title": "MemoryOS 1.0.0",
+   "content_text": "First public build, kept in the APK Lab repository.",
+   "date_published": "2026-06-19T20:29:02Z",
+   "tags": [
+    "memory",
+    "experimental"
+   ],
+   "attachments": [
+    {
+     "url": "https://tanzir71.github.io/android-apk-lab/memoryos/assets/memoryos.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 52533561,
+     "title": "MemoryOS 1.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.memoryos.memoryos",
+    "versionCode": 1,
+    "signer_sha256": [
+     "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "1c337736ca1daa72b291239910c6e1b94f1236e5af5e8f022ac4109615bbafdc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/promiseqr/#v1.0.0-1",
+   "url": "https://tanzir71.github.io/android-apk-lab/promiseqr/",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/promiseqr/",
+   "title": "PromiseQR 1.0.0",
+   "content_text": "First public build, kept in the APK Lab repository.",
+   "date_published": "2026-06-19T20:29:02Z",
+   "tags": [
+    "money",
+    "legacy"
+   ],
+   "attachments": [
+    {
+     "url": "https://tanzir71.github.io/android-apk-lab/promiseqr/assets/promiseqr.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 67147638,
+     "title": "PromiseQR 1.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.promiseqr.promise_qr",
+    "versionCode": 1,
+    "signer_sha256": [
+     "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "5f50a5977c51b38a10b6e3dad32af4ae90038bc7988c63edcb0f252b6d6887ff"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://tanzir71.github.io/android-apk-lab/pocket-crm/#v1.0.0-1",
+   "url": "https://tanzir71.github.io/android-apk-lab/pocket-crm/",
+   "external_url": "https://tanzir71.github.io/android-apk-lab/pocket-crm/",
+   "title": "PocketCRM 1.0.0",
+   "content_text": "First public build, kept in the APK Lab repository.",
+   "date_published": "2026-06-19T20:29:02Z",
+   "tags": [
+    "people",
+    "beta"
+   ],
+   "attachments": [
+    {
+     "url": "https://tanzir71.github.io/android-apk-lab/pocket-crm/assets/pocket-crm.apk",
+     "mime_type": "application/vnd.android.package-archive",
+     "size_in_bytes": 55811797,
+     "title": "PocketCRM 1.0.0 Universal"
+    }
+   ],
+   "_apk_lab": {
+    "package": "com.pocketcrm.pocket_crm",
+    "versionCode": 1,
+    "signer_sha256": [
+     "14c1d844447b8280a8e4bc773401ac01f36ffb67aa137c3a19c18dff5ca097cd"
+    ],
+    "artifacts": [
+     {
+      "abi": "universal",
+      "sha256": "3b1acbed3cb13e163840eddad03a15721ac871b7fb57acaa85c862f7093c15b3"
+     }
+    ]
+   }
+  }
+ ]
+}

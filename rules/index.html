@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android rules for apps from outside Play · APK Lab</title>
+<meta name="description" content="Developer verification, Play Protect fraud protection, restricted settings and other Android rules, and which apps they touch.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/rules/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="Android rules for apps from outside Play · APK Lab">
+<meta property="og:description" content="Developer verification, Play Protect fraud protection, restricted settings and other Android rules, and which apps they touch.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/rules/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/pages.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+</head>
+<body class="page-rules">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps">Apps</a>
+      <a href="../#install">Install help</a>
+      <a href="../verify/">Verify</a>
+      <a href="../rules/" aria-current="page">Android rules</a>
+      <a href="../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps">Apps</a>
+          <a href="../#install">Install help</a>
+          <a href="../verify/">Verify</a>
+          <a href="../rules/" aria-current="page">Android rules</a>
+          <a href="../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <p class="t-label">Android rules</p>
+    <h1 class="t-h1">What's changing for apps from outside Play</h1>
+    <p class="t-lead">Tracked against Google's own announcements. Last checked 5 December 2026. Each rule below is data: the site works out which apps it touches from their permissions and target SDK.</p>
+  </header>
+  <section aria-labelledby="h-timeline" class="rules-page__timeline">
+    <h2 class="t-h2" id="h-timeline">Developer verification timeline</h2>
+    <div class="block__body"><ol class="timeline">
+  <li><time datetime="2025-08-25">25 Aug 2025</time><p>Google announces developer verification for every app on certified Android phones.</p><span class="chip">Done</span></li>
+  <li><time datetime="2026-03-30">30 Mar 2026</time><p>Registration opens to all developers. $25 with ID, or a free account capped at 50 devices.</p><span class="chip">Done</span></li>
+  <li><time datetime="2026-09-30">30 Sep 2026</time><p>Checks start in Brazil, Indonesia, Singapore and Thailand, for installs from seven named app stores.</p><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Live</span></li>
+  <li><time datetime="2027-01-01">Jan 2027</time><p>Global rollout begins and widens to every install source, country by country, over several months.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Next</span></li>
+  <li><time datetime="2027-03-01">Mar 2027</time><p>Google&#39;s suggested deadline for developers to register their apps.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Next</span></li>
+</ol></div>
+  </section>
+  <section class="section" aria-labelledby="h-allrules">
+    <h2 class="t-h2" id="h-allrules" style="margin-bottom:24px">Every rule</h2>
+    <div class="rule-cards">
+      <article class="card rule-card" id="dev-verification">
+        <div class="spread"><h3 class="t-h3">Google developer verification</h3><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Install gate</span></div>
+        <dl>
+          <dt>What it is</dt><dd>Certified Android phones check that an app&#39;s package name and signing key are registered to a verified developer before they install it.</dd>
+          <dt>Who it affects</dt><dd>Every app on certified Android phones, unless its package name and signing key are registered with Google. Installs over USB (adb) are exempt.</dd>
+<dt>What to do</dt><dd>Turn on Developer options, then &#34;Allow apps from unverified developers&#34;. Confirm nobody is asking you to do this, restart, wait 24 hours once, then confirm with fingerprint, face or PIN. Android asks &#34;Install anyway&#34; for each unverified app.</dd>          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+<a class="chip" href="../bengal-ledger/">Bengal Ledger</a><a class="chip" href="../bluetooth-mouse-jiggler/">Bluetooth Mouse Jiggler</a><a class="chip" href="../dayline/">Dayline</a><a class="chip" href="../harkara/">Harkara</a><a class="chip" href="../memoryos/">MemoryOS</a><a class="chip" href="../pocket-server/">Pocket Server</a><a class="chip" href="../pocket-crm/">PocketCRM</a><a class="chip" href="../promiseqr/">PromiseQR</a><a class="chip" href="../rosid/">Rosid</a><a class="chip" href="../sms-geolocate/">SMS Geolocate</a><a class="chip" href="../sms-wake-lan/">SMS Wake-on-LAN</a>          </dd>
+          <dt>Sources</dt>
+          <dd class="sources"><a href="https://developer.android.com/developer-verification/guides/faq">developer.android.com/developer-verification/guides/faq</a><a href="https://developer.android.com/blog/posts/android-developer-verification-2027">developer.android.com/blog/posts/android-developer-verification-2027</a><a href="https://developer.android.com/developer-verification/guides/distributor-resources">developer.android.com/developer-verification/guides/distributor-resources</a><a href="https://support.google.com/android/answer/17588095?hl=en">support.google.com/android/answer/17588095?hl=en</a></dd>
+          <dt>Last checked</dt><dd>5 Dec 2026</dd>
+        </dl>
+      </article>
+      <article class="card rule-card" id="efp">
+        <div class="spread"><h3 class="t-h3">Play Protect enhanced fraud protection</h3><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Can block installs</span></div>
+        <dl>
+          <dt>What it is</dt><dd>Play Protect can refuse to install an app that asks for SMS, notification or accessibility access when the file comes from a browser, messaging app or file manager.</dd>
+          <dt>Who it affects</dt><dd>Apps that declare READ_SMS, RECEIVE_SMS, BIND_NOTIFICATION_LISTENER_SERVICE or BIND_ACCESSIBILITY_SERVICE.</dd>
+<dt>What to do</dt><dd>Install with Obtainium or the F-Droid repo, or over USB from a computer. Do not tell users to turn off Play Protect.</dd><dt>Not yet confirmed</dt><dd>Whether store-client installs (Obtainium, Droid-ify) avoid the block. Test on a phone before promising it.</dd>          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+<a class="chip" href="../bengal-ledger/">Bengal Ledger</a><a class="chip" href="../harkara/">Harkara</a><a class="chip" href="../memoryos/">MemoryOS</a><a class="chip" href="../pocket-crm/">PocketCRM</a><a class="chip" href="../sms-wake-lan/">SMS Wake-on-LAN</a>          </dd>
+          <dt>Sources</dt>
+          <dd class="sources"><a href="https://security.googleblog.com/2024/02/piloting-new-ways-to-protect-Android-users-from%20financial-fraud.html">security.googleblog.com/2024/02/piloting-new-ways-to-protect-Android-users-from%20financial-fraud.html</a><a href="https://blog.google/security/keeping-google-play-android-app-ecosystem-safe-2025/">blog.google/security/keeping-google-play-android-app-ecosystem-safe-2025/</a><a href="https://developers.google.com/android/play-protect/warning-dev-guidance">developers.google.com/android/play-protect/warning-dev-guidance</a></dd>
+          <dt>Last checked</dt><dd>5 Dec 2026</dd>
+        </dl>
+      </article>
+      <article class="card rule-card" id="restricted-settings">
+        <div class="spread"><h3 class="t-h3">Restricted settings</h3><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Extra step</span></div>
+        <dl>
+          <dt>What it is</dt><dd>Android keeps the most sensitive permissions locked for apps installed from outside a store until you allow restricted settings in App info.</dd>
+          <dt>Who it affects</dt><dd>Apps that declare READ_SMS, RECEIVE_SMS, BIND_NOTIFICATION_LISTENER_SERVICE or BIND_ACCESSIBILITY_SERVICE; possibly also SEND_SMS (unconfirmed).</dd>
+<dt>What to do</dt><dd>Open App info, tap ⋮ and choose Allow restricted settings, then grant the permission in the app.</dd>          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+<a class="chip" href="../bengal-ledger/">Bengal Ledger</a><a class="chip" href="../harkara/">Harkara</a><a class="chip" href="../memoryos/">MemoryOS</a><a class="chip" href="../pocket-crm/">PocketCRM</a><a class="chip chip--outline" href="../promiseqr/">PromiseQR (may)</a><a class="chip chip--outline" href="../sms-geolocate/">SMS Geolocate (may)</a><a class="chip" href="../sms-wake-lan/">SMS Wake-on-LAN</a>          </dd>
+          <dt>Sources</dt>
+          <dd class="sources"><a href="https://support.google.com/android/answer/12623953?hl=en">support.google.com/android/answer/12623953?hl=en</a><a href="https://androidauthority.com/android-15-restricted-settings-sideloading-3481098">androidauthority.com/android-15-restricted-settings-sideloading-3481098</a></dd>
+          <dt>Last checked</dt><dd>5 Dec 2026</dd>
+        </dl>
+      </article>
+      <article class="card rule-card" id="samsung-auto-blocker">
+        <div class="spread"><h3 class="t-h3">Samsung Auto Blocker</h3><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Can block installs</span></div>
+        <dl>
+          <dt>What it is</dt><dd>Auto Blocker is on by default on newer Galaxy phones and stops every route above. Switch it off while installing; Settings › Security and privacy › Auto Blocker.</dd>
+          <dt>Who it affects</dt><dd>Samsung phones, where it is on by default on newer models.</dd>
+<dt>What to do</dt><dd>Settings › Security and privacy › Auto Blocker, switch it off while installing.</dd>          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+<span class="t-small muted">Every app, on those phones.</span>
+          </dd>
+          <dt>Sources</dt>
+          <dd class="sources"><a href="https://www.samsung.com/pk/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/">www.samsung.com/pk/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/</a></dd>
+          <dt>Last checked</dt><dd>5 Dec 2026</dd>
+        </dl>
+      </article>
+      <article class="card rule-card" id="otp-sms-hold">
+        <div class="spread"><h3 class="t-h3">One-time-code SMS hold (Android 17)</h3><span class="chip">Changes behaviour</span></div>
+        <dl>
+          <dt>What it is</dt><dd>Texts in WebOTP or SMS Retriever format are held for 3 hours for every app. Apps targeting API 37 also lose ordinary texts that look like one-time codes for 3 hours.</dd>
+          <dt>Who it affects</dt><dd>Apps that declare READ_SMS or RECEIVE_SMS.</dd>
+          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+<a class="chip" href="../bengal-ledger/">Bengal Ledger</a><a class="chip" href="../harkara/">Harkara</a><a class="chip" href="../memoryos/">MemoryOS</a><a class="chip" href="../pocket-crm/">PocketCRM</a><a class="chip" href="../sms-wake-lan/">SMS Wake-on-LAN</a>          </dd>
+          <dt>Sources</dt>
+          <dd class="sources"><a href="https://developer.android.com/about/versions/17/behavior-changes-all?hl=en">developer.android.com/about/versions/17/behavior-changes-all?hl=en</a><a href="https://developer.android.com/about/versions/17/behavior-changes-17?hl=en">developer.android.com/about/versions/17/behavior-changes-17?hl=en</a></dd>
+          <dt>Last checked</dt><dd>5 Dec 2026</dd>
+        </dl>
+      </article>
+      <article class="card rule-card" id="local-network-permission">
+        <div class="spread"><h3 class="t-h3">Local network permission (target 37)</h3><span class="chip">Changes behaviour</span></div>
+        <dl>
+          <dt>What it is</dt><dd>Apps that talk to devices on the local network must request ACCESS_LOCAL_NETWORK.</dd>
+          <dt>Who it affects</dt><dd>Apps that target API 37 or later and declare INTERNET.</dd>
+          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+<a class="chip" href="../pocket-server/">Pocket Server</a>          </dd>
+          <dt>Sources</dt>
+          <dd class="sources"><a href="https://developer.android.com/about/versions/17/behavior-changes-17?hl=en">developer.android.com/about/versions/17/behavior-changes-17?hl=en</a></dd>
+          <dt>Last checked</dt><dd>5 Dec 2026</dd>
+        </dl>
+      </article>
+      <article class="card rule-card" id="exact-alarms">
+        <div class="spread"><h3 class="t-h3">Exact alarms off by default (Android 14+)</h3><span class="chip">Changes behaviour</span></div>
+        <dl>
+          <dt>What it is</dt><dd>New installs don&#39;t get exact alarms until the user allows them or the app is exempt from battery optimisation.</dd>
+          <dt>Who it affects</dt><dd>Apps that declare SCHEDULE_EXACT_ALARM.</dd>
+          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+<a class="chip" href="../pocket-crm/">PocketCRM</a><a class="chip" href="../sms-geolocate/">SMS Geolocate</a>          </dd>
+          <dt>Sources</dt>
+          <dd class="sources"><a href="https://developer.android.com/about/versions/14/changes/schedule-exact-alarms">developer.android.com/about/versions/14/changes/schedule-exact-alarms</a></dd>
+          <dt>Last checked</dt><dd>5 Dec 2026</dd>
+        </dl>
+      </article>
+      <article class="card rule-card" id="advanced-protection">
+        <div class="spread"><h3 class="t-h3">Android Advanced Protection</h3><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Can block installs</span></div>
+        <dl>
+          <dt>What it is</dt><dd>Blocks installs and updates from unknown sources. Android 17 (Dec 2026) allows a 3-hour pause.</dd>
+          <dt>Who it affects</dt><dd>Phones where the owner turned Advanced Protection on.</dd>
+          <dt>Which apps it touches</dt>
+          <dd class="row-wrap" style="margin-top:8px">
+<span class="t-small muted">Every app, on those phones.</span>
+          </dd>
+          <dt>Sources</dt>
+          <dd class="sources"><a href="https://support.google.com/android/answer/16339980?hl=en">support.google.com/android/answer/16339980?hl=en</a><a href="https://blog.google/security/new-android-security-features-dec-2026/">blog.google/security/new-android-security-features-dec-2026/</a></dd>
+          <dt>Last checked</dt><dd>5 Dec 2026</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+</body>
+</html>

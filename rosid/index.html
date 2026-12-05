@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosid: Scans Bangla and English paper offline, reads it and drafts an English copy.</title>
+<meta name="description" content="Scans any Bangla or English paper, reads it, lets you fix uncertain words, makes an English draft and packs papers into one file for an application. It has no internet permission, no analytics and no account, and every model and font is inside the APK.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/rosid/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="Rosid: Scans Bangla and English paper offline, reads it and drafts an English copy.">
+<meta property="og:description" content="Scans any Bangla or English paper, reads it, lets you fix uncertain words, makes an English draft and packs papers into one file for an application. It has no internet permission, no analytics and no account, and every model and font is inside the APK.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/rosid/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/app.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rosid","description":"Scans any Bangla or English paper, reads it, lets you fix uncertain words, makes an English draft and packs papers into one file for an application. It has no internet permission, no analytics and no account, and every model and font is inside the APK.","url":"https://tanzir71.github.io/android-apk-lab/rosid/","operatingSystem":"Android 8.0 or newer","applicationCategory":"BusinessApplication","softwareVersion":"2.0.0","downloadUrl":"https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk","fileSize":"104.6 MB","permissions":"CAMERA, USE_BIOMETRIC, USE_FINGERPRINT","processorRequirements":"arm64-v8a, armeabi-v7a","datePublished":"2026-11-27","author":{"@type":"Person","name":"Tanzir Rahman","url":"https://tanziro.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"identifier":"app.rosid.rosid"}</script>
+</head>
+<body class="page-app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps" aria-current="page">Apps</a>
+      <a href="../#install">Install help</a>
+      <a href="../verify/">Verify</a>
+      <a href="../rules/">Android rules</a>
+      <a href="../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps" aria-current="page">Apps</a>
+          <a href="../#install">Install help</a>
+          <a href="../verify/">Verify</a>
+          <a href="../rules/">Android rules</a>
+          <a href="../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../#apps">Apps</a><span aria-hidden="true">/</span>
+    <a href="../?job=documents#job-documents">Documents</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Rosid</span>
+  </nav>
+  <div class="app-layout">
+    <div class="app-main">
+      <header class="app-top app-head">
+        <span class="tile tile--l" aria-hidden="true"><img src="../static/icons/rosid.webp" alt="" width="64" height="64" loading="lazy"></span>
+        <div>
+          <h1 class="t-h1">Rosid</h1>
+          <p class="t-lead">Scans any Bangla or English paper, reads it, lets you fix uncertain words, makes an English draft and packs papers into one file for an application. It has no internet permission, no analytics and no account, and every model and font is inside the APK.</p>
+          <div class="row-wrap">
+<span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>No internet</span><span class="chip">Camera</span><span class="chip">Documents</span>            <span class="chip">Beta</span>
+          </div>
+          <p class="t-mono-s">app.rosid.rosid · version 2.0.0 (build 22000) · Android 8.0 or newer</p>
+<p class="banner banner--warn">The arm64 download is large because the reading and translation models are inside the APK.</p>        </div>
+      </header>
+
+      <div class="app-content">
+        <nav class="tabs" aria-label="On this page" data-tabs>
+          <a href="#overview" class="is-active">Overview</a>
+          <a href="#permissions">Permissions</a>
+          <a href="#verify">Verify</a>
+          <a href="#versions">Versions</a>
+          <a href="#rules">Android rules</a>
+          <a href="#compatibility">Compatibility</a>
+        </nav>
+
+        <section class="block" id="overview" aria-labelledby="h-overview">
+          <div class="overview">
+            <div>
+              <h2 class="t-h2" id="h-overview">What it does</h2>
+              <ul class="features block__body">
+                <li><h3 class="t-h3">Scans any paper</h3><p>Live edge detection, auto-capture when steady, corner adjustment and both sides of a National ID on one page.</p></li>
+                <li><h3 class="t-h3">Reads Bangla and English</h3><p>On-device text reading with key details pulled out, and word-by-word checking against the photo.</p></li>
+                <li><h3 class="t-h3">Offline English draft</h3><p>Translates Bangla to an English draft on the phone, with no network.</p></li>
+                <li><h3 class="t-h3">Packs an application</h3><p>Bundles several papers into one file you can submit.</p></li>
+              </ul>
+            </div>
+            <div class="shots">
+              <figure>
+                <div class="phone"><img src="../static/screens/rosid/01-home-412.webp" srcset="../static/screens/rosid/01-home-412.webp 412w, ../static/screens/rosid/01-home-360.webp 360w" sizes="232px" width="412" height="915" decoding="async" alt="Rosid screenshot: Home"></div>
+<figcaption>Home</figcaption>              </figure>
+<div class="shots--more">              <figure>
+                <div class="phone"><img src="../static/screens/rosid/02-scan-camera-412.webp" srcset="../static/screens/rosid/02-scan-camera-412.webp 412w, ../static/screens/rosid/02-scan-camera-360.webp 360w" sizes="110px" width="412" height="915" loading="lazy" decoding="async" alt="Rosid screenshot: Scanning a page"></div>
+<figcaption>Scanning a page</figcaption>              </figure>
+              <figure>
+                <div class="phone"><img src="../static/screens/rosid/03-read-text-412.webp" srcset="../static/screens/rosid/03-read-text-412.webp 412w, ../static/screens/rosid/03-read-text-360.webp 360w" sizes="110px" width="412" height="915" loading="lazy" decoding="async" alt="Rosid screenshot: Checking the text"></div>
+<figcaption>Checking the text</figcaption>              </figure>
+</div>            </div>
+          </div>
+        </section>
+
+        <section class="block" id="permissions" aria-labelledby="h-perms">
+          <h2 class="t-h2" id="h-perms">Permissions</h2>
+          <p class="t-small">Read from the 2.0.0 manifest by the release workflow. Nothing on this list is typed by hand.</p>
+          <div class="table block__body">
+            <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Camera</h4>
+<p class="perm__why">Takes the photo of the paper you scan. Photos stay on the phone.</p>    <p class="perm__const">CAMERA</p>
+  </div>
+</li>            </ul>
+            <details>
+              <summary>Also granted at install (3)</summary>
+              <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Fingerprint (older Android)</h4>
+    <p class="perm__const">USE_FINGERPRINT</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Fingerprint or face unlock</h4>
+    <p class="perm__const">USE_BIOMETRIC</p>
+  </div>
+</li>                <li class="perm">
+                  <div>
+                    <h4 class="perm__name">App-private signal</h4>
+                    <p class="perm__why">Added by Android's build tools so the app can only message itself.</p>
+                    <p class="perm__const">…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</p>
+                  </div>
+                  <div class="perm__chips"><span class="chip">Automatic</span></div>
+                </li>
+              </ul>
+            </details>
+            <div class="not-req">
+              <p class="t-label">Not requested</p>
+              <div class="row-wrap"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Internet</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>SMS</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Contacts</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Location</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Microphone</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Phone and call log</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Calendar</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Notification access</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="verify" aria-labelledby="h-verify">
+          <h2 class="t-h2" id="h-verify">Verify</h2>
+          <p class="t-small">Check the certificate first: it is the same on every version. File hashes change with every build and every CPU split.</p>
+          <div class="block__body verify-app">
+            <div class="stack-12">
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">arm64 · 104.6 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-arm64-v8a">Copy</button></div>
+  <div class="copyfield__value" id="sha-arm64-v8a">4af5a9f041ebdf521013777030adffdcc9c5ea38ba65ed4c8d79daa9e77bd3b4</div>
+</div>
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">armv7 · 92.8 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-armeabi-v7a">Copy</button></div>
+  <div class="copyfield__value" id="sha-armeabi-v7a">4371d02f47eb1d5c9ecabd9dac0c4b0a01d0e85bffd9e98f105b351528c76735</div>
+</div>
+              <p class="t-small muted"><a href="../verify/">Check a downloaded file in your browser →</a></p>
+            </div>
+            <div class="stack-12">
+              <div class="card">
+                <p class="t-label">AppVerifier</p>
+                <pre class="mono-block" style="margin-top:10px" id="av-rosid">app.rosid.rosid
+1B:83:A5:29:55:86:4B:A1:C9:8D:1B:52:36:C2:96:72:57:B3:63:41:3F:40:74:BA:C7:35:68:95:FB:9D:FE:47</pre>
+                <button class="btn btn--quiet" type="button" data-copy="#av-rosid" style="margin-top:10px">Copy for AppVerifier →</button>
+              </div>
+              <div class="code-card">
+                <pre>$ apksigner verify --print-certs \
+    rosid-arm64-v8a.apk</pre>
+                <p class="t-small">Look for “Signer #1 certificate SHA-256 digest” and compare it with 1B:83 … FE:47.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="versions" aria-labelledby="h-versions">
+          <h2 class="t-h2" id="h-versions">Versions</h2>
+          <p class="t-small">Every build lists its sizes, signer and where it was built. Follow releases with feed.json or Obtainium.</p>
+          <div class="dtable block__body">
+            <table class="stack-table">
+              <thead><tr><th scope="col">Version</th><th scope="col">Changes</th><th scope="col">arm64</th><th scope="col">Universal</th><th scope="col">Signer</th><th scope="col">Provenance</th></tr></thead>
+              <tbody>
+                <tr id="v2.0.0-22000">
+                  <td data-th="Version" class="t-mono"><a href="https://github.com/tanzir71/rosid/releases/tag/v2.0.0">2.0.0</a> (22000)</td>
+                  <td data-th="Changes">Scan any Bangla or English paper: live edge detection, auto-capture when steady,…</td>
+                  <td data-th="arm64" class="t-mono">105 MB</td>
+                  <td data-th="Universal" class="t-mono">–</td>
+                  <td data-th="Signer" class="t-mono-s">1B:83 … FE:47</td>
+                  <td data-th="Provenance"><span class="chip">Not attested</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="links-row">
+<a href="https://github.com/tanzir71/rosid/releases/tag/v2.0.0">Release notes on GitHub</a>            <a href="../feed.json">feed.json</a>
+            <a href="obtainium://add/https://github.com/tanzir71/rosid">Add to Obtainium</a>
+            <a href="llms.md">llms.md</a>
+          </p>
+        </section>
+
+        <section class="block" id="rules" aria-labelledby="h-rules">
+          <h2 class="t-h2" id="h-rules">Android rules for this app</h2>
+          <p class="t-small">What Google's and Android's current checks mean for Rosid specifically. Last checked 5 Dec 2026.</p>
+          <ul class="table table__list block__body">
+            <li class="rule-row"><b>Google developer verification</b><p>From 2027, installing needs Android&#39;s advanced flow until this package and key are registered with Google.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></li>
+          </ul>
+        </section>
+
+        <section class="block" id="compatibility" aria-labelledby="h-compat">
+          <h2 class="t-h2" id="h-compat">Compatibility</h2>
+          <div class="block__body"><dl class="facts">
+  <div><dt class="t-label">Runs on</dt><dd>Android 8.0 (API 26) or newer</dd></div>
+  <div><dt class="t-label">Built for</dt><dd>Android 16 (API 36)</dd></div>
+  <div><dt class="t-label">CPU</dt><dd>arm64-v8a, armeabi-v7a</dd></div>
+  <div><dt class="t-label">Network</dt><dd>None requested</dd></div>
+  <div><dt class="t-label">Signature</dt><dd>APK Signature Scheme v2</dd></div>
+  <div><dt class="t-label">Source code</dt><dd><a href="https://github.com/tanzir71/rosid">tanzir71/rosid</a></dd></div>
+</dl></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="Install and signer">
+      <section class="card install-card" aria-labelledby="h-install" data-abi-card>
+        <p class="t-label" id="h-install">Install</p>
+        <fieldset class="seg" data-abi-seg>
+          <legend class="sr-only">CPU type</legend>
+          <input type="radio" name="abi" id="abi-arm64-v8a" value="arm64-v8a" data-url="https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk" data-size="105 MB" checked>
+          <label for="abi-arm64-v8a"><span>arm64</span><small>105 MB</small></label>
+          <input type="radio" name="abi" id="abi-armeabi-v7a" value="armeabi-v7a" data-url="https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-armeabi-v7a.apk" data-size="93 MB">
+          <label for="abi-armeabi-v7a"><span>armv7</span><small>93 MB</small></label>
+        </fieldset>
+        <p class="helper" data-abi-helper>arm64 fits almost every phone sold since 2017. Pick armv7 for older or low-cost phones.</p>
+
+        <a class="btn btn--primary btn--block" href="https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk" data-abi-link style="margin-top:16px">Download APK · <span data-abi-size>105 MB</span></a>
+
+        <ul class="routes-list">
+          <li>
+            <a href="obtainium://add/https://github.com/tanzir71/rosid"><span><b>Add to Obtainium</b><small>Installs and keeps it updated</small></span><span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="../usb/"><span><b>Install over USB</b><small>When your phone blocks the install</small></span><span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+
+
+        <a class="btn btn--quiet" href="install/" style="margin-top:14px">Step-by-step install guide →</a>
+      </section>
+
+      <section class="card" aria-labelledby="signed-by">
+  <p class="t-label" id="signed-by">Signed by</p>
+  <p class="signer-subject">CN=Rosid · O=Rosid · Dhaka, BD</p>
+  <p class="t-small muted" style="margin-top:8px">Release key, valid until 2054. Every future version must carry this certificate.</p>
+  <div style="margin-top:14px"><div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Certificate SHA-256</span><button class="copyfield__btn" type="button" data-copy="#fp-rosid">Copy</button></div>
+  <div class="copyfield__value" id="fp-rosid">1B:83:A5:29:55:86:4B:A1:C9:8D:1B:52:36:C2:96:72:57:B3:63:41:3F:40:74:BA:C7:35:68:95:FB:9D:FE:47</div>
+</div></div>
+</section>
+
+      <section class="card qr-card" aria-labelledby="h-qr">
+        <div class="qr">
+          <svg role="img" aria-label="QR code for this page" viewBox="0 0 33 33" class="segno"><path fill="#fcfcfa" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#111214" d="M0 0.5h7m4 0h3m2 0h2m1 0h2m1 0h2m2 0h7m-33 1h1m5 0h1m3 0h6m1 0h1m4 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m3 0h3m3 0h1m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h1m5 0h1m1 0h2m-25 1h1m1 0h5m3 0h1m2 0h3m1 0h1m6 0h1m1 0h5m-30 1h2m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h2m2 0h1m1 0h2m5 0h2m1 0h1m5 0h3m1 0h1m1 0h2m-32 1h1m13 0h2m4 0h6m2 0h4m-32 1h5m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m3 0h2m1 0h1m1 0h3m2 0h1m-26 1h1m1 0h8m3 0h2m1 0h1m2 0h2m1 0h4m-32 1h1m1 0h1m2 0h3m2 0h3m3 0h3m2 0h1m2 0h2m1 0h1m1 0h2m-31 1h2m1 0h1m2 0h1m3 0h3m2 0h1m1 0h6m1 0h4m1 0h1m-28 1h1m1 0h4m5 0h1m2 0h4m2 0h1m1 0h1m1 0h2m3 0h1m-32 1h1m6 0h4m1 0h2m1 0h5m1 0h2m1 0h3m1 0h2m1 0h1m-33 1h4m1 0h5m3 0h1m1 0h3m2 0h2m2 0h5m1 0h2m-32 1h1m1 0h3m2 0h1m2 0h2m2 0h1m1 0h3m2 0h3m3 0h6m-30 1h2m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m2 0h4m1 0h3m1 0h2m-33 1h3m1 0h2m1 0h2m1 0h2m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m5 0h2m1 0h4m1 0h4m3 0h1m2 0h2m1 0h1m1 0h3m-32 1h1m2 0h2m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h4m2 0h1m1 0h3m-32 1h1m1 0h2m2 0h1m5 0h1m1 0h2m1 0h1m6 0h5m-21 1h1m2 0h4m3 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h7m1 0h1m1 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m3 0h1m5 0h6m-30 1h1m1 0h3m1 0h1m1 0h5m2 0h3m5 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m5 0h1m3 0h1m2 0h3m6 0h3m-31 1h7m1 0h3m2 0h1m3 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1"/></svg>
+          <div>
+            <h2 class="t-h3" id="h-qr">On a computer?</h2>
+            <p class="t-small muted" style="margin-top:6px">Scan to open this page on your phone, or use the <a href="../usb/">USB route</a> from here.</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+<script src="../static/js/device.js" defer></script>
+<script src="../static/js/abi.js" defer></script>
+</body>
+</html>

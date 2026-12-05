@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harkara: Off-grid messages, errands, IOUs and maps for Dhaka, carried phone to phone.</title>
+<meta name="description" content="An off-grid neighbourhood app for Dhaka: messages, errands, IOUs and maps that travel phone to phone, over internet relays when there is a connection and over Bluetooth, campus Wi-Fi, SMS or a QR code when there isn&#39;t. No server, no sign-up and no ads.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/harkara/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="Harkara: Off-grid messages, errands, IOUs and maps for Dhaka, carried phone to phone.">
+<meta property="og:description" content="An off-grid neighbourhood app for Dhaka: messages, errands, IOUs and maps that travel phone to phone, over internet relays when there is a connection and over Bluetooth, campus Wi-Fi, SMS or a QR code when there isn&#39;t. No server, no sign-up and no ads.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/harkara/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/app.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Harkara","description":"An off-grid neighbourhood app for Dhaka: messages, errands, IOUs and maps that travel phone to phone, over internet relays when there is a connection and over Bluetooth, campus Wi-Fi, SMS or a QR code when there isn't. No server, no sign-up and no ads.","url":"https://tanzir71.github.io/android-apk-lab/harkara/","operatingSystem":"Android 8.0 or newer","applicationCategory":"SocialNetworkingApplication","softwareVersion":"0.11.0","downloadUrl":"https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-arm64-v8a.apk","fileSize":"23.2 MB","permissions":"ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_ADVERTISE, BLUETOOTH_CONNECT, BLUETOOTH_SCAN, CAMERA, CHANGE_WIFI_MULTICAST_STATE, CHANGE_WIFI_STATE, FOREGROUND_SERVICE, FOREGROUND_SERVICE_CONNECTED_DEVICE, FOREGROUND_SERVICE_DATA_SYNC, FOREGROUND_SERVICE_LOCATION, INTERNET, NEARBY_WIFI_DEVICES, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, RECEIVE_SMS, RECORD_AUDIO, SEND_SMS, WAKE_LOCK","processorRequirements":"arm64-v8a, armeabi-v7a, x86_64, x86","datePublished":"2026-11-25","author":{"@type":"Person","name":"Tanzir Rahman","url":"https://tanziro.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"identifier":"io.github.tanzir71.harkara"}</script>
+</head>
+<body class="page-app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps" aria-current="page">Apps</a>
+      <a href="../#install">Install help</a>
+      <a href="../verify/">Verify</a>
+      <a href="../rules/">Android rules</a>
+      <a href="../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps" aria-current="page">Apps</a>
+          <a href="../#install">Install help</a>
+          <a href="../verify/">Verify</a>
+          <a href="../rules/">Android rules</a>
+          <a href="../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../#apps">Apps</a><span aria-hidden="true">/</span>
+    <a href="../?job=community#job-community">Community</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Harkara</span>
+  </nav>
+  <div class="app-layout">
+    <div class="app-main">
+      <header class="app-top app-head">
+        <span class="tile tile--l" aria-hidden="true">HA</span>
+        <div>
+          <h1 class="t-h1">Harkara</h1>
+          <p class="t-lead">An off-grid neighbourhood app for Dhaka: messages, errands, IOUs and maps that travel phone to phone, over internet relays when there is a connection and over Bluetooth, campus Wi-Fi, SMS or a QR code when there isn&#39;t. No server, no sign-up and no ads.</p>
+          <div class="row-wrap">
+<span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Reads incoming SMS</span><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Sends SMS</span><span class="chip">Community</span>            <span class="chip">Beta</span>
+          </div>
+          <p class="t-mono-s">io.github.tanzir71.harkara · version 0.11.0 (build 1100) · Android 8.0 or newer</p>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <nav class="tabs" aria-label="On this page" data-tabs>
+          <a href="#overview" class="is-active">Overview</a>
+          <a href="#permissions">Permissions</a>
+          <a href="#verify">Verify</a>
+          <a href="#versions">Versions</a>
+          <a href="#rules">Android rules</a>
+          <a href="#compatibility">Compatibility</a>
+        </nav>
+
+        <section class="block" id="overview" aria-labelledby="h-overview">
+          <div class="overview">
+            <div>
+              <h2 class="t-h2" id="h-overview">What it does</h2>
+              <ul class="features block__body">
+                <li><h3 class="t-h3">Nearby feed</h3><p>An anonymous local feed for traffic, food, crowds and alerts that expires, shown as a list or on a map.</p></li>
+                <li><h3 class="t-h3">Chats that find a way</h3><p>Direct messages, groups and area channels carried over relays, a nearby phone with data, Bluetooth mesh, SMS or QR.</p></li>
+                <li><h3 class="t-h3">Tasks and Khata</h3><p>Local errands with signed steps, and IOUs both people sign and settle with a bKash or Nagad transaction ID.</p></li>
+              </ul>
+            </div>
+            <div class="shots">
+              <figure>
+                <div class="phone"><img src="../static/screens/harkara/01-1-360.webp" srcset="../static/screens/harkara/01-1-360.webp 360w" sizes="232px" width="360" height="800" decoding="async" alt="Harkara screenshot: Nearby"></div>
+<figcaption>Nearby</figcaption>              </figure>
+<div class="shots--more">              <figure>
+                <div class="phone"><img src="../static/screens/harkara/02-2-360.webp" srcset="../static/screens/harkara/02-2-360.webp 360w" sizes="110px" width="360" height="800" loading="lazy" decoding="async" alt="Harkara screenshot: Chats"></div>
+<figcaption>Chats</figcaption>              </figure>
+              <figure>
+                <div class="phone"><img src="../static/screens/harkara/03-3-360.webp" srcset="../static/screens/harkara/03-3-360.webp 360w" sizes="110px" width="360" height="800" loading="lazy" decoding="async" alt="Harkara screenshot: Tasks"></div>
+<figcaption>Tasks</figcaption>              </figure>
+</div>            </div>
+          </div>
+        </section>
+
+        <section class="block" id="permissions" aria-labelledby="h-perms">
+          <h2 class="t-h2" id="h-perms">Permissions</h2>
+          <p class="t-small">Read from the 0.11.0 manifest by the release workflow. Nothing on this list is typed by hand.</p>
+          <div class="table block__body">
+            <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">See incoming SMS</h4>
+<p class="perm__why">Asked for only if you turn on the volunteer SMS gateway, which relays Harkara texts for neighbours.</p>    <p class="perm__const">RECEIVE_SMS</p>
+  </div>
+<div class="perm__chips"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Restricted on Android 15+</span><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Play Protect checks this</span></div></li><li class="perm">
+  <div>
+    <h4 class="perm__name">Send SMS</h4>
+<p class="perm__why">Asked for only if you turn on Send SMS directly or the volunteer SMS gateway. Each text may cost money on your plan.</p>    <p class="perm__const">SEND_SMS</p>
+  </div>
+<div class="perm__chips"><span class="chip">May be restricted</span><span class="chip">May cost money on your plan</span></div></li><li class="perm">
+  <div>
+    <h4 class="perm__name">Approximate location</h4>
+<p class="perm__why">Picks your area channel when map features are on.</p>    <p class="perm__const">ACCESS_COARSE_LOCATION</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Be visible to Bluetooth devices</h4>
+<p class="perm__why">Lets nearby Harkara phones find yours for the mesh.</p>    <p class="perm__const">BLUETOOTH_ADVERTISE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Camera</h4>
+<p class="perm__why">Scans Harkara QR codes. No camera frames are saved.</p>    <p class="perm__const">CAMERA</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Connect to Bluetooth devices</h4>
+<p class="perm__why">Passes messages to nearby Harkara phones over Bluetooth.</p>    <p class="perm__const">BLUETOOTH_CONNECT</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Find Bluetooth devices</h4>
+<p class="perm__why">Finds nearby Harkara phones for the Bluetooth mesh. Declared as never used for location.</p>    <p class="perm__const">BLUETOOTH_SCAN</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Find nearby Wi-Fi devices</h4>
+<p class="perm__why">Finds Harkara phones on the same Wi-Fi. Declared as never used for location.</p>    <p class="perm__const">NEARBY_WIFI_DEVICES</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Microphone</h4>
+<p class="perm__why">Records the voice notes you send in chats.</p>    <p class="perm__const">RECORD_AUDIO</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Precise location</h4>
+<p class="perm__why">Places pins and area channels on the map when you turn map features on. On Android 11 and older, Bluetooth scanning needs it too.</p>    <p class="perm__const">ACCESS_FINE_LOCATION</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Show notifications</h4>
+<p class="perm__why">Tells you about new messages and that the mesh is running.</p>    <p class="perm__const">POST_NOTIFICATIONS</p>
+  </div>
+</li>            </ul>
+            <details>
+              <summary>Also granted at install (14)</summary>
+              <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Bluetooth (older Android)</h4>
+    <p class="perm__const">BLUETOOTH</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Bluetooth settings (older Android)</h4>
+    <p class="perm__const">BLUETOOTH_ADMIN</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Change Wi-Fi state</h4>
+    <p class="perm__const">CHANGE_WIFI_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Find devices on the same Wi-Fi</h4>
+    <p class="perm__const">CHANGE_WIFI_MULTICAST_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Internet</h4>
+    <p class="perm__const">INTERNET</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep a device connection running</h4>
+    <p class="perm__const">FOREGROUND_SERVICE_CONNECTED_DEVICE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep a sync running</h4>
+    <p class="perm__const">FOREGROUND_SERVICE_DATA_SYNC</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep location running</h4>
+    <p class="perm__const">FOREGROUND_SERVICE_LOCATION</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep the phone awake</h4>
+    <p class="perm__const">WAKE_LOCK</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Run while in use</h4>
+    <p class="perm__const">FOREGROUND_SERVICE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See Wi-Fi status</h4>
+    <p class="perm__const">ACCESS_WIFI_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See network status</h4>
+    <p class="perm__const">ACCESS_NETWORK_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Start after restart</h4>
+    <p class="perm__const">RECEIVE_BOOT_COMPLETED</p>
+  </div>
+</li>                <li class="perm">
+                  <div>
+                    <h4 class="perm__name">App-private signal</h4>
+                    <p class="perm__why">Added by Android's build tools so the app can only message itself.</p>
+                    <p class="perm__const">…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</p>
+                  </div>
+                  <div class="perm__chips"><span class="chip">Automatic</span></div>
+                </li>
+              </ul>
+            </details>
+            <div class="not-req">
+              <p class="t-label">Not requested</p>
+              <div class="row-wrap"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Contacts</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Phone and call log</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Calendar</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Notification access</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="verify" aria-labelledby="h-verify">
+          <h2 class="t-h2" id="h-verify">Verify</h2>
+          <p class="t-small">Check the certificate first: it is the same on every version. File hashes change with every build and every CPU split.</p>
+          <div class="block__body verify-app">
+            <div class="stack-12">
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">arm64 · 23.2 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-arm64-v8a">Copy</button></div>
+  <div class="copyfield__value" id="sha-arm64-v8a">79fa8dc9687b161578fbe1e57e834a6fd2d72df4bd4ca5820b80ac62f3d9d09d</div>
+</div>
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">armv7 · 22.1 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-armeabi-v7a">Copy</button></div>
+  <div class="copyfield__value" id="sha-armeabi-v7a">fe3414324201e93c5add7613139db29a6dfb3d9e58db47095252705c264f11b8</div>
+</div>
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Universal · 46.9 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-universal">Copy</button></div>
+  <div class="copyfield__value" id="sha-universal">551dc9bc0553a952694a19404e5550f429aa1e477aeaa90f801c03ec96e69fdd</div>
+</div>
+              <p class="t-small muted"><a href="../verify/">Check a downloaded file in your browser →</a></p>
+            </div>
+            <div class="stack-12">
+              <div class="card">
+                <p class="t-label">AppVerifier</p>
+                <pre class="mono-block" style="margin-top:10px" id="av-harkara">io.github.tanzir71.harkara
+B1:F7:C2:E3:97:1E:6C:07:67:DE:07:78:49:38:91:1A:66:A1:5F:41:85:CD:6B:DF:EF:96:D2:BB:BC:3B:D1:B7</pre>
+                <button class="btn btn--quiet" type="button" data-copy="#av-harkara" style="margin-top:10px">Copy for AppVerifier →</button>
+              </div>
+              <div class="code-card">
+                <pre>$ apksigner verify --print-certs \
+    harkara-0.11.0-arm64-v8a.apk</pre>
+                <p class="t-small">Look for “Signer #1 certificate SHA-256 digest” and compare it with B1:F7 … D1:B7.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="versions" aria-labelledby="h-versions">
+          <h2 class="t-h2" id="h-versions">Versions</h2>
+          <p class="t-small">Every build lists its sizes, signer and where it was built. Follow releases with feed.json or Obtainium.</p>
+          <div class="dtable block__body">
+            <table class="stack-table">
+              <thead><tr><th scope="col">Version</th><th scope="col">Changes</th><th scope="col">arm64</th><th scope="col">Universal</th><th scope="col">Signer</th><th scope="col">Provenance</th></tr></thead>
+              <tbody>
+                <tr id="v0.11.0-1100">
+                  <td data-th="Version" class="t-mono"><a href="https://github.com/tanzir71/harkara/releases/tag/v0.11.0">0.11.0</a> (1100)</td>
+                  <td data-th="Changes">Final handover hardening and distribution milestone. In-app QR camera scanning now…</td>
+                  <td data-th="arm64" class="t-mono">23 MB</td>
+                  <td data-th="Universal" class="t-mono">46.9 MB</td>
+                  <td data-th="Signer" class="t-mono-s">B1:F7 … D1:B7</td>
+                  <td data-th="Provenance"><span class="chip">Not attested</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="links-row">
+<a href="https://github.com/tanzir71/harkara/releases/tag/v0.11.0">Release notes on GitHub</a>            <a href="../feed.json">feed.json</a>
+            <a href="obtainium://add/https://github.com/tanzir71/harkara">Add to Obtainium</a>
+            <a href="llms.md">llms.md</a>
+          </p>
+        </section>
+
+        <section class="block" id="rules" aria-labelledby="h-rules">
+          <h2 class="t-h2" id="h-rules">Android rules for this app</h2>
+          <p class="t-small">What Google's and Android's current checks mean for Harkara specifically. Last checked 5 Dec 2026.</p>
+          <ul class="table table__list block__body">
+            <li class="rule-row"><b>Google developer verification</b><p>From 2027, installing needs Android&#39;s advanced flow until this package and key are registered with Google.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></li>
+            <li class="rule-row"><b>Play Protect fraud protection</b><p>The app declares RECEIVE_SMS, so installs from a browser or file manager can be blocked. Obtainium, the F-Droid repo and USB avoid that path.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Applies</span></li>
+            <li class="rule-row"><b>Restricted settings</b><p>Open App info, tap ⋮ and choose Allow restricted settings before you grant SMS access.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Android 15+</span></li>
+            <li class="rule-row"><b>One-time-code hold</b><p>Android 17 holds texts that look like one-time codes for up to 3 hours. Messages the app reads that contain a code may appear late.</p><span class="chip">Android 17</span></li>
+          </ul>
+        </section>
+
+        <section class="block" id="compatibility" aria-labelledby="h-compat">
+          <h2 class="t-h2" id="h-compat">Compatibility</h2>
+          <div class="block__body"><dl class="facts">
+  <div><dt class="t-label">Runs on</dt><dd>Android 8.0 (API 26) or newer</dd></div>
+  <div><dt class="t-label">Built for</dt><dd>Android 15 (API 35)</dd></div>
+  <div><dt class="t-label">CPU</dt><dd>arm64-v8a, armeabi-v7a, x86_64, x86</dd></div>
+  <div><dt class="t-label">Network</dt><dd>Internet</dd></div>
+  <div><dt class="t-label">Signature</dt><dd>APK Signature Scheme v2</dd></div>
+  <div><dt class="t-label">Source code</dt><dd><a href="https://github.com/tanzir71/harkara">tanzir71/harkara</a> (AGPL-3.0-or-later)</dd></div>
+</dl></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="Install and signer">
+      <section class="card install-card" aria-labelledby="h-install" data-abi-card>
+        <p class="t-label" id="h-install">Install</p>
+        <fieldset class="seg" data-abi-seg>
+          <legend class="sr-only">CPU type</legend>
+          <input type="radio" name="abi" id="abi-arm64-v8a" value="arm64-v8a" data-url="https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-arm64-v8a.apk" data-size="23 MB" checked>
+          <label for="abi-arm64-v8a"><span>arm64</span><small>23 MB</small></label>
+          <input type="radio" name="abi" id="abi-armeabi-v7a" value="armeabi-v7a" data-url="https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-armeabi-v7a.apk" data-size="22 MB">
+          <label for="abi-armeabi-v7a"><span>armv7</span><small>22 MB</small></label>
+          <input type="radio" name="abi" id="abi-universal" value="universal" data-url="https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-universal.apk" data-size="47 MB">
+          <label for="abi-universal"><span>Universal</span><small>47 MB</small></label>
+        </fieldset>
+        <p class="helper" data-abi-helper>arm64 fits almost every phone sold since 2017. Pick armv7 for older or low-cost phones.</p>
+
+        <a class="btn btn--primary btn--block" href="obtainium://add/https://github.com/tanzir71/harkara" style="margin-top:16px">Install with Obtainium</a>
+        <p class="helper">Needs Obtainium on the phone. <a href="https://github.com/ImranR98/Obtainium/releases/latest">Get Obtainium</a></p>
+
+        <ul class="routes-list">
+          <li>
+            <a href="https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-arm64-v8a.apk" data-abi-link><span><b>Download the APK · <span data-abi-size>23 MB</span></b><small>From the browser. Can be blocked for SMS apps</small></span><span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="../usb/"><span><b>Install over USB</b><small>When your phone blocks the install</small></span><span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+
+
+        <div class="headsup">
+          <b>Why Obtainium comes first</b>
+          <p>Play Protect can block browser installs of apps that read SMS. After installing, Android 15 and later also ask you to allow restricted settings.</p>
+          <a class="btn btn--quiet" href="install/">Walk me through it →</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="signed-by">
+  <p class="t-label" id="signed-by">Signed by</p>
+  <p class="signer-subject">CN=Harkara · O=tanzir71 · Dhaka, BD</p>
+  <p class="t-small muted" style="margin-top:8px">Release key, valid until 2126. Every future version must carry this certificate.</p>
+  <div style="margin-top:14px"><div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Certificate SHA-256</span><button class="copyfield__btn" type="button" data-copy="#fp-harkara">Copy</button></div>
+  <div class="copyfield__value" id="fp-harkara">B1:F7:C2:E3:97:1E:6C:07:67:DE:07:78:49:38:91:1A:66:A1:5F:41:85:CD:6B:DF:EF:96:D2:BB:BC:3B:D1:B7</div>
+</div></div>
+</section>
+
+      <section class="card qr-card" aria-labelledby="h-qr">
+        <div class="qr">
+          <svg role="img" aria-label="QR code for this page" viewBox="0 0 33 33" class="segno"><path fill="#fcfcfa" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#111214" d="M0 0.5h7m1 0h1m4 0h1m2 0h2m1 0h5m2 0h7m-33 1h1m5 0h1m1 0h3m2 0h1m4 0h1m1 0h1m2 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m2 0h2m3 0h2m1 0h2m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m4 0h1m2 0h2m1 0h1m2 0h1m-24 1h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m1 0h4m1 0h3m2 0h1m2 0h1m1 0h2m-32 1h4m2 0h2m1 0h2m2 0h1m1 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-30 1h1m2 0h1m4 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h3m1 0h2m-32 1h1m1 0h3m6 0h3m1 0h1m1 0h3m1 0h2m3 0h1m1 0h1m-30 1h1m2 0h1m2 0h3m6 0h1m2 0h1m3 0h4m1 0h3m2 0h1m-33 1h1m2 0h1m1 0h1m2 0h3m5 0h3m1 0h1m3 0h1m6 0h1m-31 1h1m1 0h1m1 0h2m1 0h4m2 0h4m1 0h3m2 0h1m1 0h2m-28 1h1m3 0h1m2 0h4m1 0h3m1 0h1m1 0h6m1 0h4m1 0h1m-31 1h5m1 0h1m2 0h1m1 0h5m3 0h1m1 0h1m2 0h3m1 0h3m-29 1h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h2m-33 1h1m1 0h6m2 0h1m1 0h1m1 0h4m2 0h1m3 0h5m1 0h2m-31 1h3m1 0h1m5 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-31 1h2m3 0h1m1 0h1m1 0h3m1 0h2m2 0h1m2 0h1m1 0h1m5 0h2m1 0h1m-33 1h1m1 0h1m2 0h1m2 0h2m4 0h2m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m-31 1h2m1 0h2m3 0h2m4 0h1m1 0h1m4 0h1m1 0h2m4 0h2m-32 1h4m4 0h1m2 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h2m2 0h1m-33 1h1m3 0h1m1 0h6m1 0h3m1 0h1m6 0h5m-21 1h1m2 0h3m1 0h1m1 0h1m1 0h1m3 0h2m3 0h2m-30 1h7m1 0h1m1 0h2m7 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m3 0h3m1 0h1m2 0h6m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h9m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m7 0h2m1 0h2m1 0h1m3 0h1m4 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m4 0h2m2 0h6m2 0h2m1 0h3m3 0h1m-33 1h7m1 0h3m4 0h5m1 0h1m1 0h1m4 0h3"/></svg>
+          <div>
+            <h2 class="t-h3" id="h-qr">On a computer?</h2>
+            <p class="t-small muted" style="margin-top:6px">Scan to open this page on your phone, or use the <a href="../usb/">USB route</a> from here.</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+<script src="../static/js/device.js" defer></script>
+<script src="../static/js/abi.js" defer></script>
+</body>
+</html>

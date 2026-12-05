@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS Geolocate: Texts your location to trusted contacts on a schedule or when signal drops.</title>
+<meta name="description" content="Sends your location by SMS to the contacts you trust, on a schedule or when Wi-Fi or mobile data drops. No account and no server, so it keeps working where only texts get through.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/sms-geolocate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="SMS Geolocate: Texts your location to trusted contacts on a schedule or when signal drops.">
+<meta property="og:description" content="Sends your location by SMS to the contacts you trust, on a schedule or when Wi-Fi or mobile data drops. No account and no server, so it keeps working where only texts get through.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/sms-geolocate/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/app.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SMS Geolocate","description":"Sends your location by SMS to the contacts you trust, on a schedule or when Wi-Fi or mobile data drops. No account and no server, so it keeps working where only texts get through.","url":"https://tanzir71.github.io/android-apk-lab/sms-geolocate/","operatingSystem":"Android 7.0 or newer","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.0","downloadUrl":"https://tanzir71.github.io/android-apk-lab/sms-geolocate/assets/sms-geolocate.apk","fileSize":"52.0 MB","permissions":"ACCESS_BACKGROUND_LOCATION, ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, FOREGROUND_SERVICE, FOREGROUND_SERVICE_LOCATION, INTERNET, POST_NOTIFICATIONS, READ_PHONE_STATE, RECEIVE_BOOT_COMPLETED, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, SCHEDULE_EXACT_ALARM, SEND_SMS, WAKE_LOCK","processorRequirements":"arm64-v8a, armeabi-v7a, x86_64","datePublished":"2026-06-19","author":{"@type":"Person","name":"Tanzir Rahman","url":"https://tanziro.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"identifier":"com.example.sms_geolocate"}</script>
+</head>
+<body class="page-app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps" aria-current="page">Apps</a>
+      <a href="../#install">Install help</a>
+      <a href="../verify/">Verify</a>
+      <a href="../rules/">Android rules</a>
+      <a href="../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps" aria-current="page">Apps</a>
+          <a href="../#install">Install help</a>
+          <a href="../verify/">Verify</a>
+          <a href="../rules/">Android rules</a>
+          <a href="../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../#apps">Apps</a><span aria-hidden="true">/</span>
+    <a href="../?job=safety#job-safety">Safety</a><span aria-hidden="true">/</span>
+    <span aria-current="page">SMS Geolocate</span>
+  </nav>
+  <div class="app-layout">
+    <div class="app-main">
+      <header class="app-top app-head">
+        <span class="tile tile--l" aria-hidden="true"><img src="../static/icons/sms-geolocate.webp" alt="" width="64" height="64" loading="lazy"></span>
+        <div>
+          <h1 class="t-h1">SMS Geolocate</h1>
+          <p class="t-lead">Sends your location by SMS to the contacts you trust, on a schedule or when Wi-Fi or mobile data drops. No account and no server, so it keeps working where only texts get through.</p>
+          <div class="row-wrap">
+<span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Background location</span><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Sends SMS</span><span class="chip">Safety</span>            <span class="chip">Experimental</span>
+          </div>
+          <p class="t-mono-s">com.example.sms_geolocate · version 1.0.0 (build 1) · Android 7.0 or newer</p>
+<p class="banner banner--warn">It can help with travel, field work and family check-ins. It doesn&#39;t replace emergency services or dedicated safety hardware.</p>        </div>
+      </header>
+
+      <div class="app-content">
+        <nav class="tabs" aria-label="On this page" data-tabs>
+          <a href="#overview" class="is-active">Overview</a>
+          <a href="#permissions">Permissions</a>
+          <a href="#verify">Verify</a>
+          <a href="#versions">Versions</a>
+          <a href="#rules">Android rules</a>
+          <a href="#compatibility">Compatibility</a>
+        </nav>
+
+        <section class="block" id="overview" aria-labelledby="h-overview">
+          <div class="overview">
+            <div>
+              <h2 class="t-h2" id="h-overview">What it does</h2>
+              <ul class="features block__body">
+                <li><h3 class="t-h3">Trusted contacts</h3><p>Add the people who should hear from you and switch each one on or off.</p></li>
+                <li><h3 class="t-h3">Emergency ping</h3><p>Sends a location text to every active contact at once and reports how many sends Android accepted.</p></li>
+                <li><h3 class="t-h3">Schedules and triggers</h3><p>Pick active days and hours, and send automatically when Wi-Fi or mobile data is lost.</p></li>
+              </ul>
+            </div>
+            <div class="shots">
+              <figure>
+                <div class="phone"><img src="../static/screens/sms-geolocate/01-sms-geolocate-screenshot-720.webp" srcset="../static/screens/sms-geolocate/01-sms-geolocate-screenshot-720.webp 720w, ../static/screens/sms-geolocate/01-sms-geolocate-screenshot-360.webp 360w" sizes="232px" width="720" height="1560" decoding="async" alt="SMS Geolocate screenshot: System monitor and emergency ping"></div>
+<figcaption>System monitor and emergency ping</figcaption>              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="permissions" aria-labelledby="h-perms">
+          <h2 class="t-h2" id="h-perms">Permissions</h2>
+          <p class="t-small">Read from the 1.0.0 manifest by the release workflow. Nothing on this list is typed by hand.</p>
+          <div class="table block__body">
+            <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Location while closed</h4>
+<p class="perm__why">Lets scheduled and signal-loss texts include your position while the app is closed.</p>    <p class="perm__const">ACCESS_BACKGROUND_LOCATION</p>
+  </div>
+<div class="perm__chips"><span class="chip">Needs &#39;Allow all the time&#39; in Settings</span></div></li><li class="perm">
+  <div>
+    <h4 class="perm__name">Send SMS</h4>
+<p class="perm__why">Sends the location texts to your active trusted contacts. Each text may cost money on your plan.</p>    <p class="perm__const">SEND_SMS</p>
+  </div>
+<div class="perm__chips"><span class="chip">May be restricted</span><span class="chip">May cost money on your plan</span></div></li><li class="perm">
+  <div>
+    <h4 class="perm__name">Approximate location</h4>
+<p class="perm__why">Falls back to an approximate position when GPS has no fix.</p>    <p class="perm__const">ACCESS_COARSE_LOCATION</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Precise location</h4>
+<p class="perm__why">Puts your precise position in the text.</p>    <p class="perm__const">ACCESS_FINE_LOCATION</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See phone status</h4>
+<p class="perm__why">Notices when mobile data or signal drops, which can trigger a text.</p>    <p class="perm__const">READ_PHONE_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Show notifications</h4>
+<p class="perm__why">Shows that location sharing is active.</p>    <p class="perm__const">POST_NOTIFICATIONS</p>
+  </div>
+</li>              <li class="table__group"><span class="t-label">Special access, switched on in Settings</span></li>
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Exact alarms</h4>
+<p class="perm__why">Wakes the app at the times you scheduled.</p>    <p class="perm__const">SCHEDULE_EXACT_ALARM</p>
+  </div>
+<div class="perm__chips"><span class="chip">Off by default on Android 14+</span></div></li><li class="perm">
+  <div>
+    <h4 class="perm__name">Ask to skip battery limits</h4>
+<p class="perm__why">Asks Android not to stop the service while it waits for a trigger.</p>    <p class="perm__const">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</p>
+  </div>
+</li>            </ul>
+            <details>
+              <summary>Also granted at install (8)</summary>
+              <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Internet</h4>
+    <p class="perm__const">INTERNET</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep location running</h4>
+    <p class="perm__const">FOREGROUND_SERVICE_LOCATION</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep the phone awake</h4>
+    <p class="perm__const">WAKE_LOCK</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Run while in use</h4>
+    <p class="perm__const">FOREGROUND_SERVICE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See Wi-Fi status</h4>
+    <p class="perm__const">ACCESS_WIFI_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See network status</h4>
+    <p class="perm__const">ACCESS_NETWORK_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Start after restart</h4>
+    <p class="perm__const">RECEIVE_BOOT_COMPLETED</p>
+  </div>
+</li>                <li class="perm">
+                  <div>
+                    <h4 class="perm__name">App-private signal</h4>
+                    <p class="perm__why">Added by Android's build tools so the app can only message itself.</p>
+                    <p class="perm__const">…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</p>
+                  </div>
+                  <div class="perm__chips"><span class="chip">Automatic</span></div>
+                </li>
+              </ul>
+            </details>
+            <div class="not-req">
+              <p class="t-label">Not requested</p>
+              <div class="row-wrap"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Contacts</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Camera</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Microphone</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Calendar</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Notification access</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="verify" aria-labelledby="h-verify">
+          <h2 class="t-h2" id="h-verify">Verify</h2>
+          <p class="t-small">Check the certificate first: it is the same on every version. File hashes change with every build and every CPU split.</p>
+          <div class="block__body verify-app">
+            <div class="stack-12">
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Universal · 52.0 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-universal">Copy</button></div>
+  <div class="copyfield__value" id="sha-universal">4b07b31c1637c439ae11e0ea9aad32aed20eaca2d187d826634657ec758f5b3c</div>
+</div>
+              <p class="t-small muted"><a href="../verify/">Check a downloaded file in your browser →</a></p>
+            </div>
+            <div class="stack-12">
+              <div class="card">
+                <p class="t-label">AppVerifier</p>
+                <pre class="mono-block" style="margin-top:10px" id="av-sms-geolocate">com.example.sms_geolocate
+14:C1:D8:44:44:7B:82:80:A8:E4:BC:77:34:01:AC:01:F3:6F:FB:67:AA:13:7C:3A:19:C1:8D:FF:5C:A0:97:CD</pre>
+                <button class="btn btn--quiet" type="button" data-copy="#av-sms-geolocate" style="margin-top:10px">Copy for AppVerifier →</button>
+              </div>
+              <div class="code-card">
+                <pre>$ apksigner verify --print-certs \
+    sms-geolocate.apk</pre>
+                <p class="t-small">Look for “Signer #1 certificate SHA-256 digest” and compare it with 14:C1 … 97:CD.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="versions" aria-labelledby="h-versions">
+          <h2 class="t-h2" id="h-versions">Versions</h2>
+          <p class="t-small">Every build lists its sizes, signer and where it was built. Follow releases with feed.json or Obtainium.</p>
+          <div class="dtable block__body">
+            <table class="stack-table">
+              <thead><tr><th scope="col">Version</th><th scope="col">Changes</th><th scope="col">arm64</th><th scope="col">Universal</th><th scope="col">Signer</th><th scope="col">Provenance</th></tr></thead>
+              <tbody>
+                <tr id="v1.0.0-1">
+                  <td data-th="Version" class="t-mono">1.0.0 (1)</td>
+                  <td data-th="Changes">First public build, kept in the APK Lab repository.</td>
+                  <td data-th="arm64" class="t-mono">–</td>
+                  <td data-th="Universal" class="t-mono">52.0 MB</td>
+                  <td data-th="Signer" class="t-mono-s">14:C1 … 97:CD</td>
+                  <td data-th="Provenance"><span class="chip">Built before CI</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="links-row">
+            <a href="../feed.json">feed.json</a>
+            <a href="obtainium://add/https://tanzir71.github.io/android-apk-lab/sms-geolocate/assets/sms-geolocate.apk">Add to Obtainium</a>
+            <a href="llms.md">llms.md</a>
+          </p>
+        </section>
+
+        <section class="block" id="rules" aria-labelledby="h-rules">
+          <h2 class="t-h2" id="h-rules">Android rules for this app</h2>
+          <p class="t-small">What Google's and Android's current checks mean for SMS Geolocate specifically. Last checked 5 Dec 2026.</p>
+          <ul class="table table__list block__body">
+            <li class="rule-row"><b>Google developer verification</b><p>From 2027, installing needs Android&#39;s advanced flow until this package and key are registered with Google.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></li>
+            <li class="rule-row"><b>Restricted settings</b><p>Android may ask you to allow restricted settings before SMS access works. Open App info, tap ⋮ and choose Allow restricted settings.</p><span class="chip">May apply</span></li>
+            <li class="rule-row"><b>Exact alarms</b><p>On Android 14 and later, exact timing is off for new installs until you allow Alarms and reminders for the app.</p><span class="chip">Android 14+</span></li>
+          </ul>
+        </section>
+
+        <section class="block" id="compatibility" aria-labelledby="h-compat">
+          <h2 class="t-h2" id="h-compat">Compatibility</h2>
+          <div class="block__body"><dl class="facts">
+  <div><dt class="t-label">Runs on</dt><dd>Android 7.0 (API 24) or newer</dd></div>
+  <div><dt class="t-label">Built for</dt><dd>Android 16 (API 36)</dd></div>
+  <div><dt class="t-label">CPU</dt><dd>arm64-v8a, armeabi-v7a, x86_64</dd></div>
+  <div><dt class="t-label">Network</dt><dd>Internet</dd></div>
+  <div><dt class="t-label">Signature</dt><dd>APK Signature Scheme v2</dd></div>
+  <div><dt class="t-label">Source code</dt><dd>Not public</dd></div>
+</dl></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="Install and signer">
+      <section class="card install-card" aria-labelledby="h-install" data-abi-card>
+        <p class="t-label" id="h-install">Install</p>
+        <div class="single-abi"><span>Universal</span><span class="t-mono-s">52 MB</span></div>
+        <p class="helper">One APK for every phone, with native code for 3 CPU types inside.</p>
+
+        <a class="btn btn--primary btn--block" href="https://tanzir71.github.io/android-apk-lab/sms-geolocate/assets/sms-geolocate.apk" data-abi-link style="margin-top:16px">Download APK · <span data-abi-size>52 MB</span></a>
+
+        <ul class="routes-list">
+          <li>
+            <a href="obtainium://add/https://tanzir71.github.io/android-apk-lab/sms-geolocate/assets/sms-geolocate.apk"><span><b>Add to Obtainium</b><small>Installs and keeps it updated</small></span><span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="../usb/"><span><b>Install over USB</b><small>When your phone blocks the install</small></span><span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+
+
+        <a class="btn btn--quiet" href="install/" style="margin-top:14px">Step-by-step install guide →</a>
+      </section>
+
+      <section class="card" aria-labelledby="signed-by">
+  <p class="t-label" id="signed-by">Signed by</p>
+  <p class="signer-subject">CN=Android Debug · O=Android · US</p>
+  <p class="row-wrap" style="margin-top:10px"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug-signed build</span></p>
+  <p class="t-small muted" style="margin-top:8px">This build is signed with a development key. Updates may stop working if that key changes.</p>
+  <div style="margin-top:14px"><div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Certificate SHA-256</span><button class="copyfield__btn" type="button" data-copy="#fp-sms-geolocate">Copy</button></div>
+  <div class="copyfield__value" id="fp-sms-geolocate">14:C1:D8:44:44:7B:82:80:A8:E4:BC:77:34:01:AC:01:F3:6F:FB:67:AA:13:7C:3A:19:C1:8D:FF:5C:A0:97:CD</div>
+</div></div>
+</section>
+
+      <section class="card qr-card" aria-labelledby="h-qr">
+        <div class="qr">
+          <svg role="img" aria-label="QR code for this page" viewBox="0 0 33 33" class="segno"><path fill="#fcfcfa" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#111214" d="M0 0.5h7m4 0h3m2 0h1m2 0h2m1 0h2m2 0h7m-33 1h1m5 0h1m3 0h1m2 0h3m1 0h2m2 0h2m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h6m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m2 0h3m3 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m2 0h1m3 0h3m1 0h2m-25 1h1m1 0h5m2 0h3m1 0h3m1 0h1m1 0h1m4 0h1m1 0h5m-30 1h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-33 1h2m1 0h1m1 0h2m1 0h4m3 0h2m1 0h1m5 0h3m1 0h1m1 0h2m-31 1h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m4 0h6m2 0h4m-32 1h1m1 0h1m2 0h4m2 0h2m2 0h1m1 0h1m5 0h1m1 0h1m1 0h3m2 0h1m-33 1h1m3 0h1m2 0h1m1 0h2m2 0h4m2 0h3m1 0h1m2 0h2m1 0h4m-33 1h1m5 0h1m1 0h1m1 0h3m1 0h1m2 0h2m3 0h1m2 0h2m1 0h1m1 0h2m-32 1h2m1 0h3m3 0h4m1 0h1m1 0h1m1 0h1m1 0h4m1 0h4m1 0h1m-30 1h2m2 0h2m2 0h6m2 0h4m2 0h1m1 0h1m1 0h2m3 0h1m-33 1h1m1 0h1m2 0h1m1 0h1m2 0h3m3 0h1m1 0h3m1 0h2m1 0h3m1 0h2m1 0h1m-33 1h2m2 0h1m1 0h2m2 0h2m2 0h3m3 0h3m1 0h5m1 0h2m-31 1h1m1 0h2m3 0h6m2 0h1m1 0h1m2 0h3m3 0h6m-33 1h1m1 0h3m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m2 0h4m1 0h3m1 0h2m-33 1h1m3 0h2m1 0h2m1 0h2m2 0h2m1 0h5m1 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m2 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h3m-32 1h1m3 0h2m2 0h1m1 0h2m3 0h1m2 0h7m2 0h1m1 0h3m-32 1h1m1 0h5m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m4 0h5m3 0h1m-25 1h1m2 0h1m2 0h1m3 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m3 0h1m1 0h2m3 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h6m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m3 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h4m2 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m5 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m2 0h2m1 0h3m1 0h1m3 0h2m6 0h3m-31 1h7m1 0h1m1 0h2m2 0h1m2 0h1m4 0h4m1 0h1m1 0h1m1 0h1"/></svg>
+          <div>
+            <h2 class="t-h3" id="h-qr">On a computer?</h2>
+            <p class="t-small muted" style="margin-top:6px">Scan to open this page on your phone, or use the <a href="../usb/">USB route</a> from here.</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+<script src="../static/js/device.js" defer></script>
+<script src="../static/js/abi.js" defer></script>
+</body>
+</html>

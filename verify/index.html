@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a download · APK Lab</title>
+<meta name="description" content="Check an APK&#39;s SHA-256 and signing certificate in your browser against every build listed in APK Lab.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/verify/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="Verify a download · APK Lab">
+<meta property="og:description" content="Check an APK&#39;s SHA-256 and signing certificate in your browser against every build listed in APK Lab.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/verify/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/pages.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+</head>
+<body class="page-verify">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps">Apps</a>
+      <a href="../#install">Install help</a>
+      <a href="../verify/" aria-current="page">Verify</a>
+      <a href="../rules/">Android rules</a>
+      <a href="../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps">Apps</a>
+          <a href="../#install">Install help</a>
+          <a href="../verify/" aria-current="page">Verify</a>
+          <a href="../rules/">Android rules</a>
+          <a href="../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <p class="t-label">Verify</p>
+    <h1 class="t-h1">Check a download before you install it</h1>
+    <p class="t-lead">Drop an APK to hash it and read its signing certificate, or paste a SHA-256 from AppVerifier or apksigner. Everything runs in this page; the file never leaves your computer or phone.</p>
+  </header>
+  <div class="verify-page">
+    <section class="card" aria-labelledby="h-vtool">
+      <h2 class="t-h3" id="h-vtool">Drop an APK or paste a SHA-256</h2>
+      <div class="verify-widget" data-verify data-apps="../apps.json">
+  <label class="drop" data-drop>
+    <input type="file" accept=".apk,application/vnd.android.package-archive" data-file aria-label="Choose an APK file to check">
+    <span class="drop__title">Drop .apk here, or choose a file</span>
+    <span class="drop__sub">Hashing runs in your browser. Nothing is uploaded.</span>
+  </label>
+  <form class="paste" data-paste>
+    <label class="sr-only" for="hash-f">SHA-256 of a file or a signing certificate</label>
+    <input id="hash-f" name="hash" autocomplete="off" spellcheck="false" placeholder="Paste a SHA-256, with or without colons">
+    <button class="btn btn--secondary btn--sm" type="submit">Check</button>
+  </form>
+  <div class="progress" data-progress hidden><span></span></div>
+  <div class="vresult" data-result aria-live="polite">
+    <span class="chip">Ready</span>
+    <div>
+      <div class="vresult__title">Results show up here</div>
+      <div class="t-mono-s">A listed build shows its app, version, ABI and signer.</div>
+    </div>
+  </div>
+  <noscript><p class="t-small muted" style="margin-top:10px">Checking needs JavaScript. Without it, compare the hashes on each app page by hand.</p></noscript>
+</div>
+    </section>
+    <div class="stack-16">
+      <div class="card">
+        <h2 class="t-h3">What the results mean</h2>
+        <ul class="vkey">
+          <li><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Match</span><p>The file is a build listed here. You see its app, version, CPU type and signer.</p></li>
+          <li><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Signer only</span><p>Signed by a listed app's key, but this exact file isn't listed. It may be a newer or older build.</p></li>
+          <li><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>No match</span><p>Not a build listed here. Don't install it.</p></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="t-h3">How it checks</h2>
+        <ol class="stepper">
+          <li><div><b>Hashes the whole file</b><p>SHA-256, read in chunks so large APKs work on a phone.</p></div></li>
+          <li><div><b>Reads the APK Signing Block</b><p>The v2, v3 or v3.1 block just before the ZIP central directory holds the signer's certificate.</p></div></li>
+          <li><div><b>Hashes the certificate</b><p>and looks both hashes up in <a href="../apps.json">apps.json</a>.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <section class="section" aria-labelledby="h-signers">
+    <header class="section-head">
+  <p class="t-label">Signers</p>
+  <h2 class="t-h2" id="h-signers">Every certificate in the catalog</h2>
+<p class="t-body">Pin these. Every future version of an app must carry the same certificate, or Android refuses the update.</p></header>
+    <div class="dtable">
+      <table class="stack-table">
+        <thead><tr><th scope="col">App</th><th scope="col">Certificate SHA-256</th><th scope="col">Key</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-th="App"><a href="../bengal-ledger/">Bengal Ledger</a><div class="t-mono-s muted">bengalledger.offline.sms</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">46:F3:A3:38:98:FE:91:EF:1B:86:97:2B:B9:61:CE:0C:AB:67:1E:6E:1D:9C:93:E2:AE:37:7A:86:7E:69:E9:AD</span></td>
+            <td data-th="Key"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../bluetooth-mouse-jiggler/">Bluetooth Mouse Jiggler</a><div class="t-mono-s muted">com.antigravity.bg_mouse_jiggler</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">14:C1:D8:44:44:7B:82:80:A8:E4:BC:77:34:01:AC:01:F3:6F:FB:67:AA:13:7C:3A:19:C1:8D:FF:5C:A0:97:CD</span></td>
+            <td data-th="Key"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../dayline/">Dayline</a><div class="t-mono-s muted">com.tanziro.dayline</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">8C:5E:8C:39:0C:D9:52:7A:73:89:9F:43:96:56:4B:43:72:32:31:00:7C:4F:B1:01:35:65:17:80:72:65:43:64</span></td>
+            <td data-th="Key"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../harkara/">Harkara</a><div class="t-mono-s muted">io.github.tanzir71.harkara</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">B1:F7:C2:E3:97:1E:6C:07:67:DE:07:78:49:38:91:1A:66:A1:5F:41:85:CD:6B:DF:EF:96:D2:BB:BC:3B:D1:B7</span></td>
+            <td data-th="Key"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../memoryos/">MemoryOS</a><div class="t-mono-s muted">com.memoryos.memoryos</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">14:C1:D8:44:44:7B:82:80:A8:E4:BC:77:34:01:AC:01:F3:6F:FB:67:AA:13:7C:3A:19:C1:8D:FF:5C:A0:97:CD</span></td>
+            <td data-th="Key"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../pocket-server/">Pocket Server</a><div class="t-mono-s muted">io.github.tanzir71.pocketserver</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">D7:62:5E:A2:79:2B:B7:21:56:EC:C6:98:C2:87:55:3C:09:89:C6:66:9A:04:DB:82:97:D4:DF:4E:14:5D:BF:3A</span></td>
+            <td data-th="Key"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../pocket-crm/">PocketCRM</a><div class="t-mono-s muted">com.pocketcrm.pocket_crm</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">A9:5A:FB:89:92:6A:AB:F9:69:04:BE:21:DD:77:F7:FE:FE:C3:E1:C5:DF:89:FE:8D:44:82:CD:35:E0:4B:5A:14</span></td>
+            <td data-th="Key"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../promiseqr/">PromiseQR</a><div class="t-mono-s muted">com.promiseqr.promise_qr</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">14:C1:D8:44:44:7B:82:80:A8:E4:BC:77:34:01:AC:01:F3:6F:FB:67:AA:13:7C:3A:19:C1:8D:FF:5C:A0:97:CD</span></td>
+            <td data-th="Key"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../rosid/">Rosid</a><div class="t-mono-s muted">app.rosid.rosid</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">1B:83:A5:29:55:86:4B:A1:C9:8D:1B:52:36:C2:96:72:57:B3:63:41:3F:40:74:BA:C7:35:68:95:FB:9D:FE:47</span></td>
+            <td data-th="Key"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../sms-geolocate/">SMS Geolocate</a><div class="t-mono-s muted">com.example.sms_geolocate</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">14:C1:D8:44:44:7B:82:80:A8:E4:BC:77:34:01:AC:01:F3:6F:FB:67:AA:13:7C:3A:19:C1:8D:FF:5C:A0:97:CD</span></td>
+            <td data-th="Key"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../sms-wake-lan/">SMS Wake-on-LAN</a><div class="t-mono-s muted">com.smstowol.wakesms.sms_wake_lan</div></td>
+            <td data-th="SHA-256" class="t-mono-s wrap-any"><span class="fp">14:C1:D8:44:44:7B:82:80:A8:E4:BC:77:34:01:AC:01:F3:6F:FB:67:AA:13:7C:3A:19:C1:8D:FF:5C:A0:97:CD</span></td>
+            <td data-th="Key"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+<script src="../static/js/verify.js" defer></script>
+</body>
+</html>

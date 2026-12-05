@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketCRM: Contacts, calls and texts become relationship timelines, with scheduled SMS.</title>
+<meta name="description" content="A private relationship manager for Android. It logs calls and SMS per person automatically, lets you add a note seconds after a call or visit, reminds you to follow up, and sends scheduled and bulk personalised SMS from your own SIM. It has no internet permission, so nothing leaves the phone.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/pocket-crm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="PocketCRM: Contacts, calls and texts become relationship timelines, with scheduled SMS.">
+<meta property="og:description" content="A private relationship manager for Android. It logs calls and SMS per person automatically, lets you add a note seconds after a call or visit, reminds you to follow up, and sends scheduled and bulk personalised SMS from your own SIM. It has no internet permission, so nothing leaves the phone.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/pocket-crm/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/app.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PocketCRM","description":"A private relationship manager for Android. It logs calls and SMS per person automatically, lets you add a note seconds after a call or visit, reminds you to follow up, and sends scheduled and bulk personalised SMS from your own SIM. It has no internet permission, so nothing leaves the phone.","url":"https://tanzir71.github.io/android-apk-lab/pocket-crm/","operatingSystem":"Android 7.0 or newer","applicationCategory":"BusinessApplication","softwareVersion":"2.0.0","downloadUrl":"https://github.com/tanzir71/git-pocket-crm/releases/download/v2.0.0/PocketCRM.apk","fileSize":"72.3 MB","permissions":"ACCESS_COARSE_LOCATION, ACCESS_NETWORK_STATE, FOREGROUND_SERVICE, FOREGROUND_SERVICE_DATA_SYNC, POST_NOTIFICATIONS, READ_CALL_LOG, READ_CONTACTS, READ_EXTERNAL_STORAGE, READ_MEDIA_AUDIO, READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, READ_PHONE_STATE, READ_SMS, RECEIVE_BOOT_COMPLETED, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, SCHEDULE_EXACT_ALARM, SEND_SMS, VIBRATE, WAKE_LOCK","processorRequirements":"arm64-v8a, armeabi-v7a, x86_64","datePublished":"2026-11-27","author":{"@type":"Person","name":"Tanzir Rahman","url":"https://tanziro.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"identifier":"com.pocketcrm.pocket_crm"}</script>
+</head>
+<body class="page-app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps" aria-current="page">Apps</a>
+      <a href="../#install">Install help</a>
+      <a href="../verify/">Verify</a>
+      <a href="../rules/">Android rules</a>
+      <a href="../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps" aria-current="page">Apps</a>
+          <a href="../#install">Install help</a>
+          <a href="../verify/">Verify</a>
+          <a href="../rules/">Android rules</a>
+          <a href="../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../#apps">Apps</a><span aria-hidden="true">/</span>
+    <a href="../?job=people#job-people">People</a><span aria-hidden="true">/</span>
+    <span aria-current="page">PocketCRM</span>
+  </nav>
+  <div class="app-layout">
+    <div class="app-main">
+      <header class="app-top app-head">
+        <span class="tile tile--l" aria-hidden="true"><img src="../static/icons/pocket-crm.webp" alt="" width="64" height="64" loading="lazy"></span>
+        <div>
+          <h1 class="t-h1">PocketCRM</h1>
+          <p class="t-lead">A private relationship manager for Android. It logs calls and SMS per person automatically, lets you add a note seconds after a call or visit, reminds you to follow up, and sends scheduled and bulk personalised SMS from your own SIM. It has no internet permission, so nothing leaves the phone.</p>
+          <div class="row-wrap">
+<span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>No internet</span><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Reads SMS and call log</span><span class="chip">People</span>            <span class="chip">Beta</span>
+          </div>
+          <p class="t-mono-s">com.pocketcrm.pocket_crm · version 2.0.0 (build 200) · Android 7.0 or newer</p>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <nav class="tabs" aria-label="On this page" data-tabs>
+          <a href="#overview" class="is-active">Overview</a>
+          <a href="#permissions">Permissions</a>
+          <a href="#verify">Verify</a>
+          <a href="#versions">Versions</a>
+          <a href="#rules">Android rules</a>
+          <a href="#compatibility">Compatibility</a>
+        </nav>
+
+        <section class="block" id="overview" aria-labelledby="h-overview">
+          <div class="overview">
+            <div>
+              <h2 class="t-h2" id="h-overview">What it does</h2>
+              <ul class="features block__body">
+                <li><h3 class="t-h3">History per person</h3><p>Calls and texts sync automatically into one timeline per contact, with international number matching.</p></li>
+                <li><h3 class="t-h3">Today and reminders</h3><p>Recent calls to note, due follow-ups, people to reconnect with and messages going out today, on one screen.</p></li>
+                <li><h3 class="t-h3">Scheduled and bulk SMS</h3><p>Queue personalised texts that send from your own SIM, so replies come back to you.</p></li>
+                <li><h3 class="t-h3">Backups you keep</h3><p>Back up to a file you choose, protected with a passphrase if you want one.</p></li>
+              </ul>
+            </div>
+            <div class="shots">
+              <figure>
+                <div class="phone"><img src="../static/screens/pocket-crm/01-screen-today-626.webp" srcset="../static/screens/pocket-crm/01-screen-today-626.webp 626w, ../static/screens/pocket-crm/01-screen-today-360.webp 360w" sizes="232px" width="626" height="1393" decoding="async" alt="PocketCRM screenshot: Today"></div>
+<figcaption>Today</figcaption>              </figure>
+<div class="shots--more">              <figure>
+                <div class="phone"><img src="../static/screens/pocket-crm/02-screen-after-call-626.webp" srcset="../static/screens/pocket-crm/02-screen-after-call-626.webp 626w, ../static/screens/pocket-crm/02-screen-after-call-360.webp 360w" sizes="110px" width="626" height="1393" loading="lazy" decoding="async" alt="PocketCRM screenshot: A note after a call"></div>
+<figcaption>A note after a call</figcaption>              </figure>
+              <figure>
+                <div class="phone"><img src="../static/screens/pocket-crm/03-screen-new-message-626.webp" srcset="../static/screens/pocket-crm/03-screen-new-message-626.webp 626w, ../static/screens/pocket-crm/03-screen-new-message-360.webp 360w" sizes="110px" width="626" height="1393" loading="lazy" decoding="async" alt="PocketCRM screenshot: Scheduling a message"></div>
+<figcaption>Scheduling a message</figcaption>              </figure>
+</div>            </div>
+          </div>
+        </section>
+
+        <section class="block" id="permissions" aria-labelledby="h-perms">
+          <h2 class="t-h2" id="h-perms">Permissions</h2>
+          <p class="t-small">Read from the 2.0.0 manifest by the release workflow. Nothing on this list is typed by hand.</p>
+          <div class="table block__body">
+            <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Read your SMS</h4>
+<p class="perm__why">Adds your texts to each person&#39;s timeline. With no internet permission, they can&#39;t leave the phone.</p>    <p class="perm__const">READ_SMS</p>
+  </div>
+<div class="perm__chips"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Restricted on Android 15+</span><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Play Protect checks this</span></div></li><li class="perm">
+  <div>
+    <h4 class="perm__name">Send SMS</h4>
+<p class="perm__why">Sends the scheduled and bulk messages you write, from your own SIM. Each text may cost money on your plan.</p>    <p class="perm__const">SEND_SMS</p>
+  </div>
+<div class="perm__chips"><span class="chip">May be restricted</span><span class="chip">May cost money on your plan</span></div></li><li class="perm">
+  <div>
+    <h4 class="perm__name">Approximate location</h4>
+<p class="perm__why">Adds an approximate place to a visit note when you ask for it.</p>    <p class="perm__const">ACCESS_COARSE_LOCATION</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Audio files</h4>
+<p class="perm__why">Attaches audio files you pick to a person&#39;s timeline.</p>    <p class="perm__const">READ_MEDIA_AUDIO</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Files (older Android)</h4>
+<p class="perm__why">Attaches files you pick on Android 12 and older.</p>    <p class="perm__const">READ_EXTERNAL_STORAGE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Photos</h4>
+<p class="perm__why">Attaches photos and screenshots you pick to a person&#39;s timeline.</p>    <p class="perm__const">READ_MEDIA_IMAGES</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Read your call history</h4>
+<p class="perm__why">Adds incoming, outgoing and missed calls to each person&#39;s timeline.</p>    <p class="perm__const">READ_CALL_LOG</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Read your contacts</h4>
+<p class="perm__why">Builds the people list from your contacts.</p>    <p class="perm__const">READ_CONTACTS</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See phone status</h4>
+<p class="perm__why">Notices when a call ends, so it can offer to add a note.</p>    <p class="perm__const">READ_PHONE_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Show notifications</h4>
+<p class="perm__why">Reminds you about follow-ups, with Done and Tomorrow actions.</p>    <p class="perm__const">POST_NOTIFICATIONS</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Videos</h4>
+<p class="perm__why">Attaches videos you pick to a person&#39;s timeline.</p>    <p class="perm__const">READ_MEDIA_VIDEO</p>
+  </div>
+</li>              <li class="table__group"><span class="t-label">Special access, switched on in Settings</span></li>
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Exact alarms</h4>
+<p class="perm__why">Sends scheduled messages and reminders at the minute you set.</p>    <p class="perm__const">SCHEDULE_EXACT_ALARM</p>
+  </div>
+<div class="perm__chips"><span class="chip">Off by default on Android 14+</span></div></li><li class="perm">
+  <div>
+    <h4 class="perm__name">Ask to skip battery limits</h4>
+<p class="perm__why">Asks Android not to delay scheduled messages in battery saver.</p>    <p class="perm__const">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</p>
+  </div>
+</li>            </ul>
+            <details>
+              <summary>Also granted at install (7)</summary>
+              <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Keep a sync running</h4>
+    <p class="perm__const">FOREGROUND_SERVICE_DATA_SYNC</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep the phone awake</h4>
+    <p class="perm__const">WAKE_LOCK</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Run while in use</h4>
+    <p class="perm__const">FOREGROUND_SERVICE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See network status</h4>
+    <p class="perm__const">ACCESS_NETWORK_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Start after restart</h4>
+    <p class="perm__const">RECEIVE_BOOT_COMPLETED</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Vibrate</h4>
+    <p class="perm__const">VIBRATE</p>
+  </div>
+</li>                <li class="perm">
+                  <div>
+                    <h4 class="perm__name">App-private signal</h4>
+                    <p class="perm__why">Added by Android's build tools so the app can only message itself.</p>
+                    <p class="perm__const">…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</p>
+                  </div>
+                  <div class="perm__chips"><span class="chip">Automatic</span></div>
+                </li>
+              </ul>
+            </details>
+            <div class="not-req">
+              <p class="t-label">Not requested</p>
+              <div class="row-wrap"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Internet</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Camera</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Microphone</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Calendar</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Notification access</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="verify" aria-labelledby="h-verify">
+          <h2 class="t-h2" id="h-verify">Verify</h2>
+          <p class="t-small">Check the certificate first: it is the same on every version. File hashes change with every build and every CPU split.</p>
+          <div class="block__body verify-app">
+            <div class="stack-12">
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Universal · 72.3 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-universal">Copy</button></div>
+  <div class="copyfield__value" id="sha-universal">4351d91f91f5549ea8150d2139b83002d05780e6c10133b46b08dc1050778170</div>
+</div>
+              <p class="t-small muted"><a href="../verify/">Check a downloaded file in your browser →</a></p>
+            </div>
+            <div class="stack-12">
+              <div class="card">
+                <p class="t-label">AppVerifier</p>
+                <pre class="mono-block" style="margin-top:10px" id="av-pocket-crm">com.pocketcrm.pocket_crm
+A9:5A:FB:89:92:6A:AB:F9:69:04:BE:21:DD:77:F7:FE:FE:C3:E1:C5:DF:89:FE:8D:44:82:CD:35:E0:4B:5A:14</pre>
+                <button class="btn btn--quiet" type="button" data-copy="#av-pocket-crm" style="margin-top:10px">Copy for AppVerifier →</button>
+              </div>
+              <div class="code-card">
+                <pre>$ apksigner verify --print-certs \
+    PocketCRM.apk</pre>
+                <p class="t-small">Look for “Signer #1 certificate SHA-256 digest” and compare it with A9:5A … 5A:14.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="versions" aria-labelledby="h-versions">
+          <h2 class="t-h2" id="h-versions">Versions</h2>
+          <p class="t-small">Every build lists its sizes, signer and where it was built. Follow releases with feed.json or Obtainium.</p>
+          <div class="dtable block__body">
+            <table class="stack-table">
+              <thead><tr><th scope="col">Version</th><th scope="col">Changes</th><th scope="col">arm64</th><th scope="col">Universal</th><th scope="col">Signer</th><th scope="col">Provenance</th></tr></thead>
+              <tbody>
+                <tr id="v2.0.0-200">
+                  <td data-th="Version" class="t-mono"><a href="https://github.com/tanzir71/git-pocket-crm/releases/tag/v2.0.0">2.0.0</a> (200)</td>
+                  <td data-th="Changes">Automatic history, completely private: Calls and SMS messages sync automatically per…</td>
+                  <td data-th="arm64" class="t-mono">–</td>
+                  <td data-th="Universal" class="t-mono">72.3 MB</td>
+                  <td data-th="Signer" class="t-mono-s">A9:5A … 5A:14</td>
+                  <td data-th="Provenance"><span class="chip">Not attested</span></td>
+                </tr>
+                <tr id="v1.0.0-1">
+                  <td data-th="Version" class="t-mono">1.0.0 (1)</td>
+                  <td data-th="Changes">First public build, kept in the APK Lab repository.</td>
+                  <td data-th="arm64" class="t-mono">–</td>
+                  <td data-th="Universal" class="t-mono">55.8 MB</td>
+                  <td data-th="Signer" class="t-mono-s">14:C1 … 97:CD</td>
+                  <td data-th="Provenance"><span class="chip">Built before CI</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="links-row">
+<a href="https://github.com/tanzir71/git-pocket-crm/releases/tag/v2.0.0">Release notes on GitHub</a>            <a href="../feed.json">feed.json</a>
+            <a href="obtainium://add/https://github.com/tanzir71/git-pocket-crm">Add to Obtainium</a>
+            <a href="llms.md">llms.md</a>
+          </p>
+        </section>
+
+        <section class="block" id="rules" aria-labelledby="h-rules">
+          <h2 class="t-h2" id="h-rules">Android rules for this app</h2>
+          <p class="t-small">What Google's and Android's current checks mean for PocketCRM specifically. Last checked 5 Dec 2026.</p>
+          <ul class="table table__list block__body">
+            <li class="rule-row"><b>Google developer verification</b><p>From 2027, installing needs Android&#39;s advanced flow until this package and key are registered with Google.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></li>
+            <li class="rule-row"><b>Play Protect fraud protection</b><p>The app declares READ_SMS, so installs from a browser or file manager can be blocked. Obtainium, the F-Droid repo and USB avoid that path.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Applies</span></li>
+            <li class="rule-row"><b>Restricted settings</b><p>Open App info, tap ⋮ and choose Allow restricted settings before you grant SMS access.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Android 15+</span></li>
+            <li class="rule-row"><b>One-time-code hold</b><p>Android 17 holds texts that look like one-time codes for up to 3 hours. Messages the app reads that contain a code may appear late.</p><span class="chip">Android 17</span></li>
+            <li class="rule-row"><b>Exact alarms</b><p>On Android 14 and later, exact timing is off for new installs until you allow Alarms and reminders for the app.</p><span class="chip">Android 14+</span></li>
+          </ul>
+        </section>
+
+        <section class="block" id="compatibility" aria-labelledby="h-compat">
+          <h2 class="t-h2" id="h-compat">Compatibility</h2>
+          <div class="block__body"><dl class="facts">
+  <div><dt class="t-label">Runs on</dt><dd>Android 7.0 (API 24) or newer</dd></div>
+  <div><dt class="t-label">Built for</dt><dd>Android 16 (API 36)</dd></div>
+  <div><dt class="t-label">CPU</dt><dd>arm64-v8a, armeabi-v7a, x86_64</dd></div>
+  <div><dt class="t-label">Network</dt><dd>None requested</dd></div>
+  <div><dt class="t-label">Signature</dt><dd>APK Signature Scheme v2</dd></div>
+  <div><dt class="t-label">Source code</dt><dd><a href="https://github.com/tanzir71/git-pocket-crm">tanzir71/git-pocket-crm</a></dd></div>
+</dl></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="Install and signer">
+      <section class="card install-card" aria-labelledby="h-install" data-abi-card>
+        <p class="t-label" id="h-install">Install</p>
+        <div class="single-abi"><span>Universal</span><span class="t-mono-s">72 MB</span></div>
+        <p class="helper">One APK for every phone, with native code for 3 CPU types inside.</p>
+
+        <a class="btn btn--primary btn--block" href="obtainium://add/https://github.com/tanzir71/git-pocket-crm" style="margin-top:16px">Install with Obtainium</a>
+        <p class="helper">Needs Obtainium on the phone. <a href="https://github.com/ImranR98/Obtainium/releases/latest">Get Obtainium</a></p>
+
+        <ul class="routes-list">
+          <li>
+            <a href="https://github.com/tanzir71/git-pocket-crm/releases/download/v2.0.0/PocketCRM.apk" data-abi-link><span><b>Download the APK · <span data-abi-size>72 MB</span></b><small>From the browser. Can be blocked for SMS apps</small></span><span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="../usb/"><span><b>Install over USB</b><small>When your phone blocks the install</small></span><span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+
+        <div class="banner banner--risk"><b>New signing key.</b> Version 2.0.0 is signed with a new key. Uninstall 1.0.0 first; your data in the old version will not carry over unless the app has its own export.</div>
+
+        <div class="headsup">
+          <b>Why Obtainium comes first</b>
+          <p>Play Protect can block browser installs of apps that read SMS. After installing, Android 15 and later also ask you to allow restricted settings.</p>
+          <a class="btn btn--quiet" href="install/">Walk me through it →</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="signed-by">
+  <p class="t-label" id="signed-by">Signed by</p>
+  <p class="signer-subject">CN=PocketCRM · O=PocketCRM · Local, US</p>
+  <p class="t-small muted" style="margin-top:8px">Release key, valid until 2054. Every future version must carry this certificate.</p>
+  <div style="margin-top:14px"><div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Certificate SHA-256</span><button class="copyfield__btn" type="button" data-copy="#fp-pocket-crm">Copy</button></div>
+  <div class="copyfield__value" id="fp-pocket-crm">A9:5A:FB:89:92:6A:AB:F9:69:04:BE:21:DD:77:F7:FE:FE:C3:E1:C5:DF:89:FE:8D:44:82:CD:35:E0:4B:5A:14</div>
+</div></div>
+</section>
+
+      <section class="card qr-card" aria-labelledby="h-qr">
+        <div class="qr">
+          <svg role="img" aria-label="QR code for this page" viewBox="0 0 33 33" class="segno"><path fill="#fcfcfa" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#111214" d="M0 0.5h7m3 0h3m3 0h2m1 0h2m1 0h2m2 0h7m-33 1h1m5 0h1m2 0h1m2 0h1m2 0h1m6 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m4 0h3m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h2m2 0h1m9 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m4 0h1m2 0h1m1 0h1m2 0h1m-25 1h1m1 0h5m3 0h1m1 0h3m2 0h1m6 0h1m1 0h5m-27 1h1m4 0h1m2 0h3m1 0h8m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h1m1 0h4m1 0h2m1 0h5m6 0h3m1 0h1m1 0h2m-32 1h1m1 0h3m2 0h1m1 0h5m1 0h1m4 0h6m2 0h4m-32 1h2m4 0h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m-33 1h3m2 0h1m1 0h1m1 0h4m2 0h1m2 0h4m1 0h1m2 0h2m1 0h4m-33 1h2m4 0h1m1 0h3m2 0h1m1 0h4m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-32 1h1m4 0h1m4 0h2m1 0h1m1 0h1m2 0h2m1 0h3m1 0h4m1 0h1m-31 1h1m1 0h1m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m-32 1h1m5 0h2m1 0h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h3m1 0h2m1 0h1m-33 1h2m1 0h2m1 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h5m1 0h2m-32 1h1m1 0h1m5 0h3m2 0h1m2 0h1m1 0h1m2 0h3m3 0h6m-32 1h6m1 0h3m1 0h2m4 0h2m2 0h4m1 0h3m1 0h2m-33 1h5m2 0h1m1 0h3m2 0h8m1 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m1 0h2m1 0h2m2 0h1m3 0h2m2 0h1m2 0h2m2 0h2m1 0h1m1 0h3m-32 1h1m7 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h5m2 0h1m1 0h2m1 0h1m-33 1h1m3 0h1m1 0h3m1 0h4m3 0h1m1 0h1m4 0h5m2 0h1m-24 1h2m1 0h1m1 0h1m3 0h5m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m4 0h1m2 0h4m2 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h9m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m5 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h3m2 0h4m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h9m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m3 0h2m1 0h3m4 0h2m6 0h3m-31 1h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m4 0h4m1 0h1m1 0h1m1 0h1"/></svg>
+          <div>
+            <h2 class="t-h3" id="h-qr">On a computer?</h2>
+            <p class="t-small muted" style="margin-top:6px">Scan to open this page on your phone, or use the <a href="../usb/">USB route</a> from here.</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+<script src="../static/js/device.js" defer></script>
+<script src="../static/js/abi.js" defer></script>
+</body>
+</html>

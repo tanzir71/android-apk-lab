@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install over USB · APK Lab</title>
+<meta name="description" content="Install any APK Lab app from a computer with adb, which skips the checks that block browser installs.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/usb/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="Install over USB · APK Lab">
+<meta property="og:description" content="Install any APK Lab app from a computer with adb, which skips the checks that block browser installs.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/usb/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/pages.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+</head>
+<body class="page-usb">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps">Apps</a>
+      <a href="../#install" aria-current="page">Install help</a>
+      <a href="../verify/">Verify</a>
+      <a href="../rules/">Android rules</a>
+      <a href="../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps">Apps</a>
+          <a href="../#install" aria-current="page">Install help</a>
+          <a href="../verify/">Verify</a>
+          <a href="../rules/">Android rules</a>
+          <a href="../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <p class="t-label">Install help · Route D</p>
+    <h1 class="t-h1">Install over USB from a computer</h1>
+    <p class="t-lead">adb is Google's own command-line tool for Android. Installs made with it skip the browser checks that can block SMS and notification apps, and Google says developer verification doesn't apply to them. It takes about ten minutes the first time.</p>
+  </header>
+  <div class="usb-grid">
+    <ol class="stepper usb-steps">
+      <li><div><b>Turn on USB debugging on the phone</b><p>Settings › About phone, tap Build number 7 times. Then Settings › System › Developer options › USB debugging.</p></div></li>
+      <li><div><b>Get adb on the computer</b><p>Download <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools</a> for Windows, macOS or Linux and unzip it.</p></div></li>
+      <li><div><b>Connect the phone and allow the computer</b><p>Plug in a data cable. The phone asks “Allow USB debugging?”; check the fingerprint and tap Allow.</p><pre class="mono-block" style="margin-top:8px">adb devices</pre></div></li>
+      <li><div><b>Download the APK on the computer</b><p>Pick your app below and check its SHA-256 before installing.</p></div></li>
+      <li><div><b>Install it</b><p>Use the path of the file you downloaded. Add -r to update an app that is already installed.</p><pre class="mono-block" style="margin-top:8px">adb install -r path/to/app.apk</pre></div></li>
+      <li><div><b>Turn USB debugging off again</b><p>Developer options › USB debugging. Leave it off until the next install.</p></div></li>
+    </ol>
+    <aside class="stack-16">
+      <div class="card card--warn">
+        <h2 class="t-ui">On Samsung</h2>
+        <p class="t-small" style="margin-top:6px">Auto Blocker is on by default on newer Galaxy phones and stops every route above. Switch it off while installing; Settings › Security and privacy › Auto Blocker.</p>
+      </div>
+      <div class="card">
+        <h2 class="t-ui">Check the certificate</h2>
+        <p class="t-small muted" style="margin-top:6px">After installing, compare the signer with the app's page, or run apksigner on the file first:</p>
+        <pre class="mono-block" style="margin-top:8px">apksigner verify --print-certs app.apk</pre>
+      </div>
+    </aside>
+  </div>
+  <section class="section" aria-labelledby="h-usb-apps">
+    <header class="section-head">
+  <p class="t-label">Downloads</p>
+  <h2 class="t-h2" id="h-usb-apps">Every app, arm64 build</h2>
+<p class="t-body">Phones from before 2017 may need the armv7 or universal file from the app&#39;s page.</p></header>
+    <div class="dtable">
+      <table class="stack-table">
+        <thead><tr><th scope="col">App</th><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-th="App"><a href="../bengal-ledger/">Bengal Ledger</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://tanzir71.github.io/android-apk-lab/bengal-ledger/assets/bengal-ledger.apk">bengal-ledger.apk</a></td>
+            <td data-th="Size" class="t-mono">52 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="0fc40d0a1ce7b7a6692e14b36148d3e36d50fdde3f29f760181d4013d08001e5">0fc40d0a1ce7…d08001e5</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../bluetooth-mouse-jiggler/">Bluetooth Mouse Jiggler</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://tanzir71.github.io/android-apk-lab/bluetooth-mouse-jiggler/assets/bluetooth-mouse-jiggler.apk">bluetooth-mouse-jiggler.apk</a></td>
+            <td data-th="Size" class="t-mono">47 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="a5692bd2039de4a0296b7bf7a00915d37d2e9bf32abd3f40d2aa22fb9df9c056">a5692bd2039d…9df9c056</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../dayline/">Dayline</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://github.com/tanzir71/dayline-android/releases/download/v1.0.0/dayline-1.0.0.apk">dayline-1.0.0.apk</a></td>
+            <td data-th="Size" class="t-mono">2.9 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="9c07b532dd1075a2d88b224fa70fad78cd1a20aff34f2909205cbb14c92a9c54">9c07b532dd10…c92a9c54</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../harkara/">Harkara</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://github.com/tanzir71/harkara/releases/download/v0.11.0/harkara-0.11.0-arm64-v8a.apk">harkara-0.11.0-arm64-v8a.apk</a></td>
+            <td data-th="Size" class="t-mono">23 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="79fa8dc9687b161578fbe1e57e834a6fd2d72df4bd4ca5820b80ac62f3d9d09d">79fa8dc9687b…f3d9d09d</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../memoryos/">MemoryOS</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://github.com/tanzir71/memoryOS/releases/download/v2.0.0/app-release.apk">app-release.apk</a></td>
+            <td data-th="Size" class="t-mono">61 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="0177cefb7ef74f3bffe54d1a903c59060ff19201ab02dc70cd44a49da5c71a45">0177cefb7ef7…a5c71a45</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../pocket-server/">Pocket Server</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk">pocket-server-2.0.0-arm64-v8a.apk</a></td>
+            <td data-th="Size" class="t-mono">12 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="6e3f481749910f8cabd8998fff32b7adac9cdd3477c86a712ba3ef8610778a27">6e3f48174991…10778a27</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../pocket-crm/">PocketCRM</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://github.com/tanzir71/git-pocket-crm/releases/download/v2.0.0/PocketCRM.apk">PocketCRM.apk</a></td>
+            <td data-th="Size" class="t-mono">72 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="4351d91f91f5549ea8150d2139b83002d05780e6c10133b46b08dc1050778170">4351d91f91f5…50778170</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../promiseqr/">PromiseQR</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://tanzir71.github.io/android-apk-lab/promiseqr/assets/promiseqr.apk">promiseqr.apk</a></td>
+            <td data-th="Size" class="t-mono">67 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="5f50a5977c51b38a10b6e3dad32af4ae90038bc7988c63edcb0f252b6d6887ff">5f50a5977c51…6d6887ff</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../rosid/">Rosid</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://github.com/tanzir71/rosid/releases/download/v2.0.0/rosid-arm64-v8a.apk">rosid-arm64-v8a.apk</a></td>
+            <td data-th="Size" class="t-mono">105 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="4af5a9f041ebdf521013777030adffdcc9c5ea38ba65ed4c8d79daa9e77bd3b4">4af5a9f041eb…e77bd3b4</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../sms-geolocate/">SMS Geolocate</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://tanzir71.github.io/android-apk-lab/sms-geolocate/assets/sms-geolocate.apk">sms-geolocate.apk</a></td>
+            <td data-th="Size" class="t-mono">52 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="4b07b31c1637c439ae11e0ea9aad32aed20eaca2d187d826634657ec758f5b3c">4b07b31c1637…758f5b3c</span></td>
+          </tr>
+          <tr>
+            <td data-th="App"><a href="../sms-wake-lan/">SMS Wake-on-LAN</a></td>
+            <td data-th="File" class="t-mono-s wrap-any"><a href="https://tanzir71.github.io/android-apk-lab/sms-wake-lan/assets/sms-wake-lan.apk">sms-wake-lan.apk</a></td>
+            <td data-th="Size" class="t-mono">49 MB</td>
+            <td data-th="SHA-256" class="t-mono-s"><span class="fp-short" title="6ae24e6f3564b9d0d85d02f71bb60437a89541e1c2ed0a2f90e9c3bf0454217f">6ae24e6f3564…0454217f</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+</body>
+</html>

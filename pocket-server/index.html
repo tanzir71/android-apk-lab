@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Server: Turns a spare phone into a web host, file share and drop box.</title>
+<meta name="description" content="Turns a spare Android phone into a small, always-on server for websites, file shares and drop boxes. Visitors connect straight to the phone over Wi-Fi, Tailscale or a Cloudflare domain, with no hosting bill and no Pocket Server cloud.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/pocket-server/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="Pocket Server: Turns a spare phone into a web host, file share and drop box.">
+<meta property="og:description" content="Turns a spare Android phone into a small, always-on server for websites, file shares and drop boxes. Visitors connect straight to the phone over Wi-Fi, Tailscale or a Cloudflare domain, with no hosting bill and no Pocket Server cloud.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/pocket-server/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/app.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pocket Server","description":"Turns a spare Android phone into a small, always-on server for websites, file shares and drop boxes. Visitors connect straight to the phone over Wi-Fi, Tailscale or a Cloudflare domain, with no hosting bill and no Pocket Server cloud.","url":"https://tanzir71.github.io/android-apk-lab/pocket-server/","operatingSystem":"Android 7.0 or newer","applicationCategory":"DeveloperApplication","softwareVersion":"2.0.0","downloadUrl":"https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk","fileSize":"12.0 MB","permissions":"ACCESS_LOCAL_NETWORK, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE, FOREGROUND_SERVICE, FOREGROUND_SERVICE_SPECIAL_USE, INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, WAKE_LOCK","processorRequirements":"arm64-v8a, armeabi-v7a, x86_64, x86","datePublished":"2026-12-05","author":{"@type":"Person","name":"Tanzir Rahman","url":"https://tanziro.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"identifier":"io.github.tanzir71.pocketserver"}</script>
+</head>
+<body class="page-app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps" aria-current="page">Apps</a>
+      <a href="../#install">Install help</a>
+      <a href="../verify/">Verify</a>
+      <a href="../rules/">Android rules</a>
+      <a href="../builders/">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps" aria-current="page">Apps</a>
+          <a href="../#install">Install help</a>
+          <a href="../verify/">Verify</a>
+          <a href="../rules/">Android rules</a>
+          <a href="../builders/">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../#apps">Apps</a><span aria-hidden="true">/</span>
+    <a href="../?job=server#job-server">Server</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Pocket Server</span>
+  </nav>
+  <div class="app-layout">
+    <div class="app-main">
+      <header class="app-top app-head">
+        <span class="tile tile--l" aria-hidden="true">PS</span>
+        <div>
+          <h1 class="t-h1">Pocket Server</h1>
+          <p class="t-lead">Turns a spare Android phone into a small, always-on server for websites, file shares and drop boxes. Visitors connect straight to the phone over Wi-Fi, Tailscale or a Cloudflare domain, with no hosting bill and no Pocket Server cloud.</p>
+          <div class="row-wrap">
+<span class="chip">Local network</span><span class="chip">Server</span>            <span class="chip">Beta</span>
+          </div>
+          <p class="t-mono-s">io.github.tanzir71.pocketserver · version 2.0.0 (build 2002) · Android 7.0 or newer</p>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <nav class="tabs" aria-label="On this page" data-tabs>
+          <a href="#overview" class="is-active">Overview</a>
+          <a href="#permissions">Permissions</a>
+          <a href="#verify">Verify</a>
+          <a href="#versions">Versions</a>
+          <a href="#rules">Android rules</a>
+          <a href="#compatibility">Compatibility</a>
+        </nav>
+
+        <section class="block" id="overview" aria-labelledby="h-overview">
+          <div class="overview">
+            <div>
+              <h2 class="t-h2" id="h-overview">What it does</h2>
+              <ul class="features block__body">
+                <li><h3 class="t-h3">Hosts websites</h3><p>Static sites with atomic releases, rollback, clean URLs, _headers and _redirects, and on-phone contact forms.</p></li>
+                <li><h3 class="t-h3">Shares folders</h3><p>Browse, stream and zip shared folders, or run upload-only drop boxes.</p></li>
+                <li><h3 class="t-h3">Reaches beyond Wi-Fi</h3><p>This Wi-Fi, your own devices over Tailscale, or anyone with the link through Cloudflare, without touching your router.</p></li>
+                <li><h3 class="t-h3">Built for a shelf</h3><p>Battery charge-limit guard, thermal slowdown, restart recovery and 30-day uptime bars.</p></li>
+              </ul>
+            </div>
+            <div class="shots">
+              <figure>
+                <div class="phone"><img src="../static/screens/pocket-server/01-app-home-720.webp" srcset="../static/screens/pocket-server/01-app-home-720.webp 720w, ../static/screens/pocket-server/01-app-home-360.webp 360w" sizes="232px" width="720" height="1600" decoding="async" alt="Pocket Server screenshot: Server home"></div>
+<figcaption>Server home</figcaption>              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="permissions" aria-labelledby="h-perms">
+          <h2 class="t-h2" id="h-perms">Permissions</h2>
+          <p class="t-small">Read from the 2.0.0 manifest by the release workflow. Nothing on this list is typed by hand.</p>
+          <div class="table block__body">
+            <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Local network devices</h4>
+<p class="perm__why">Lets devices on your Wi-Fi reach the sites and shares the phone serves.</p>    <p class="perm__const">ACCESS_LOCAL_NETWORK</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Show notifications</h4>
+<p class="perm__why">Shows that the server is running and who is connected.</p>    <p class="perm__const">POST_NOTIFICATIONS</p>
+  </div>
+</li>              <li class="table__group"><span class="t-label">Special access, switched on in Settings</span></li>
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Ask to skip battery limits</h4>
+<p class="perm__why">Asks Android not to stop the server while the screen is off.</p>    <p class="perm__const">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</p>
+  </div>
+</li>            </ul>
+            <details>
+              <summary>Also granted at install (9)</summary>
+              <ul class="table__list">
+<li class="perm">
+  <div>
+    <h4 class="perm__name">Change Wi-Fi state</h4>
+    <p class="perm__const">CHANGE_WIFI_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Internet</h4>
+    <p class="perm__const">INTERNET</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep a special task running</h4>
+    <p class="perm__const">FOREGROUND_SERVICE_SPECIAL_USE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Keep the phone awake</h4>
+    <p class="perm__const">WAKE_LOCK</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Run while in use</h4>
+    <p class="perm__const">FOREGROUND_SERVICE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See Wi-Fi status</h4>
+    <p class="perm__const">ACCESS_WIFI_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">See network status</h4>
+    <p class="perm__const">ACCESS_NETWORK_STATE</p>
+  </div>
+</li><li class="perm">
+  <div>
+    <h4 class="perm__name">Start after restart</h4>
+    <p class="perm__const">RECEIVE_BOOT_COMPLETED</p>
+  </div>
+</li>                <li class="perm">
+                  <div>
+                    <h4 class="perm__name">App-private signal</h4>
+                    <p class="perm__why">Added by Android's build tools so the app can only message itself.</p>
+                    <p class="perm__const">…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</p>
+                  </div>
+                  <div class="perm__chips"><span class="chip">Automatic</span></div>
+                </li>
+              </ul>
+            </details>
+            <div class="not-req">
+              <p class="t-label">Not requested</p>
+              <div class="row-wrap"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>SMS</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Contacts</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Location</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Camera</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Microphone</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Phone and call log</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Calendar</span><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Notification access</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="verify" aria-labelledby="h-verify">
+          <h2 class="t-h2" id="h-verify">Verify</h2>
+          <p class="t-small">Check the certificate first: it is the same on every version. File hashes change with every build and every CPU split.</p>
+          <div class="block__body verify-app">
+            <div class="stack-12">
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">arm64 · 12.0 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-arm64-v8a">Copy</button></div>
+  <div class="copyfield__value" id="sha-arm64-v8a">6e3f481749910f8cabd8998fff32b7adac9cdd3477c86a712ba3ef8610778a27</div>
+</div>
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">armv7 · 12.3 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-armeabi-v7a">Copy</button></div>
+  <div class="copyfield__value" id="sha-armeabi-v7a">34575a69c9e1800bef0fe03084969706b22730bfe11b2faf3f0e43e5c0824b7a</div>
+</div>
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">x86_64 · 13.0 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-x86_64">Copy</button></div>
+  <div class="copyfield__value" id="sha-x86_64">d61b022606bfc2f0adffa6a16d76435466a2a795766344896897be1dc3602af8</div>
+</div>
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">x86 · 12.5 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-x86">Copy</button></div>
+  <div class="copyfield__value" id="sha-x86">1f7c4d49807d170278e8f14da2d560bf169748720b0aada5325b961c6e5a42d2</div>
+</div>
+              <div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Universal · 42.0 MB · SHA-256</span><button class="copyfield__btn" type="button" data-copy="#sha-universal">Copy</button></div>
+  <div class="copyfield__value" id="sha-universal">995b24e0e44513ef5778c8b0b500cbb605216337b6c5f5c2bc786f318d3cc439</div>
+</div>
+              <p class="t-small muted"><a href="../verify/">Check a downloaded file in your browser →</a></p>
+            </div>
+            <div class="stack-12">
+              <div class="card">
+                <p class="t-label">AppVerifier</p>
+                <pre class="mono-block" style="margin-top:10px" id="av-pocket-server">io.github.tanzir71.pocketserver
+D7:62:5E:A2:79:2B:B7:21:56:EC:C6:98:C2:87:55:3C:09:89:C6:66:9A:04:DB:82:97:D4:DF:4E:14:5D:BF:3A</pre>
+                <button class="btn btn--quiet" type="button" data-copy="#av-pocket-server" style="margin-top:10px">Copy for AppVerifier →</button>
+              </div>
+              <div class="code-card">
+                <pre>$ apksigner verify --print-certs \
+    pocket-server-2.0.0-arm64-v8a.apk</pre>
+                <p class="t-small">Look for “Signer #1 certificate SHA-256 digest” and compare it with D7:62 … BF:3A.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="versions" aria-labelledby="h-versions">
+          <h2 class="t-h2" id="h-versions">Versions</h2>
+          <p class="t-small">Every build lists its sizes, signer and where it was built. Follow releases with feed.json or Obtainium.</p>
+          <div class="dtable block__body">
+            <table class="stack-table">
+              <thead><tr><th scope="col">Version</th><th scope="col">Changes</th><th scope="col">arm64</th><th scope="col">Universal</th><th scope="col">Signer</th><th scope="col">Provenance</th></tr></thead>
+              <tbody>
+                <tr id="v2.0.0-2002">
+                  <td data-th="Version" class="t-mono"><a href="https://github.com/tanzir71/pocket-server/releases/tag/v2.0.0">2.0.0</a> (2002)</td>
+                  <td data-th="Changes">Three jobs from one phone: host static websites (with atomic releases, rollback, clean…</td>
+                  <td data-th="arm64" class="t-mono">12 MB</td>
+                  <td data-th="Universal" class="t-mono">42.0 MB</td>
+                  <td data-th="Signer" class="t-mono-s">D7:62 … BF:3A</td>
+                  <td data-th="Provenance"><span class="chip">Not attested</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="links-row">
+<a href="https://github.com/tanzir71/pocket-server/releases/tag/v2.0.0">Release notes on GitHub</a>            <a href="../feed.json">feed.json</a>
+            <a href="obtainium://add/https://github.com/tanzir71/pocket-server">Add to Obtainium</a>
+            <a href="llms.md">llms.md</a>
+          </p>
+        </section>
+
+        <section class="block" id="rules" aria-labelledby="h-rules">
+          <h2 class="t-h2" id="h-rules">Android rules for this app</h2>
+          <p class="t-small">What Google's and Android's current checks mean for Pocket Server specifically. Last checked 5 Dec 2026.</p>
+          <ul class="table table__list block__body">
+            <li class="rule-row"><b>Google developer verification</b><p>From 2027, installing needs Android&#39;s advanced flow until this package and key are registered with Google.</p><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></li>
+            <li class="rule-row"><b>Local network permission</b><p>The app targets Android 17, so reaching devices on your Wi-Fi needs the local network permission, which Android asks for.</p><span class="chip">Target 37</span></li>
+          </ul>
+        </section>
+
+        <section class="block" id="compatibility" aria-labelledby="h-compat">
+          <h2 class="t-h2" id="h-compat">Compatibility</h2>
+          <div class="block__body"><dl class="facts">
+  <div><dt class="t-label">Runs on</dt><dd>Android 7.0 (API 24) or newer</dd></div>
+  <div><dt class="t-label">Built for</dt><dd>Android 17 (API 37)</dd></div>
+  <div><dt class="t-label">CPU</dt><dd>arm64-v8a, armeabi-v7a, x86_64, x86</dd></div>
+  <div><dt class="t-label">Network</dt><dd>Internet</dd></div>
+  <div><dt class="t-label">Signature</dt><dd>APK Signature Scheme v2</dd></div>
+  <div><dt class="t-label">Source code</dt><dd><a href="https://github.com/tanzir71/pocket-server">tanzir71/pocket-server</a> (Apache-2.0)</dd></div>
+</dl></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="Install and signer">
+      <section class="card install-card" aria-labelledby="h-install" data-abi-card>
+        <p class="t-label" id="h-install">Install</p>
+        <fieldset class="seg" data-abi-seg>
+          <legend class="sr-only">CPU type</legend>
+          <input type="radio" name="abi" id="abi-arm64-v8a" value="arm64-v8a" data-url="https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk" data-size="12 MB" checked>
+          <label for="abi-arm64-v8a"><span>arm64</span><small>12 MB</small></label>
+          <input type="radio" name="abi" id="abi-armeabi-v7a" value="armeabi-v7a" data-url="https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-armeabi-v7a.apk" data-size="12 MB">
+          <label for="abi-armeabi-v7a"><span>armv7</span><small>12 MB</small></label>
+          <input type="radio" name="abi" id="abi-x86_64" value="x86_64" data-url="https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86_64.apk" data-size="13 MB">
+          <label for="abi-x86_64"><span>x86_64</span><small>13 MB</small></label>
+          <input type="radio" name="abi" id="abi-x86" value="x86" data-url="https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-x86.apk" data-size="13 MB">
+          <label for="abi-x86"><span>x86</span><small>13 MB</small></label>
+          <input type="radio" name="abi" id="abi-universal" value="universal" data-url="https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-universal.apk" data-size="42 MB">
+          <label for="abi-universal"><span>Universal</span><small>42 MB</small></label>
+        </fieldset>
+        <p class="helper" data-abi-helper>arm64 fits almost every phone sold since 2017. Pick armv7 for older or low-cost phones.</p>
+
+        <a class="btn btn--primary btn--block" href="https://github.com/tanzir71/pocket-server/releases/download/v2.0.0/pocket-server-2.0.0-arm64-v8a.apk" data-abi-link style="margin-top:16px">Download APK · <span data-abi-size>12 MB</span></a>
+
+        <ul class="routes-list">
+          <li>
+            <a href="obtainium://add/https://github.com/tanzir71/pocket-server"><span><b>Add to Obtainium</b><small>Installs and keeps it updated</small></span><span aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <a href="../usb/"><span><b>Install over USB</b><small>When your phone blocks the install</small></span><span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+
+
+        <a class="btn btn--quiet" href="install/" style="margin-top:14px">Step-by-step install guide →</a>
+      </section>
+
+      <section class="card" aria-labelledby="signed-by">
+  <p class="t-label" id="signed-by">Signed by</p>
+  <p class="signer-subject">CN=Pocket Server · O=tanziro.com · BD</p>
+  <p class="t-small muted" style="margin-top:8px">Release key, valid until 2054. Every future version must carry this certificate.</p>
+  <div style="margin-top:14px"><div class="copyfield">
+  <div class="copyfield__top"><span class="t-label">Certificate SHA-256</span><button class="copyfield__btn" type="button" data-copy="#fp-pocket-server">Copy</button></div>
+  <div class="copyfield__value" id="fp-pocket-server">D7:62:5E:A2:79:2B:B7:21:56:EC:C6:98:C2:87:55:3C:09:89:C6:66:9A:04:DB:82:97:D4:DF:4E:14:5D:BF:3A</div>
+</div></div>
+</section>
+
+      <section class="card qr-card" aria-labelledby="h-qr">
+        <div class="qr">
+          <svg role="img" aria-label="QR code for this page" viewBox="0 0 33 33" class="segno"><path fill="#fcfcfa" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#111214" d="M0 0.5h7m2 0h1m1 0h3m2 0h1m2 0h2m1 0h2m2 0h7m-33 1h1m5 0h1m2 0h2m2 0h3m1 0h2m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m6 0h1m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m2 0h3m3 0h1m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h1m4 0h2m2 0h1m-25 1h1m1 0h5m2 0h2m2 0h3m1 0h1m6 0h1m1 0h5m-31 1h2m3 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-33 1h1m2 0h4m1 0h4m3 0h3m6 0h3m1 0h1m1 0h2m-32 1h1m1 0h2m3 0h1m1 0h4m1 0h2m2 0h1m1 0h6m2 0h4m-31 1h2m1 0h6m1 0h2m2 0h1m1 0h1m4 0h2m1 0h1m1 0h3m2 0h1m-33 1h2m1 0h3m2 0h4m1 0h4m1 0h4m1 0h1m2 0h2m1 0h4m-33 1h1m5 0h2m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-32 1h3m1 0h2m2 0h5m1 0h1m1 0h1m1 0h2m1 0h3m1 0h4m1 0h1m-30 1h2m2 0h3m1 0h6m2 0h2m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m-33 1h1m1 0h1m2 0h1m1 0h1m2 0h4m2 0h1m1 0h3m1 0h2m1 0h3m1 0h2m1 0h1m-33 1h1m5 0h2m1 0h1m1 0h1m2 0h3m3 0h1m3 0h5m1 0h2m-32 1h2m1 0h3m2 0h2m1 0h4m1 0h1m4 0h3m3 0h6m-33 1h3m2 0h6m1 0h1m1 0h1m2 0h1m1 0h2m1 0h4m1 0h3m1 0h2m-33 1h2m1 0h2m5 0h1m4 0h1m1 0h1m1 0h3m1 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m1 0h1m3 0h1m1 0h1m1 0h2m3 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h3m-32 1h1m3 0h2m1 0h2m1 0h3m2 0h1m2 0h1m1 0h5m2 0h1m1 0h3m-32 1h1m2 0h4m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m4 0h5m3 0h1m-25 1h1m2 0h1m2 0h1m3 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m7 0h5m1 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h6m2 0h1m1 0h7m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m3 0h2m3 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m2 0h4m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m5 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m2 0h6m1 0h1m3 0h2m6 0h3m-31 1h7m1 0h1m1 0h2m2 0h1m2 0h1m4 0h4m1 0h1m1 0h1m1 0h1"/></svg>
+          <div>
+            <h2 class="t-h3" id="h-qr">On a computer?</h2>
+            <p class="t-small muted" style="margin-top:6px">Scan to open this page on your phone, or use the <a href="../usb/">USB route</a> from here.</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+<script src="../static/js/device.js" defer></script>
+<script src="../static/js/abi.js" defer></script>
+</body>
+</html>

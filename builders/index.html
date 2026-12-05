@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builders · release readiness · APK Lab</title>
+<meta name="description" content="Release readiness for every app in APK Lab, the pipeline that builds the catalog and the app.yaml data model.">
+<link rel="canonical" href="https://tanzir71.github.io/android-apk-lab/builders/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APK Lab">
+<meta property="og:title" content="Builders · release readiness · APK Lab">
+<meta property="og:description" content="Release readiness for every app in APK Lab, the pipeline that builds the catalog and the app.yaml data model.">
+<meta property="og:url" content="https://tanzir71.github.io/android-apk-lab/builders/">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23ECEBE6' text-anchor='middle'%3Eal%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/pages.css">
+<link rel="alternate" type="application/feed+json" title="APK Lab releases" href="../feed.json">
+</head>
+<body class="page-builders">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="APK Lab home">
+      <span class="brand__mark" aria-hidden="true">al</span>
+      <span class="brand__name">APK Lab</span>
+      <span class="brand__by">by tanziro.com</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../#apps">Apps</a>
+      <a href="../#install">Install help</a>
+      <a href="../verify/">Verify</a>
+      <a href="../rules/">Android rules</a>
+      <a href="../builders/" aria-current="page">Builders</a>
+    </nav>
+    <form class="search" role="search" action="../#apps" method="get">
+      <label class="sr-only" for="site-search">Search apps or permissions</label>
+      <input id="site-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <details class="nav__mobile">
+      <summary><span data-open-search>Search</span><span class="nav__menu-label">Menu</span></summary>
+      <div class="nav__panel">
+        <form role="search" action="../#apps" method="get">
+          <label class="sr-only" for="m-search">Search apps or permissions</label>
+          <input id="m-search" name="q" type="search" placeholder="Search apps or permissions" autocomplete="off" data-search>
+        </form>
+        <nav aria-label="Main (mobile)">
+          <a href="../#apps">Apps</a>
+          <a href="../#install">Install help</a>
+          <a href="../verify/">Verify</a>
+          <a href="../rules/">Android rules</a>
+          <a href="../builders/" aria-current="page">Builders</a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <header class="page-head">
+    <p class="t-label">Builders · release readiness</p>
+    <h1 class="t-h1">Eleven apps, five fixes before January 2027</h1>
+    <p class="t-lead">Read from each app's latest release APK on 5 December 2026. Fix the red items before registering with Google's developer verification, because registration ties each package name to one signing key.</p>
+  </header>
+  <div class="tiles" style="--cols:4">
+    <div class="card">
+      <span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Fix first</span>
+      <p class="t-h1 num">6 of 11</p>
+      <b>on a release key</b>
+      <p>Five are signed with an Android debug key. That key can&#39;t be registered safely or recovered if the build machine is lost.</p>
+    </div>
+    <div class="card">
+      <span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Before Mar 2027</span>
+      <p class="t-h1 num">0 of 11</p>
+      <b>registered with Google</b>
+      <p>Global checks start January 2027. Google suggests registering by March 2027.</p>
+    </div>
+    <div class="card">
+      <span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Easy win</span>
+      <p class="t-h1 num">~64%</p>
+      <b>smaller downloads</b>
+      <p>Seven of 11 ship one APK with every CPU type. Split per ABI: 47 MB becomes about 17 MB.</p>
+    </div>
+    <div class="card">
+      <span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Before registering</span>
+      <p class="t-h1 num">1</p>
+      <b>package name to change</b>
+      <p>com.example.sms_geolocate is the Flutter template default and likely to collide.</p>
+    </div>
+  </div>
+  <section class="block" aria-labelledby="h-ready">
+    <h2 class="t-h2" id="h-ready">Per-app readiness</h2>
+    <div class="dtable block__body">
+      <table class="ready stack-table">
+        <thead><tr><th scope="col">App</th><th scope="col">Signer</th><th scope="col">Google registration</th><th scope="col">Download today</th><th scope="col">Sideload checks it hits</th><th scope="col">Next step</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-th="App"><b><a href="../bengal-ledger/">Bengal Ledger</a></b><span class="t-mono-s muted wrap-any">bengalledger.offline.sms</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">52 MB</span><div class="t-mono-s muted">universal</div></td>
+            <td data-th="Checks">SMS install block, restricted settings, Android 17 code hold</td>
+            <td data-th="Next step">Register package and key</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../bluetooth-mouse-jiggler/">Bluetooth Mouse Jiggler</a></b><span class="t-mono-s muted wrap-any">com.antigravity.bg_mouse_jiggler</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">47 MB</span><div class="t-mono-s muted">universal</div></td>
+            <td data-th="Checks">None found</td>
+            <td data-th="Next step">Re-sign; fix the app label “Mouse Jiggler”</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../dayline/">Dayline</a></b><span class="t-mono-s muted wrap-any">com.tanziro.dayline</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">2.9 MB</span><div class="t-mono-s muted">universal</div></td>
+            <td data-th="Checks">None found</td>
+            <td data-th="Next step">Register package and key</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../harkara/">Harkara</a></b><span class="t-mono-s muted wrap-any">io.github.tanzir71.harkara</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">23 MB</span><div class="t-mono-s muted">split per ABI</div></td>
+            <td data-th="Checks">SMS install block, restricted settings, Android 17 code hold</td>
+            <td data-th="Next step">Register package and key</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../memoryos/">MemoryOS</a></b><span class="t-mono-s muted wrap-any">com.memoryos.memoryos</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">61 MB</span><div class="t-mono-s muted">universal</div></td>
+            <td data-th="Checks">SMS install block, restricted settings, Android 17 code hold</td>
+            <td data-th="Next step">Re-sign with a release key</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../pocket-server/">Pocket Server</a></b><span class="t-mono-s muted wrap-any">io.github.tanzir71.pocketserver</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">12 MB</span><div class="t-mono-s muted">split per ABI</div></td>
+            <td data-th="Checks">Android 17 local-network permission</td>
+            <td data-th="Next step">Register package and key</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../pocket-crm/">PocketCRM</a></b><span class="t-mono-s muted wrap-any">com.pocketcrm.pocket_crm</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">72 MB</span><div class="t-mono-s muted">universal</div></td>
+            <td data-th="Checks">SMS install block, restricted settings, Android 17 code hold, exact alarms off by default</td>
+            <td data-th="Next step">Register package and key</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../promiseqr/">PromiseQR</a></b><span class="t-mono-s muted wrap-any">com.promiseqr.promise_qr</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">67 MB</span><div class="t-mono-s muted">universal</div></td>
+            <td data-th="Checks">Restricted settings (may)</td>
+            <td data-th="Next step">Re-sign with a release key</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../rosid/">Rosid</a></b><span class="t-mono-s muted wrap-any">app.rosid.rosid</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--ok"><span class="chip__dot" aria-hidden="true"></span>Release key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">105 MB</span><div class="t-mono-s muted">split per ABI</div></td>
+            <td data-th="Checks">None found</td>
+            <td data-th="Next step">Register package and key</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../sms-geolocate/">SMS Geolocate</a></b><span class="t-mono-s muted wrap-any">com.example.sms_geolocate</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span><div><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>com.example</span></div></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">52 MB</span><div class="t-mono-s muted">universal</div></td>
+            <td data-th="Checks">Restricted settings (may), exact alarms off by default</td>
+            <td data-th="Next step">Rename the package, then re-sign</td>
+          </tr>
+          <tr>
+            <td data-th="App"><b><a href="../sms-wake-lan/">SMS Wake-on-LAN</a></b><span class="t-mono-s muted wrap-any">com.smstowol.wakesms.sms_wake_lan</span></td>
+            <td data-th="Signer"><div class="stack-8"><span class="chip chip--risk"><span class="chip__dot" aria-hidden="true"></span>Debug key</span></div></td>
+            <td data-th="Registration"><span class="chip chip--warn"><span class="chip__dot" aria-hidden="true"></span>Not registered</span></td>
+            <td data-th="Download"><span class="num">49 MB</span><div class="t-mono-s muted">universal</div></td>
+            <td data-th="Checks">SMS install block, restricted settings, Android 17 code hold</td>
+            <td data-th="Next step">Re-sign; fix the app label “Wake LAN”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="t-small muted" style="margin-top:14px">Signer, size and permissions come from the APK files. “Sideload checks” combine those permissions with Google's published rules on the <a href="../rules/">Android rules</a> page; they change when an app's permissions or target SDK change.</p>
+  </section>
+</div>
+
+<section class="section" aria-labelledby="h-pipe">
+  <div class="wrap">
+    <h2 class="t-h2" id="h-pipe">One tag, one workflow, every output</h2>
+    <p class="t-body muted" style="margin-top:8px">Runs on free GitHub Actions for a public repo. APKs live in GitHub Releases, so the Pages site stays small.</p>
+    <ol class="pipeline block__body">
+      <li><span class="t-label">01 · Tag</span><p>git tag v1.1.0 on the app repo</p></li>
+      <li><span class="t-label">02 · Build</span><p>flutter build apk --split-per-abi</p></li>
+      <li><span class="t-label">03 · Sign</span><p>release key from repo secrets</p></li>
+      <li><span class="t-label">04 · Read</span><p>aapt2 + apksigner: permissions, SDKs, ABIs, cert</p></li>
+      <li class="is-gate"><span class="t-label">05 · Gate</span><p>signer matches app.yaml, permission diff, versionCode up</p></li>
+      <li><span class="t-label">06 · Attest</span><p>actions/attest: build provenance</p></li>
+      <li><span class="t-label">07 · Publish</span><p>ingest PR, then Pages build</p></li>
+    </ol>
+    <p class="note-bar">The gate is the safety net. A changed signing certificate fails the ingest. A new permission fails it too, until data/permissions.yaml gives it a plain label, and a sensitive one needs a sentence in app.yaml explaining why the app needs it. That sentence becomes the permission text on the site.</p>
+  </div>
+</section>
+
+<section class="section" id="model" aria-labelledby="h-model">
+  <div class="wrap">
+    <h2 class="t-h2" id="h-model">One hand-written file per app; everything else is derived</h2>
+    <div class="model block__body">
+      <div class="card">
+        <div class="spread"><h3 class="t-h3">app.yaml</h3><span class="t-small muted">written by you</span></div>
+        <ul>
+          <li>slug · name · job · status</li>
+          <li>summary · short · description · features</li>
+          <li>source: repo, public, license</li>
+          <li>release: repo, asset_patterns</li>
+          <li>signer: expected cert SHA-256</li>
+          <li>permission_notes: why each one</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="spread"><h3 class="t-h3">releases/&lt;slug&gt;.json</h3><span class="t-small muted">written by ingest</span></div>
+        <ul>
+          <li>version · versionCode · published_at</li>
+          <li>minSdk · targetSdk · label</li>
+          <li>artifacts[]: abi, url, bytes, sha256</li>
+          <li>signers[]: sha256, subject, debug, schemes</li>
+          <li>permissions[] · internet</li>
+          <li>attestation · notes_md</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="spread"><h3 class="t-h3">Generated outputs</h3><span class="t-small muted">rebuilt on every push</span></div>
+        <ul>
+          <li>/&lt;slug&gt;/ pages and install guide</li>
+          <li>/apps.json · /feed.json (JSON Feed 1.1)</li>
+          <li>Obtainium add links</li>
+          <li>llms.txt · sitemap.xml · schema.org</li>
+          <li>/&lt;slug&gt;/llms.md per app</li>
+        </ul>
+      </div>
+    </div>
+    <p class="t-small muted" style="margin-top:14px">signers is a list on purpose: key rotation and Android 17's new signature scheme both mean one app can carry more than one certificate over time.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-decide">
+  <div class="wrap">
+    <h2 class="t-h2" id="h-decide">Decisions to make before January 2027</h2>
+    <div class="decisions block__body">
+      <div class="card">
+        <span class="t-label">01</span>
+        <h3 class="t-h3">Move the debug-signed apps to release keys</h3>
+        <p>Most apps here are still at their first version, so few people would need to reinstall. APK Signature Scheme v3 key rotation can carry existing installs over on Android 9 and newer.</p>
+      </div>
+      <div class="card">
+        <span class="t-label">02</span>
+        <h3 class="t-h3">Pick a Google account type</h3>
+        <p>Full distribution costs a one-time $25 with government ID and has no install limit. The limited account is free and needs no ID, but is capped at 50 opted-in devices, which doesn't fit a public catalog.</p>
+      </div>
+      <div class="card">
+        <span class="t-label">03</span>
+        <h3 class="t-h3">Rename SMS Geolocate first</h3>
+        <p>Package names under com.example are the Flutter template default and the most likely to collide. Registration ties a package name to one key, so rename before registering.</p>
+      </div>
+      <div class="card">
+        <span class="t-label">04</span>
+        <h3 class="t-h3">Keep a route that needs no registration</h3>
+        <p>ADB installs are exempt, so the USB route keeps working even if you choose not to register. F-Droid's position is that developers shouldn't have to register.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <p class="footer__who">APK Lab · built by Tanzir Rahman<span class="hide-sm"> · <a href="https://tanziro.com">tanziro.com</a></span></p>
+      <p class="t-small muted">Experimental builds with no warranty. Check the certificate before you install.</p>
+    </div>
+    <nav class="footer__links" aria-label="Data endpoints">
+      <a href="../apps.json">/apps.json</a>
+      <a href="../feed.json">/feed.json</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://github.com/tanzir71/android-apk-lab">GitHub</a>
+    </nav>
+  </div>
+</footer><script src="../static/js/site.js" defer></script>
+</body>
+</html>

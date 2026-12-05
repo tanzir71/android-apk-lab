@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /android-apk-lab/_kitchen/
+
+Sitemap: https://tanzir71.github.io/android-apk-lab/sitemap.xml
