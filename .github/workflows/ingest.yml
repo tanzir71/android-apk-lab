@@ -73,11 +73,11 @@ jobs:
           git switch -C "$PR_BRANCH"
           git add data site/static/screens site/static/icons
           git commit -m "$title"
-          git push --force origin "$PR_BRANCH"   # bot-owned branch, rebuilt from main each run
+          git push --force origin "$PR_BRANCH"   # bot-owned branch, rebuilt from the run's branch each time
           if [ "$(gh pr view "$PR_BRANCH" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
             gh pr edit "$PR_BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
           else
-            gh pr create --base "${{ github.event.repository.default_branch }}" --head "$PR_BRANCH" \
+            gh pr create --base "${{ github.ref_name }}" --head "$PR_BRANCH" \
               --title "$title" --body-file "$RUNNER_TEMP/body.md"
           fi
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
