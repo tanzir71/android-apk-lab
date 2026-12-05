@@ -1,5 +1,6 @@
 # Build, test and check the site on every push and pull request; deploy to GitHub Pages from main.
-# OWNER: Settings > Pages > Source must be "GitHub Actions" for the deploy job to publish.
+# Deploys only when Settings > Pages > Source is "GitHub Actions". When Pages serves the gh-pages
+# branch instead (deploys by hand with tools/deploy_pages.py), this run builds and checks only.
 name: Pages
 
 on:
@@ -10,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  pages: read      # to see whether Pages deploys from Actions or from a branch
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -18,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_mode: ${{ steps.mode.outputs.mode }}
     steps:
       - uses: actions/checkout@v5
 
@@ -43,15 +47,27 @@ jobs:
       - name: Check
         run: python tools/check.py --external
 
-      - name: Upload Pages artifact
+      - name: Pages source
+        id: mode
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || echo unknown)"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [ "$mode" != "workflow" ]; then
+            echo "::notice::Pages doesn't deploy from Actions (build_type: $mode), so this run only builds and checks. Deploy with python tools/deploy_pages.py --push, or set Settings > Pages > Source to GitHub Actions."
+          fi
+
+      - name: Upload Pages artifact
+        if: steps.mode.outputs.mode == 'workflow'
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
   deploy:
-    # Dry run everywhere else: build and check only.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Only from main, and only when Pages deploys from Actions. Everywhere else: build and check only.
+    if: needs.build.outputs.pages_mode == 'workflow'
     needs: build
     runs-on: ubuntu-latest
     permissions:
